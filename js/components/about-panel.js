@@ -50,8 +50,6 @@ const skills = () =>
 function more() {
   const links = visibleLinks(profile.links);
   return `
-    <h3 class="label">Qualifications</h3>
-    <ul class="plain-list" role="list">${profile.qualifications.map((q) => `<li>${escapeHTML(q)}</li>`).join('')}</ul>
     <h3 class="label">Interests</h3>
     <ul class="tags" role="list">${profile.interests.map((i) => `<li class="tag">${escapeHTML(i)}</li>`).join('')}</ul>
     ${

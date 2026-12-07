@@ -13,15 +13,15 @@ export const profile = {
   photo: 'assets/images/profile.svg', // swap for e.g. assets/images/profile.jpg
   photoAlt: 'Portrait of Hamza Hamzayev',
 
-  tagline: '[Your major] student at [University] who likes to build things for the web.',
+  tagline: 'Electrical and Electronics Engineering student at ADA University who likes to build things for the web.',
   summary:
     '[Two or three sentences in your own voice: what you study, what got you into tech, and what you want to build next.]',
 
   quickFacts: [
-    { label: 'Studying', value: '[Major] @ [University]' },
-    { label: 'Year', value: '[e.g. First year, Class of 2030]' },
-    { label: 'Based in', value: '[City, Country]' },
-    { label: 'Learning', value: '[e.g. JavaScript, Python]' },
+    { label: 'Studying', value: 'Electrical & Electronics Engineering @ ADA University' },
+    { label: 'Year', value: 'First year, Class of 2030' },
+    { label: 'Based in', value: 'Baku, Azerbaijan' },
+    { label: 'Learning', value: 'Python, HTML & CSS' },
   ],
 
   bio: [
@@ -31,16 +31,16 @@ export const profile = {
 
   education: [
     {
-      school: '[University Name]',
-      degree: '[Degree, Major]',
-      period: '[2025 – 2029]',
-      details: '[Relevant courses, e.g. SITE 1101: Principles of Information Systems]',
+      school: 'ADA University',
+      degree: 'B.Sc. Electrical and Electronics Engineering',
+      period: '2026 – 2030',
+      details: 'Courses so far include PDEV 2302: Data & Computing Skills and SITE 1101: Principles of Information Systems.',
     },
     {
-      school: '[High School Name]',
-      degree: '[High school diploma]',
-      period: '[2021 – 2025]',
-      details: '[Anything notable: focus subjects, awards, clubs]',
+      school: 'ADA School',
+      degree: 'High school diploma',
+      period: '2024 – 2026',
+      details: 'Focused on mathematics and physics.',
     },
   ],
 
@@ -49,9 +49,9 @@ export const profile = {
     {
       group: 'Programming',
       items: [
-        { name: 'HTML & CSS', level: 3 },
-        { name: 'JavaScript', level: 2 },
-        { name: '[Another language]', level: 2 },
+        { name: 'HTML & CSS', level: 2 },
+        { name: 'Python', level: 2 },
+        { name: 'Vibecoding', level: 4 },
       ],
     },
     {
@@ -59,36 +59,29 @@ export const profile = {
       items: [
         { name: 'Git & GitHub', level: 3 },
         { name: 'VS Code', level: 3 },
-        { name: '[Another tool]', level: 2 },
+        { name: 'After Effects', level: 3 },
       ],
     },
     {
       group: 'Languages',
       items: [
-        { name: '[Language 1]', level: 5 },
-        { name: '[Language 2]', level: 4 },
+        { name: 'English', level: 4 },
+        { name: 'Azerbaijani', level: 4 },
+        { name: 'Russian', level: 5 },
       ],
     },
   ],
 
   activities: [
     {
-      title: '[Role or activity]',
-      org: '[Organization / club / event]',
-      period: '[When]',
-      details: '[One or two sentences on what you actually did.]',
-    },
-    {
-      title: '[Role or activity]',
-      org: '[Organization / club / event]',
-      period: '[When]',
-      details: '[One or two sentences on what you actually did.]',
+      title: 'Entrance Specialist',
+      org: 'Fiesta Event Management Organization',
+      period: '2025 – Now',
+      details: 'Run guest entry at events: checking guests in, keeping the queue moving and pointing people in the right direction.',
     },
   ],
 
-  qualifications: ['[Certificate, award or course completed]', '[Another qualification]'],
-
-  interests: ['[Interest 1]', '[Interest 2]', '[Interest 3]'],
+  interests: ['Music', 'Volleyball'],
 
   links: [
     { label: 'GitHub', url: 'https://github.com/humzus' },

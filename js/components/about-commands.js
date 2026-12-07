@@ -113,17 +113,6 @@ export function createAboutCommands(actions = {}) {
           term.printHTML(`<span class="is-accent">${escapeHTML(item.title)}</span> · ${escapeHTML(item.org)} <span class="is-muted">(${escapeHTML(item.period)})</span>`);
           term.print(`  ${item.details}`, 'is-muted');
         });
-        next(term, 'qualifications');
-      },
-    },
-    {
-      name: 'qualifications',
-      aliases: ['certs', 'awards'],
-      group: ABOUT,
-      description: 'certificates and awards',
-      run(_, term) {
-        heading(term, 'Qualifications');
-        profile.qualifications.forEach((item) => term.print(`  ✓ ${item}`));
         next(term, 'interests');
       },
     },
