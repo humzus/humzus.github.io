@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- GitHub Pages serves this file for any missing path, so resolve links from the site root. -->
+  <base href="/">
+  <title>File not found · HamzaOS</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages/not-found.css">
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#desktop">Skip to content</a>
+  <header class="menubar" data-shell="menubar"></header>
+
+  <main class="desktop" id="desktop">
+    <h1 class="visually-hidden">HamzaOS: page not found</h1>
+
+    <section class="window" id="win-error" data-window data-title="Error 404" data-window-icon="info"
+             style="--x: calc(50% - 230px); --y: 90px; --w: 460px;">
+      <div class="window__body not-found">
+        <p class="not-found__code">404</p>
+        <p class="not-found__text">HamzaOS couldn't find that file. It may have been moved, or the link has a typo.</p>
+        <a class="btn btn--primary" href="index.html"><span data-icon="home"></span>Back to the desktop</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="taskbar" data-shell="taskbar"></footer>
+  <script type="module" src="js/pages/not-found.js"></script>
+</body>
+</html>

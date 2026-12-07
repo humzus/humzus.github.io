@@ -314,7 +314,19 @@ body {
   }
 
   .desktop-icon {
-    width: 84px;
+    width: 76px;
+    font-size: 0.78rem;
+  }
+
+  .desktop-icon__glyph {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .desktop-icon__glyph .icon {
+    width: 24px;
+    height: 24px;
   }
 }
 

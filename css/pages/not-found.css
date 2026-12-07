@@ -1,0 +1,23 @@
+/* ==========================================================================
+   not-found.css — the 404 error window.
+   ========================================================================== */
+
+.not-found {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2rem 1.75rem;
+  text-align: center;
+}
+
+.not-found__code {
+  color: var(--c-accent-dark);
+  font-family: var(--font-mono);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.not-found__text {
+  color: var(--c-text-muted);
+}
