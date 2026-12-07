@@ -1,165 +1,175 @@
 /* ==========================================================================
-   tour.css — the guided tour: step card and spotlight ring.
+   tour.css — the guided tour: the "Guide" card and the spotlight ring.
    ========================================================================== */
 
-/* ---------- Spotlight ring: highlights the target and dims the rest ---------- */
+/* ---------- Spotlight ring: frames the target and dims the rest ---------- */
 .tour-ring {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1500;
-  border: 2px solid var(--c-accent);
-  border-radius: 10px;
-  box-shadow:
-    0 0 0 4px rgba(244, 162, 89, 0.35),
-    0 0 0 200vmax rgba(6, 10, 18, 0.38);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 200vmax rgba(20, 20, 20, 0.22);
   pointer-events: none;
   transition:
-    transform 0.25s var(--ease),
-    width 0.25s var(--ease),
-    height 0.25s var(--ease);
-  animation: tour-pulse 1.8s ease-in-out infinite;
+    transform 0.3s var(--ease),
+    width 0.3s var(--ease),
+    height 0.3s var(--ease);
 }
 
-@keyframes tour-pulse {
+/* Corner ticks, like crop marks, pulsing gently */
+.tour-ring::before,
+.tour-ring::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+  animation: tour-tick 1.6s ease-in-out infinite;
+}
+
+.tour-ring::before {
+  top: -8px;
+  left: -8px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.tour-ring::after {
+  right: -8px;
+  bottom: -8px;
+  border-left: none;
+  border-top: none;
+}
+
+@keyframes tour-tick {
   50% {
-    box-shadow:
-      0 0 0 9px rgba(244, 162, 89, 0.15),
-      0 0 0 200vmax rgba(6, 10, 18, 0.38);
+    transform: scale(1.5);
+    opacity: 0.4;
   }
 }
 
-/* ---------- Step card ---------- */
+/* ---------- Guide card ---------- */
 .tour-card {
   position: fixed;
   z-index: 1600;
-  width: 360px;
-  padding: 1rem 1.1rem 1.1rem;
-  border: 1px solid var(--c-window-border);
+  width: 340px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--c-window);
-  box-shadow: var(--shadow-window);
-  color: var(--c-text);
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
+  overflow: hidden;
   transition:
-    left 0.3s var(--ease),
-    top 0.3s var(--ease);
-  animation: window-open 0.25s var(--ease);
-}
-
-.tour-card.is-done {
-  border-color: var(--c-accent-2);
+    left 0.35s var(--ease),
+    top 0.35s var(--ease);
+  animation: panel-in 0.25s var(--ease);
 }
 
 .tour-card__top {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  height: 32px;
+  padding: 0 4px 0 12px;
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .tour-card__step {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 0.4rem;
-  color: var(--c-accent-dark);
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .tour-card__step .icon {
-  width: 15px;
-  height: 15px;
-}
-
-.tour-card__link {
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--c-text-muted);
-  font-size: 0.75rem;
-  text-decoration: underline;
+  width: 13px;
+  height: 13px;
 }
 
 .tour-card__close {
   display: grid;
   place-items: center;
   width: 26px;
-  height: 26px;
+  height: 24px;
   padding: 0;
-  border: none;
-  border-radius: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   background: none;
-  color: var(--c-text-muted);
+  color: inherit;
 }
 
 .tour-card__close:hover {
-  background: rgba(0, 0, 0, 0.07);
-  color: var(--c-text);
+  border-color: currentColor;
 }
 
 .tour-card__close .icon {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
 }
 
 .tour-card__bar {
-  height: 4px;
-  margin: 0.6rem 0 0.2rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--c-chrome);
+  height: 2px;
+  background: var(--line-soft);
 }
 
 .tour-card__bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--c-accent-2), var(--c-accent));
-  transition: width 0.4s var(--ease);
+  background: var(--accent);
+  transition: width 0.5s var(--ease);
+}
+
+.tour-card__body {
+  padding: 18px 18px 0;
 }
 
 .tour-card__title {
-  margin-top: 0.6rem;
-  font-size: 1.1rem;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.05;
 }
 
 .tour-card__text {
-  margin-top: 0.35rem;
-  color: var(--c-text-muted);
-  font-size: 0.9rem;
-}
-
-.tour-card__text strong {
-  color: var(--c-text);
+  margin-top: 8px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 
 .tour-card__text code,
 .tour-card__text kbd {
-  padding: 0.05rem 0.35rem;
-  border: 1px solid var(--c-window-border);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--c-text);
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
+  color: var(--ink);
 }
 
 .tour-card__text kbd {
   display: inline-block;
-  margin-top: 0.3rem;
+  min-width: 22px;
+  margin-top: 6px;
+  text-align: center;
   border-bottom-width: 2px;
 }
 
 .tour-card__status {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 0;
-  margin-top: 0.5rem;
-  color: #2f8f9d;
-  font-size: 0.85rem;
-  font-weight: 600;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .tour-card__status:empty {
@@ -167,32 +177,35 @@
 }
 
 .tour-card__status .icon {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .tour-card__actions {
   display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.9rem;
+  align-items: center;
+  gap: 6px;
+  padding: 18px;
 }
 
-.tour-card__actions .btn {
-  padding: 0.45em 1em;
-  font-size: 0.88rem;
+.tour-card__spacer {
+  flex: 1;
+}
+
+.tour-card__back {
+  margin-left: -8px;
+  padding: 0 8px;
 }
 
 /* ---------- Small screens: card docks above the taskbar ---------- */
 @media (max-width: 899px) {
   .tour-card {
-    left: 0.75rem !important;
-    right: 0.75rem;
-    bottom: calc(var(--taskbar-h) + 0.75rem);
+    left: 8px !important;
+    right: 8px;
+    bottom: calc(var(--taskbar-h) + 8px);
     top: auto !important;
     width: auto;
-    max-height: 45vh;
+    max-height: 50vh;
     overflow-y: auto;
   }
 }

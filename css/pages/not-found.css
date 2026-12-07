@@ -4,20 +4,18 @@
 
 .not-found {
   display: grid;
-  justify-items: center;
-  gap: 0.9rem;
-  padding: 2rem 1.75rem;
-  text-align: center;
+  justify-items: start;
+  gap: 16px;
+  padding: 32px;
 }
 
 .not-found__code {
-  color: var(--c-accent-dark);
-  font-family: var(--font-mono);
-  font-size: 3.5rem;
-  font-weight: 600;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-size: 6rem;
+  line-height: 0.9;
 }
 
 .not-found__text {
-  color: var(--c-text-muted);
+  max-width: 34ch;
+  color: var(--muted);
 }

@@ -1,15 +1,10 @@
 /**
- * about-panel.js — renders the readable "About_Me.txt" window:
- * the same profile information as the terminal, laid out as a page.
+ * about-panel.js — renders the readable "About_Me.txt" window: the same
+ * profile information as the terminal, split into tabs so only one
+ * category is on screen at a time.
  */
 import { profile } from '../data/profile.js';
 import { escapeHTML, visibleLinks } from '../core/dom.js';
-
-const section = (title, body) => `
-  <section class="about-section">
-    <h3 class="about-section__title">${title}</h3>
-    ${body}
-  </section>`;
 
 const timeline = (items, titleKey, subKey) => `
   <ol class="timeline" role="list">
@@ -18,9 +13,11 @@ const timeline = (items, titleKey, subKey) => `
         (item) => `
       <li class="timeline__item">
         <p class="timeline__period">${escapeHTML(item.period)}</p>
-        <p class="timeline__title">${escapeHTML(item[titleKey])}</p>
-        <p class="timeline__sub">${escapeHTML(item[subKey])}</p>
-        <p class="timeline__details">${escapeHTML(item.details)}</p>
+        <div>
+          <p class="timeline__title">${escapeHTML(item[titleKey])}</p>
+          <p class="timeline__sub">${escapeHTML(item[subKey])}</p>
+          <p class="timeline__details">${escapeHTML(item.details)}</p>
+        </div>
       </li>`,
       )
       .join('')}
@@ -31,7 +28,7 @@ const skills = () =>
     .map(
       (group) => `
     <div class="skill-group">
-      <h4 class="skill-group__title">${escapeHTML(group.group)}</h4>
+      <h3 class="label">${escapeHTML(group.group)}</h3>
       <ul class="skill-list" role="list">
         ${group.items
           .map(
@@ -39,7 +36,9 @@ const skills = () =>
           <li class="skill">
             <span class="skill__name">${escapeHTML(skill.name)}</span>
             <span class="skill__meter" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${skill.level}"
-                  aria-label="${escapeHTML(skill.name)}: ${skill.level} out of 5" style="--level: ${skill.level}"></span>
+                  aria-label="${escapeHTML(skill.name)}: ${skill.level} out of 5">
+              ${Array.from({ length: 5 }, (_, i) => `<i class="${i < skill.level ? 'is-on' : ''}"></i>`).join('')}
+            </span>
           </li>`,
           )
           .join('')}
@@ -48,23 +47,74 @@ const skills = () =>
     )
     .join('');
 
-export function renderAboutPanel(container) {
+function more() {
   const links = visibleLinks(profile.links);
+  return `
+    <h3 class="label">Qualifications</h3>
+    <ul class="plain-list" role="list">${profile.qualifications.map((q) => `<li>${escapeHTML(q)}</li>`).join('')}</ul>
+    <h3 class="label">Interests</h3>
+    <ul class="tags" role="list">${profile.interests.map((i) => `<li class="tag">${escapeHTML(i)}</li>`).join('')}</ul>
+    ${
+      links.length
+        ? `<h3 class="label">Links</h3>
+           <ul class="plain-list" role="list">${links.map((l) => `<li><a href="${escapeHTML(l.url)}" target="_blank" rel="noopener">${escapeHTML(l.label)} ↗</a></li>`).join('')}</ul>`
+        : ''
+    }`;
+}
 
+const TABS = [
+  { id: 'bio', label: 'Bio', render: () => profile.bio.map((p) => `<p class="about-prose">${escapeHTML(p)}</p>`).join('') },
+  { id: 'education', label: 'Education', render: () => timeline(profile.education, 'school', 'degree') },
+  { id: 'experience', label: 'Experience', render: () => timeline(profile.activities, 'title', 'org') },
+  { id: 'skills', label: 'Skills', render: skills },
+  { id: 'more', label: 'More', render: more },
+];
+
+export function renderAboutPanel(container) {
   container.innerHTML = `
     <header class="about-header">
-      <img class="about-header__photo" src="${escapeHTML(profile.photo)}" alt="${escapeHTML(profile.photoAlt)}" width="72" height="72">
+      <img class="about-header__photo" src="${escapeHTML(profile.photo)}" alt="${escapeHTML(profile.photoAlt)}" width="56" height="56">
       <div>
-        <h2 class="about-header__name">${escapeHTML(profile.name)}</h2>
+        <h2 class="about-header__name display">${escapeHTML(profile.name)}</h2>
         <p class="about-header__tagline">${escapeHTML(profile.tagline)}</p>
       </div>
     </header>
-    ${section('Bio', profile.bio.map((p) => `<p>${escapeHTML(p)}</p>`).join(''))}
-    ${section('Education', timeline(profile.education, 'school', 'degree'))}
-    ${section('Activities &amp; experience', timeline(profile.activities, 'title', 'org'))}
-    ${section('Skills', skills())}
-    ${section('Qualifications', `<ul class="check-list">${profile.qualifications.map((q) => `<li>${escapeHTML(q)}</li>`).join('')}</ul>`)}
-    ${section('Interests', `<ul class="tags" role="list">${profile.interests.map((i) => `<li class="tag">${escapeHTML(i)}</li>`).join('')}</ul>`)}
-    ${links.length ? section('Links', `<ul class="link-list" role="list">${links.map((l) => `<li><a href="${escapeHTML(l.url)}" target="_blank" rel="noopener">${escapeHTML(l.label)}</a></li>`).join('')}</ul>`) : ''}
+    <div class="tabs" role="tablist" aria-label="About me">
+      ${TABS.map(
+        (tab, i) => `<button class="tabs__tab" type="button" role="tab" id="tab-${tab.id}" aria-controls="panel-${tab.id}"
+                       aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${tab.label}</button>`,
+      ).join('')}
+    </div>
+    ${TABS.map(
+      (tab, i) => `<section class="tabs__panel" role="tabpanel" id="panel-${tab.id}" aria-labelledby="tab-${tab.id}"
+                     tabindex="0" ${i === 0 ? '' : 'hidden'}>${tab.render()}</section>`,
+    ).join('')}
   `;
+
+  const tabs = [...container.querySelectorAll('[role="tab"]')];
+
+  function select(tab, focus = false) {
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+      container.querySelector(`#${t.getAttribute('aria-controls')}`).hidden = !selected;
+    });
+    if (focus) tab.focus();
+  }
+
+  container.querySelector('[role="tablist"]').addEventListener('click', (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) select(tab);
+  });
+
+  // Arrow keys move between tabs (standard tab pattern).
+  container.querySelector('[role="tablist"]').addEventListener('keydown', (event) => {
+    const index = tabs.indexOf(document.activeElement);
+    if (index < 0) return;
+    const moves = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: tabs.length - 1 - index };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    select(tabs[(index + moves[event.key] + tabs.length) % tabs.length], true);
+  });
 }

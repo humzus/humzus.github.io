@@ -1,47 +1,57 @@
 /* ==========================================================================
-   base.css — design tokens, reset, typography and small shared utilities.
-   Every other stylesheet builds on the variables defined here.
+   base.css — design tokens, reset, typography and shared utilities.
+
+   Visual language: "paper & ink". Warm paper surfaces, 1px ink hairlines,
+   one cobalt accent. Instrument Serif for display type, Geist for the UI,
+   Geist Mono for labels and the terminal.
+
+   Every colour is a variable, so the secret Arcade theme (bottom of file)
+   can recolour the whole OS by swapping tokens.
    ========================================================================== */
 
 :root {
   /* Typography */
-  --font-ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --text-xs: 0.6875rem;  /* 11px — mono labels */
+  --text-sm: 0.8125rem;  /* 13px */
+  --text-md: 0.9375rem;  /* 15px — body */
+  --text-lg: 1.125rem;
 
   /* Layout */
-  --menubar-h: 40px;
-  --taskbar-h: 52px;
-  --radius: 12px;
-  --radius-sm: 8px;
+  --menubar-h: 38px;
+  --taskbar-h: 44px;
+  --radius: 4px;
+  --radius-sm: 2px;
+  --space: 8px;
 
-  /* Colour palette */
-  --c-wall-1: #0d1726;
-  --c-wall-2: #1b3354;
-  --c-wall-3: #2a5d6e;
-  --c-accent: #f4a259;      /* amber */
-  --c-accent-dark: #c9772f;
-  --c-accent-2: #5bc0be;    /* teal */
-  --c-accent-3: #e76f51;    /* coral */
-  --c-accent-4: #8d7bf0;    /* violet */
+  /* Colour: paper & ink */
+  --paper: #e8e6df;        /* desktop */
+  --paper-2: #f5f4ef;      /* window surface */
+  --paper-3: #dedbd2;      /* subtle fills, inactive chrome */
+  --ink: #141414;          /* text, hairlines, active chrome */
+  --ink-2: #45443f;        /* secondary text */
+  --muted: #7d7a72;        /* captions, labels */
+  --line: #141414;
+  --line-soft: rgba(20, 20, 20, 0.14);
+  --grid: rgba(20, 20, 20, 0.055);
+  --accent: #2f3cff;       /* cobalt */
+  --accent-soft: rgba(47, 60, 255, 0.1);
+  --on-accent: #ffffff;
+  --on-ink: #f5f4ef;
+  --danger: #e5432d;
 
-  --c-text: #1d2128;
-  --c-text-muted: #5b6372;
-  --c-window: #fbf8f1;
-  --c-window-alt: #f2ede2;
-  --c-window-border: #d8d0bf;
-  --c-chrome: #e8e1d2;
-
-  --c-bar: rgba(10, 17, 29, 0.86);
-  --c-bar-text: #eef2f7;
-  --c-bar-muted: #9aa7ba;
-
-  --c-term-bg: #111a26;
-  --c-term-text: #d7e3f0;
+  --term-bg: #141414;
+  --term-text: #e8e6df;
+  --term-muted: #8a877e;
+  --term-accent: #a7adff;
+  --term-error: #ff8f7a;
 
   /* Effects */
-  --shadow-window: 0 22px 60px rgba(0, 0, 0, 0.38), 0 3px 8px rgba(0, 0, 0, 0.22);
-  --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.18);
-  --focus-ring: 0 0 0 3px rgba(244, 162, 89, 0.75);
+  --shadow: 0 1px 0 rgba(20, 20, 20, 0.04), 0 18px 40px -18px rgba(20, 20, 20, 0.35);
+  --focus-ring: 0 0 0 2px var(--paper-2), 0 0 0 4px var(--accent);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -60,21 +70,15 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-ui);
-  font-size: 1rem;
+  font-size: var(--text-md);
   line-height: 1.55;
-  color: var(--c-text);
-  background-color: var(--c-wall-1);
+  color: var(--ink);
+  background-color: var(--paper);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
 }
 
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-figure {
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd {
   margin: 0;
 }
 
@@ -108,9 +112,31 @@ button {
   display: none !important;
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
+}
+
+/* ---------- Type helpers ---------- */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
 /* ---------- Utilities ---------- */
@@ -132,10 +158,10 @@ button {
   top: -60px;
   z-index: 10000;
   padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--c-accent);
-  color: #1d2128;
-  font-weight: 600;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
   text-decoration: none;
   transition: top 0.2s var(--ease);
 }
@@ -154,39 +180,101 @@ button {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
-  padding: 0.6em 1.1em;
-  border: 1px solid var(--c-window-border);
-  border-radius: 999px;
-  background: #fff;
-  font-weight: 600;
-  font-size: 0.95rem;
+  gap: 0.55em;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: transform 0.15s var(--ease), background-color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn .icon {
+  width: 14px;
+  height: 14px;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
-  border-color: var(--c-text-muted);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .btn--primary {
-  background: var(--c-accent);
-  border-color: var(--c-accent);
-  color: #1d2128;
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .btn--primary:hover {
-  background: #f6b273;
-  border-color: var(--c-accent-dark);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
-/* ---------- Tags (skills, tools, interests) ---------- */
+.btn--ghost {
+  border-color: transparent;
+}
+
+.btn--ghost:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+/* ---------- Tags ---------- */
 .tag {
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: var(--c-chrome);
-  font-size: 0.84rem;
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+/* ---------- Secret Arcade theme (unlocked with the Konami code) ---------- */
+:root[data-theme="arcade"] {
+  --paper: #0b0c0a;
+  --paper-2: #10120e;
+  --paper-3: #191c15;
+  --ink: #c8ff4d;
+  --ink-2: #a6d63f;
+  --muted: #6b8a32;
+  --line: #c8ff4d;
+  --line-soft: rgba(200, 255, 77, 0.22);
+  --grid: rgba(200, 255, 77, 0.06);
+  --accent: #ff4fd8;
+  --accent-soft: rgba(255, 79, 216, 0.14);
+  --on-accent: #0b0c0a;
+  --on-ink: #0b0c0a;
+  --danger: #ff4fd8;
+  --term-bg: #050604;
+  --term-text: #c8ff4d;
+  --term-muted: #6b8a32;
+  --term-accent: #ff4fd8;
+  --term-error: #ff4fd8;
+  --shadow: 0 0 0 1px rgba(200, 255, 77, 0.08), 0 0 32px rgba(200, 255, 77, 0.08);
+}
+
+/* CRT scanlines over everything in Arcade mode */
+:root[data-theme="arcade"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="arcade"] img {
+  filter: grayscale(1) contrast(1.1) sepia(1) hue-rotate(40deg) saturate(3);
 }
 
 /* ---------- Motion preferences ---------- */

@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · HamzaOS</title>
-  <meta name="description" content="Hamza's projects: Project 1, Hour of Code and Robotics, browsable in a file explorer.">
+  <meta name="description" content="Hamza Hamzayev's projects: Project 1, Hour of Code and Robotics, browsable in a file explorer.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>try { if (localStorage.getItem('hamzaos:theme') === 'arcade') document.documentElement.dataset.theme = 'arcade'; } catch (e) {}</script>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages/projects.css">
 </head>
@@ -25,21 +26,21 @@
       </li>
       <li>
         <a class="desktop-icon" href="about.html">
-          <span class="desktop-icon__glyph desktop-icon__glyph--teal" data-icon="terminal"></span>
-          <span class="desktop-icon__label">About.app</span>
+          <span class="desktop-icon__glyph" data-icon="terminal"></span>
+          <span class="desktop-icon__label">About</span>
         </a>
       </li>
       <li>
         <button class="desktop-icon" type="button" data-open-window="win-explorer">
-          <span class="desktop-icon__glyph desktop-icon__glyph--violet" data-icon="folder"></span>
+          <span class="desktop-icon__glyph" data-icon="folder"></span>
           <span class="desktop-icon__label">Projects</span>
         </button>
       </li>
     </ul>
 
     <!-- File explorer, filled from js/data/projects.js -->
-    <section class="window" id="win-explorer" data-window data-title="Projects: File Explorer" data-window-icon="folder"
-             style="--x: 128px; --y: 24px; --w: calc(100% - 152px); --h: calc(100% - 56px);">
+    <section class="window" id="win-explorer" data-window data-title="Projects" data-window-icon="folder"
+             style="--x: 132px; --y: 32px; --w: calc(100% - 164px); --h: calc(100% - 64px);">
       <div class="window__body window__body--flush" data-explorer></div>
     </section>
 

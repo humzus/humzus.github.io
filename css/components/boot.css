@@ -1,74 +1,97 @@
 /* ==========================================================================
-   boot.css — the one-time "booting HamzaOS" splash screen.
+   boot.css — the one-time start-up screen: a short "power-on self test"
+   log typed out line by line, then a progress rule.
    ========================================================================== */
 
 .boot {
   position: fixed;
   inset: 0;
   z-index: 5000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  background: var(--c-wall-1);
-  color: var(--c-bar-text);
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
   cursor: pointer;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.45s ease, transform 0.45s var(--ease);
 }
 
 .boot.is-done {
   opacity: 0;
+  transform: scale(1.02);
   pointer-events: none;
 }
 
-.boot__logo .icon {
-  width: 72px;
-  height: 72px;
-  color: var(--c-accent);
-  animation: boot-pulse 1.2s ease-in-out infinite;
+.boot__inner {
+  width: min(420px, calc(100vw - 48px));
+}
+
+.boot__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.boot__brand .icon {
+  width: 34px;
+  height: 34px;
 }
 
 .boot__name {
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
 }
 
-.boot__bar {
-  width: 220px;
-  height: 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+.boot__log {
+  min-height: 7.5em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.boot__bar span {
+.boot__log span {
+  display: block;
+  animation: boot-line 0.18s steps(2) both;
+}
+
+.boot__log b {
+  float: right;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.boot__rule {
+  height: 2px;
+  margin-top: 18px;
+  background: var(--line-soft);
+}
+
+.boot__rule span {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--c-accent-2), var(--c-accent));
-  animation: boot-progress 1.4s var(--ease) forwards;
-}
-
-.boot__message {
-  color: var(--c-bar-muted);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  background: var(--accent);
+  animation: boot-progress 1.5s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 }
 
 .boot__hint {
   position: absolute;
-  bottom: 1.5rem;
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 0.75rem;
+  bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@keyframes boot-line {
+  from { opacity: 0; }
 }
 
 @keyframes boot-progress {
   from { width: 0; }
   to { width: 100%; }
-}
-
-@keyframes boot-pulse {
-  50% { transform: scale(1.06); }
 }

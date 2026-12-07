@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · HamzaOS</title>
-  <meta name="description" content="HamzaOS: Hamza's portfolio website, built like a desktop operating system.">
+  <meta name="description" content="HamzaOS: Hamza Hamzayev's portfolio website, built like a desktop operating system.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>try { if (localStorage.getItem('hamzaos:theme') === 'arcade') document.documentElement.dataset.theme = 'arcade'; } catch (e) {}</script>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages/home.css">
 </head>
@@ -24,67 +25,47 @@
         </button>
       </li>
       <li>
+        <button class="desktop-icon" type="button" data-open-window="win-facts">
+          <span class="desktop-icon__glyph" data-icon="info"></span>
+          <span class="desktop-icon__label">Facts</span>
+        </button>
+      </li>
+      <li>
         <a class="desktop-icon" href="about.html">
-          <span class="desktop-icon__glyph desktop-icon__glyph--teal" data-icon="terminal"></span>
-          <span class="desktop-icon__label">About.app</span>
+          <span class="desktop-icon__glyph" data-icon="terminal"></span>
+          <span class="desktop-icon__label">About</span>
         </a>
       </li>
       <li>
         <a class="desktop-icon" href="projects.html">
-          <span class="desktop-icon__glyph desktop-icon__glyph--violet" data-icon="folder"></span>
+          <span class="desktop-icon__glyph" data-icon="folder"></span>
           <span class="desktop-icon__label">Projects</span>
         </a>
       </li>
-      <li>
-        <button class="desktop-icon" type="button" data-tour-start>
-          <span class="desktop-icon__glyph desktop-icon__glyph--gold" data-icon="map"></span>
-          <span class="desktop-icon__label">Tutorial</span>
-        </button>
-      </li>
-      <li>
-        <button class="desktop-icon" type="button" data-open-window="win-readme">
-          <span class="desktop-icon__glyph desktop-icon__glyph--slate" data-icon="file"></span>
-          <span class="desktop-icon__label">readme.txt</span>
-        </button>
-      </li>
     </ul>
 
-    <!-- Readme: how to use the site -->
-    <section class="window" id="win-readme" data-window data-title="readme.txt" data-window-icon="file"
-             style="--x: 66%; --y: 380px; --w: 340px;">
-      <div class="window__body readme">
-        <p class="readme__lead">This site works like a desktop.</p>
-        <ul class="readme__list">
-          <li><strong>Drag</strong> a window by its title bar.</li>
-          <li><strong>Minimize</strong> it and get it back from the taskbar.</li>
-          <li><strong>Close</strong> it and reopen it from the desktop icons.</li>
-          <li>The <strong>trophy</strong> in the top bar tracks achievements. Some are hidden.</li>
-        </ul>
-      </div>
-    </section>
-
     <!-- Quick facts, filled from js/data/profile.js -->
-    <section class="window" id="win-sysinfo" data-window data-title="system.info" data-window-icon="info"
-             style="--x: 66%; --y: 40px; --w: 340px;">
+    <section class="window window--facts" id="win-facts" data-window data-title="Quick facts" data-window-icon="info"
+             style="--x: calc(100% - 352px); --y: 64px; --w: 320px;">
       <div class="window__body">
         <dl class="facts" data-facts></dl>
       </div>
     </section>
 
-    <!-- Main welcome window, filled from js/data/profile.js -->
-    <section class="window window--welcome" id="win-welcome" data-window data-title="Welcome to HamzaOS"
-             data-window-icon="user" style="--x: 13%; --y: 60px; --w: 690px;">
+    <!-- Welcome window, filled from js/data/profile.js -->
+    <section class="window window--welcome" id="win-welcome" data-window data-title="Welcome" data-window-icon="user"
+             style="--x: 132px; --y: 40px; --w: 680px;">
       <div class="window__body welcome">
         <img class="welcome__photo" data-profile-photo src="assets/images/profile.svg" alt="Portrait of Hamza Hamzayev"
-             width="220" height="220">
+             width="200" height="240">
         <div class="welcome__text">
-          <p class="welcome__eyebrow">Hi, I'm</p>
-          <h2 class="welcome__name" data-profile="name">Hamza Hamzayev</h2>
+          <p class="label">Hello, I'm</p>
+          <h2 class="welcome__name display" data-profile="name">Hamza Hamzayev</h2>
           <p class="welcome__tagline" data-profile="tagline"></p>
           <p class="welcome__summary" data-profile="summary"></p>
           <div class="welcome__actions">
-            <a class="btn btn--primary" href="about.html"><span data-icon="terminal"></span>Open About.app</a>
-            <a class="btn" href="projects.html"><span data-icon="folder"></span>Browse projects</a>
+            <a class="btn btn--primary" href="about.html">About me <span data-icon="arrowRight"></span></a>
+            <a class="btn" href="projects.html">Projects</a>
           </div>
         </div>
       </div>

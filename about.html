@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · HamzaOS</title>
-  <meta name="description" content="About Hamza: background, education, skills and activities, explorable through a terminal.">
+  <meta name="description" content="About Hamza Hamzayev: background, education, skills and activities, explorable through a terminal.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>try { if (localStorage.getItem('hamzaos:theme') === 'arcade') document.documentElement.dataset.theme = 'arcade'; } catch (e) {}</script>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages/about.css">
 </head>
@@ -14,7 +15,7 @@
   <header class="menubar" data-shell="menubar"></header>
 
   <main class="desktop" id="desktop">
-    <h1 class="visually-hidden">HamzaOS: About Hamza</h1>
+    <h1 class="visually-hidden">HamzaOS: About Hamza Hamzayev</h1>
 
     <ul class="desktop-icons" aria-label="Desktop shortcuts">
       <li>
@@ -25,33 +26,33 @@
       </li>
       <li>
         <button class="desktop-icon" type="button" data-open-window="win-terminal">
-          <span class="desktop-icon__glyph desktop-icon__glyph--teal" data-icon="terminal"></span>
+          <span class="desktop-icon__glyph" data-icon="terminal"></span>
           <span class="desktop-icon__label">Terminal</span>
         </button>
       </li>
       <li>
         <button class="desktop-icon" type="button" data-open-window="win-about">
-          <span class="desktop-icon__glyph desktop-icon__glyph--slate" data-icon="file"></span>
-          <span class="desktop-icon__label">About_Me.txt</span>
+          <span class="desktop-icon__glyph" data-icon="file"></span>
+          <span class="desktop-icon__label">About_Me</span>
         </button>
       </li>
       <li>
         <a class="desktop-icon" href="projects.html">
-          <span class="desktop-icon__glyph desktop-icon__glyph--violet" data-icon="folder"></span>
+          <span class="desktop-icon__glyph" data-icon="folder"></span>
           <span class="desktop-icon__label">Projects</span>
         </a>
       </li>
     </ul>
 
-    <!-- Readable version of the same information -->
+    <!-- Readable version of the same information, in tabs -->
     <section class="window" id="win-about" data-window data-title="About_Me.txt" data-window-icon="file"
-             style="--x: calc(52% + 6px); --y: 48px; --w: calc(48% - 26px); --h: calc(100% - 72px);">
+             style="--x: calc(54% + 4px); --y: 56px; --w: calc(46% - 28px); --h: calc(100% - 88px);">
       <article class="window__body about-panel" data-about-panel></article>
     </section>
 
     <!-- Interactive terminal -->
-    <section class="window window--terminal" id="win-terminal" data-window data-title="Terminal: hamza@hamzaos"
-             data-window-icon="terminal" style="--x: 128px; --y: 24px; --w: calc(52% - 134px); --h: calc(100% - 56px);">
+    <section class="window window--terminal" id="win-terminal" data-window data-title="Terminal" data-window-icon="terminal"
+             style="--x: 132px; --y: 32px; --w: calc(54% - 140px); --h: calc(100% - 64px);">
       <div class="window__body window__body--flush" data-terminal></div>
     </section>
   </main>

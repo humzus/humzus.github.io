@@ -2,15 +2,18 @@
    window.css — the draggable window component used on every page.
    Position and size come from CSS variables set in the HTML:
    --x (left), --y (top), --w (width), --h (optional height).
+
+   The focused window gets an inverted (ink) title bar, like classic
+   desktop systems, so it is always obvious which one is active.
    ========================================================================== */
 
 .window {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--c-window-border);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--c-window);
-  box-shadow: var(--shadow-window);
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
@@ -18,57 +21,64 @@
    windows.js adds these classes and waits for the animation to end.
    --to-taskbar-x/y hold the distance to the window's taskbar button. */
 .window.is-opening {
-  animation: window-open 0.26s var(--ease) var(--open-delay, 0ms) both;
+  animation: window-open 0.28s var(--ease) var(--open-delay, 0ms) both;
 }
 
 .window.is-closing {
-  animation: window-close 0.2s ease-in forwards;
+  animation: window-close 0.18s ease-in forwards;
   pointer-events: none;
 }
 
 .window.is-minimizing {
-  animation: window-minimize 0.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  animation: window-minimize 0.32s cubic-bezier(0.5, 0, 0.75, 0) forwards;
   pointer-events: none;
 }
 
 .window.is-restoring {
-  animation: window-restore 0.32s var(--ease) both;
+  animation: window-restore 0.34s var(--ease) both;
 }
 
-/* Smooth maximize / restore and tutorial nudges (not used while dragging) */
+/* Smooth maximize / restore and tutorial nudges (never while dragging) */
 .window.is-resizing {
   transition:
-    left 0.28s var(--ease),
-    top 0.28s var(--ease),
-    width 0.28s var(--ease),
-    height 0.28s var(--ease);
+    left 0.3s var(--ease),
+    top 0.3s var(--ease),
+    width 0.3s var(--ease),
+    height 0.3s var(--ease);
 }
 
 @keyframes window-open {
   from {
     opacity: 0;
-    transform: scale(0.94) translateY(12px);
+    transform: translateY(10px) scale(0.985);
+    clip-path: inset(0 0 100% 0);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
 @keyframes window-close {
   to {
     opacity: 0;
-    transform: scale(0.94) translateY(8px);
+    transform: scale(0.97);
   }
 }
 
 @keyframes window-minimize {
   to {
     opacity: 0;
-    transform: translate(var(--to-taskbar-x, 0), var(--to-taskbar-y, 200px)) scale(0.12);
+    transform: translate(var(--to-taskbar-x, 0), var(--to-taskbar-y, 200px)) scale(0.1);
   }
 }
 
 @keyframes window-restore {
   from {
     opacity: 0;
-    transform: translate(var(--to-taskbar-x, 0), var(--to-taskbar-y, 200px)) scale(0.12);
+    transform: translate(var(--to-taskbar-x, 0), var(--to-taskbar-y, 200px)) scale(0.1);
   }
 }
 
@@ -76,70 +86,74 @@
 .window__titlebar {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 10px;
   flex-shrink: 0;
-  height: 42px;
-  padding: 0 0.4rem 0 0.85rem;
-  background: var(--c-chrome);
-  border-bottom: 1px solid var(--c-window-border);
+  height: 32px;
+  padding: 0 4px 0 12px;
+  background: var(--paper-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
   user-select: none;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-.window:not(.is-active) .window__titlebar {
-  background: var(--c-window-alt);
-  color: var(--c-text-muted);
+.window.is-active .window__titlebar {
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .window__icon {
   display: grid;
-  color: var(--c-accent-dark);
 }
 
 .window__icon .icon {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
 }
 
 .window__title {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .window__controls {
   display: flex;
-  gap: 0.15rem;
+  gap: 2px;
 }
 
 .window__btn {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 30px;
+  width: 26px;
+  height: 24px;
   padding: 0;
-  border: none;
-  border-radius: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--c-text-muted);
-  transition: background-color 0.12s, color 0.12s;
+  color: inherit;
+  transition: border-color 0.12s, background-color 0.12s, color 0.12s;
 }
 
 .window__btn .icon {
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
 }
 
 .window__btn:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: var(--c-text);
+  border-color: currentColor;
 }
 
 .window__btn--close:hover {
-  background: var(--c-accent-3);
+  border-color: var(--danger);
+  background: var(--danger);
   color: #fff;
 }
 
@@ -148,7 +162,9 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 1.25rem 1.4rem;
+  padding: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-soft) transparent;
 }
 
 .window__body--flush {
@@ -161,9 +177,9 @@
     position: absolute;
     left: var(--x, 15%);
     top: var(--y, 40px);
-    width: min(var(--w, 560px), calc(100% - 2.5rem));
+    width: min(var(--w, 560px), calc(100% - 48px));
     height: var(--h, auto);
-    max-height: calc(100% - var(--y, 40px) - 1.25rem);
+    max-height: calc(100% - var(--y, 40px) - 24px);
   }
 
   .window__titlebar {
@@ -172,8 +188,7 @@
   }
 
   .window.is-dragging {
-    opacity: 0.94;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 1px 0 rgba(20, 20, 20, 0.04), 0 28px 60px -20px rgba(20, 20, 20, 0.5);
   }
 
   .window.is-dragging .window__titlebar {
@@ -181,10 +196,10 @@
   }
 
   .window.is-maximized {
-    left: 0.75rem !important;
-    top: 0.75rem !important;
-    width: calc(100% - 1.5rem);
-    height: calc(100% - 1.5rem);
+    left: 12px !important;
+    top: 12px !important;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
     max-height: none;
   }
 
@@ -198,7 +213,7 @@
   .window {
     position: relative;
     width: 100%;
-    margin-bottom: 1rem;
+    margin-bottom: 16px;
     z-index: auto !important;
   }
 
@@ -208,5 +223,6 @@
 
   .window__body {
     max-height: none;
+    padding: 20px;
   }
 }
