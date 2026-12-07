@@ -7,10 +7,14 @@ import { renderShell } from './components/shell.js';
 import { hydrateIcons } from './core/icons.js';
 import { initClock } from './core/clock.js';
 import { initWindows } from './core/windows.js';
+import { runBootSequence } from './core/boot.js';
+import { initAchievements } from './core/achievements.js';
 
 export async function startOS(page) {
   renderShell(page);
   hydrateIcons();
   initClock();
   initWindows();
+  await runBootSequence();
+  initAchievements(page);
 }

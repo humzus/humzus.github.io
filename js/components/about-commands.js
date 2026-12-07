@@ -7,6 +7,7 @@ import { profile } from '../data/profile.js';
 import { site } from '../data/site.js';
 import { projects } from '../data/projects.js';
 import { escapeHTML, visibleLinks } from '../core/dom.js';
+import { getProgress } from '../core/achievements.js';
 
 const bar = (level, max = 5) => '█'.repeat(level * 2) + '░'.repeat((max - level) * 2);
 
@@ -188,6 +189,22 @@ export function createAboutCommands(actions = {}) {
       run(_, term) {
         term.print(`opening ${site.repoUrl} in a new tab…`, 'is-muted');
         window.open(site.repoUrl, '_blank', 'noopener');
+      },
+    },
+    {
+      name: 'achievements',
+      aliases: ['trophies'],
+      description: 'see what you have unlocked',
+      run(_, term) {
+        const { unlocked, total, list } = getProgress();
+        heading(term, `Achievements ${unlocked}/${total}`);
+        list.forEach((a) => {
+          const hidden = a.secret && !a.unlocked;
+          term.printHTML(
+            `  ${a.unlocked ? '<span class="is-accent">✓</span>' : '<span class="is-muted">·</span>'} ${escapeHTML(hidden ? '???' : a.title)}`
+              + ` <span class="is-muted">${escapeHTML(hidden ? 'secret' : a.description)}</span>`,
+          );
+        });
       },
     },
     {

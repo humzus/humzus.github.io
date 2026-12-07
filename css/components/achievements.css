@@ -1,0 +1,196 @@
+/* ==========================================================================
+   achievements.css — the achievements dropdown (from the menu bar trophy)
+   and the "Achievement unlocked" toast notifications.
+   ========================================================================== */
+
+/* ---------- Dropdown panel ---------- */
+.achievements {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0.75rem;
+  width: min(360px, calc(100vw - 1.5rem));
+  max-height: min(70vh, 620px);
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid var(--c-window-border);
+  border-radius: var(--radius);
+  background: var(--c-window);
+  box-shadow: var(--shadow-window);
+  color: var(--c-text);
+  animation: window-open 0.18s var(--ease);
+}
+
+.achievements__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.achievements__title {
+  font-size: 1.05rem;
+}
+
+.achievements__count {
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.achievements__progress {
+  height: 8px;
+  margin: 0.6rem 0 0.9rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--c-chrome);
+}
+
+.achievements__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-accent-2), var(--c-accent));
+  transition: width 0.4s var(--ease);
+}
+
+.achievements__list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.achievement {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--c-text-muted);
+}
+
+.achievement.is-unlocked {
+  background: rgba(244, 162, 89, 0.12);
+  color: var(--c-text);
+}
+
+.achievement__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--c-chrome);
+}
+
+.achievement.is-unlocked .achievement__icon {
+  background: linear-gradient(145deg, var(--c-accent), var(--c-accent-3));
+  color: #fff;
+}
+
+.achievement__icon .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.achievement__title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.achievement__desc {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.achievements__reset {
+  margin-top: 0.9rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--c-text-muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+.achievements__reset:hover {
+  color: var(--c-accent-3);
+}
+
+/* ---------- Toasts ---------- */
+.toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--taskbar-h) + 1rem);
+  z-index: 2000;
+  display: grid;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 260px;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: var(--c-bar);
+  color: var(--c-bar-text);
+  box-shadow: var(--shadow-window);
+  backdrop-filter: blur(14px);
+  animation: toast-in 0.35s var(--ease);
+}
+
+.toast.is-leaving {
+  animation: toast-out 0.25s ease-in forwards;
+}
+
+.toast__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, var(--c-accent), var(--c-accent-3));
+  color: #fff;
+}
+
+.toast__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.toast--gold .toast__icon {
+  background: linear-gradient(145deg, #ffe08a, #f4a259);
+  color: #1d2128;
+}
+
+.toast__label {
+  display: block;
+  color: var(--c-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.toast__title {
+  display: block;
+  font-weight: 600;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   boot.css — the one-time "booting HamzaOS" splash screen.
+   ========================================================================== */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background: var(--c-wall-1);
+  color: var(--c-bar-text);
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+
+.boot.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot__logo .icon {
+  width: 72px;
+  height: 72px;
+  color: var(--c-accent);
+  animation: boot-pulse 1.2s ease-in-out infinite;
+}
+
+.boot__name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.boot__bar {
+  width: 220px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.boot__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-accent-2), var(--c-accent));
+  animation: boot-progress 1.4s var(--ease) forwards;
+}
+
+.boot__message {
+  color: var(--c-bar-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.boot__hint {
+  position: absolute;
+  bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.75rem;
+}
+
+@keyframes boot-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes boot-pulse {
+  50% { transform: scale(1.06); }
+}
