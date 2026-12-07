@@ -4,15 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · HamzaOS</title>
+  <meta name="description" content="Hamza's projects: Project 1, Hour of Code and Robotics, browsable in a file explorer.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages/projects.css">
 </head>
 <body data-page="projects">
   <a class="skip-link" href="#desktop">Skip to content</a>
   <header class="menubar" data-shell="menubar"></header>
 
   <main class="desktop" id="desktop">
-    <h1 class="visually-hidden">HamzaOS — Projects</h1>
+    <h1 class="visually-hidden">HamzaOS: Projects</h1>
+
+    <ul class="desktop-icons" aria-label="Desktop shortcuts">
+      <li>
+        <a class="desktop-icon" href="index.html">
+          <span class="desktop-icon__glyph" data-icon="home"></span>
+          <span class="desktop-icon__label">Home</span>
+        </a>
+      </li>
+      <li>
+        <a class="desktop-icon" href="about.html">
+          <span class="desktop-icon__glyph desktop-icon__glyph--teal" data-icon="terminal"></span>
+          <span class="desktop-icon__label">About.app</span>
+        </a>
+      </li>
+      <li>
+        <button class="desktop-icon" type="button" data-open-window="win-explorer">
+          <span class="desktop-icon__glyph desktop-icon__glyph--violet" data-icon="folder"></span>
+          <span class="desktop-icon__label">Projects</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- File explorer, filled from js/data/projects.js -->
+    <section class="window" id="win-explorer" data-window data-title="Projects: File Explorer" data-window-icon="folder"
+             style="--x: 128px; --y: 24px; --w: calc(100% - 152px); --h: calc(100% - 56px);">
+      <div class="window__body window__body--flush" data-explorer></div>
+    </section>
+
+    <!-- Image viewer, opened from a project's screenshot -->
+    <section class="window window--viewer" id="win-viewer" data-window data-state="closed" data-title="Image Viewer"
+             data-window-icon="image" style="--x: 22%; --y: 60px; --w: 760px;">
+      <figure class="window__body viewer">
+        <img class="viewer__image" data-viewer-image src="assets/images/projects/project-1.svg" alt="" width="1200" height="750">
+        <figcaption class="viewer__caption" data-viewer-caption></figcaption>
+      </figure>
+    </section>
   </main>
 
   <footer class="taskbar" data-shell="taskbar"></footer>

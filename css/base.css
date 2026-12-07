@@ -181,6 +181,14 @@ button {
   border-color: var(--c-accent-dark);
 }
 
+/* ---------- Tags (skills, tools, interests) ---------- */
+.tag {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--c-chrome);
+  font-size: 0.84rem;
+}
+
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,

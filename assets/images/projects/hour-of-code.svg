@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Hour of Code screenshot placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a796ff"/>
+      <stop offset="1" stop-color="#3f2f9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <!-- stacked code blocks -->
+  <g font-family="Consolas, monospace" font-size="30" font-weight="700" fill="#fff">
+    <path d="M200 150h90l12 14h40l12-14h306v70H200Z" fill="#f4a259"/>
+    <text x="230" y="196">when run</text>
+    <path d="M240 220h90l12 14h40l12-14h346v70H240Z" fill="#5bc0be"/>
+    <text x="270" y="266">repeat 4 times</text>
+    <path d="M280 290h90l12 14h40l12-14h266v70H280Z" fill="#e76f51"/>
+    <text x="310" y="336">move forward</text>
+    <path d="M280 360h90l12 14h40l12-14h266v70H280Z" fill="#e76f51"/>
+    <text x="310" y="406">turn right 90°</text>
+    <path d="M240 430h90l12 14h40l12-14h346v40H240Z" fill="#5bc0be"/>
+  </g>
+  <!-- little stage with a path -->
+  <g transform="translate(780 150)">
+    <rect width="280" height="320" rx="18" fill="#fbf8f1"/>
+    <path d="M60 260V80h160v180Z" fill="none" stroke="#c9bfeb" stroke-width="10" stroke-dasharray="18 14"/>
+    <circle cx="60" cy="260" r="22" fill="#f4a259"/>
+    <rect x="200" y="62" width="40" height="40" rx="8" fill="#5bc0be"/>
+  </g>
+  <text x="600" y="660" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="30" font-weight="600" fill="#fff">Hour of Code · screenshot coming soon</text>
+</svg>

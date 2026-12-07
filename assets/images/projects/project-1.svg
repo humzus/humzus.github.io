@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Project 1 screenshot placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6c28b"/>
+      <stop offset="1" stop-color="#e76f51"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <g transform="translate(170 110)">
+    <rect width="860" height="520" rx="22" fill="#fbf8f1"/>
+    <rect width="860" height="56" rx="22" fill="#e8e1d2"/>
+    <rect y="34" width="860" height="22" fill="#e8e1d2"/>
+    <circle cx="34" cy="28" r="9" fill="#e76f51"/>
+    <circle cx="62" cy="28" r="9" fill="#f4a259"/>
+    <circle cx="90" cy="28" r="9" fill="#5bc0be"/>
+    <rect x="130" y="16" width="440" height="24" rx="12" fill="#fbf8f1"/>
+    <rect x="48" y="96" width="360" height="34" rx="8" fill="#1d2128"/>
+    <rect x="48" y="148" width="300" height="16" rx="8" fill="#b9b1a1"/>
+    <rect x="48" y="176" width="330" height="16" rx="8" fill="#b9b1a1"/>
+    <rect x="48" y="220" width="150" height="42" rx="21" fill="#f4a259"/>
+    <rect x="470" y="96" width="342" height="190" rx="16" fill="#5bc0be"/>
+    <rect x="48" y="320" width="236" height="150" rx="14" fill="#f2ede2"/>
+    <rect x="312" y="320" width="236" height="150" rx="14" fill="#f2ede2"/>
+    <rect x="576" y="320" width="236" height="150" rx="14" fill="#f2ede2"/>
+  </g>
+  <text x="600" y="700" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="30" font-weight="600" fill="#fff">Project 1 · screenshot coming soon</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Robotics photo placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fd3d1"/>
+      <stop offset="1" stop-color="#1b3354"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="590" rx="260" ry="26" fill="#0d1726" opacity="0.3"/>
+  <!-- antenna -->
+  <path d="M600 160v-50" stroke="#fbf8f1" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="600" cy="100" r="18" fill="#f4a259"/>
+  <!-- head -->
+  <rect x="470" y="160" width="260" height="170" rx="40" fill="#fbf8f1"/>
+  <rect x="505" y="200" width="190" height="90" rx="24" fill="#1d2128"/>
+  <circle cx="560" cy="245" r="20" fill="#5bc0be"/>
+  <circle cx="640" cy="245" r="20" fill="#5bc0be"/>
+  <!-- body -->
+  <rect x="440" y="350" width="320" height="200" rx="36" fill="#fbf8f1"/>
+  <rect x="510" y="395" width="180" height="22" rx="11" fill="#f4a259"/>
+  <rect x="510" y="435" width="120" height="22" rx="11" fill="#e8e1d2"/>
+  <rect x="510" y="475" width="150" height="22" rx="11" fill="#e8e1d2"/>
+  <!-- arms -->
+  <path d="M440 400l-80 70" stroke="#fbf8f1" stroke-width="26" stroke-linecap="round"/>
+  <path d="M760 400l80-70" stroke="#fbf8f1" stroke-width="26" stroke-linecap="round"/>
+  <!-- wheels -->
+  <circle cx="500" cy="565" r="38" fill="#1d2128"/>
+  <circle cx="700" cy="565" r="38" fill="#1d2128"/>
+  <circle cx="500" cy="565" r="12" fill="#e76f51"/>
+  <circle cx="700" cy="565" r="12" fill="#e76f51"/>
+  <text x="600" y="690" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="30" font-weight="600" fill="#fff">Robotics · photo coming soon</text>
+</svg>

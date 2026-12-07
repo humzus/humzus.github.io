@@ -274,13 +274,6 @@
   gap: 0.45rem;
 }
 
-.tag {
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: var(--c-chrome);
-  font-size: 0.85rem;
-}
-
 .link-list a {
   font-weight: 600;
   color: var(--c-accent-dark);

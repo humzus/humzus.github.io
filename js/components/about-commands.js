@@ -5,6 +5,7 @@
  */
 import { profile } from '../data/profile.js';
 import { site } from '../data/site.js';
+import { projects } from '../data/projects.js';
 import { escapeHTML, visibleLinks } from '../core/dom.js';
 
 const bar = (level, max = 5) => '█'.repeat(level * 2) + '░'.repeat((max - level) * 2);
@@ -117,6 +118,19 @@ export function createAboutCommands(actions = {}) {
       description: 'what I do when I am not coding',
       run(_, term) {
         term.print(profile.interests.map((item) => `#${item}`).join('  '));
+      },
+    },
+    {
+      name: 'projects',
+      description: 'list my projects',
+      run(_, term) {
+        heading(term, 'Projects');
+        projects.forEach((p, i) => {
+          term.printHTML(
+            `  ${i + 1}. <a href="projects.html#${escapeHTML(p.id)}">${escapeHTML(p.title)}</a> <span class="is-muted">· ${escapeHTML(p.summary)}</span>`,
+          );
+        });
+        term.print('Type "cd projects" to open the file explorer.', 'is-muted');
       },
     },
     {
