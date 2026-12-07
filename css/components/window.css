@@ -14,14 +14,61 @@
   overflow: hidden;
 }
 
+/* ---------- Open / close / minimize animations ----------
+   windows.js adds these classes and waits for the animation to end.
+   --to-taskbar-x/y hold the distance to the window's taskbar button. */
 .window.is-opening {
-  animation: window-open 0.22s var(--ease);
+  animation: window-open 0.26s var(--ease) var(--open-delay, 0ms) both;
+}
+
+.window.is-closing {
+  animation: window-close 0.2s ease-in forwards;
+  pointer-events: none;
+}
+
+.window.is-minimizing {
+  animation: window-minimize 0.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+
+.window.is-restoring {
+  animation: window-restore 0.32s var(--ease) both;
+}
+
+/* Smooth maximize / restore and tutorial nudges (not used while dragging) */
+.window.is-resizing {
+  transition:
+    left 0.28s var(--ease),
+    top 0.28s var(--ease),
+    width 0.28s var(--ease),
+    height 0.28s var(--ease);
 }
 
 @keyframes window-open {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: scale(0.94) translateY(12px);
+  }
+}
+
+@keyframes window-close {
+  to {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+}
+
+@keyframes window-minimize {
+  to {
+    opacity: 0;
+    transform: translate(var(--to-taskbar-x, 0), var(--to-taskbar-y, 200px)) scale(0.12);
+  }
+}
+
+@keyframes window-restore {
+  from {
+    opacity: 0;
+    transform: translate(var(--to-taskbar-x, 0), var(--to-taskbar-y, 200px)) scale(0.12);
   }
 }
 

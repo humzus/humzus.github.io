@@ -22,6 +22,46 @@ let taskbar = null;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
+/* ---------- Animation helpers ---------- */
+
+const ANIMATION_CLASSES = ['is-opening', 'is-closing', 'is-minimizing', 'is-restoring'];
+const ANIMATION_FALLBACK_MS = 700;
+
+/**
+ * Plays one of the CSS animations in window.css on a window and resolves
+ * when it ends. A timeout makes sure we never wait forever (e.g. if the
+ * browser skips the animation).
+ */
+function animate(el, className) {
+  return new Promise((resolve) => {
+    el.classList.remove(...ANIMATION_CLASSES);
+    void el.offsetWidth; // restart the animation if it is already applied
+    el.classList.add(className);
+
+    const done = () => {
+      clearTimeout(timer);
+      el.removeEventListener('animationend', onEnd);
+      el.classList.remove(className);
+      resolve();
+    };
+    const onEnd = (event) => {
+      if (event.target === el) done();
+    };
+    const timer = setTimeout(done, ANIMATION_FALLBACK_MS);
+    el.addEventListener('animationend', onEnd);
+  });
+}
+
+/** Stores the distance from a window to its taskbar button in CSS variables. */
+function aimAtTaskButton(entry) {
+  const from = entry.el.getBoundingClientRect();
+  const to = entry.taskButton.getBoundingClientRect();
+  const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+  const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+  entry.el.style.setProperty('--to-taskbar-x', `${dx}px`);
+  entry.el.style.setProperty('--to-taskbar-y', `${dy}px`);
+}
+
 /* ---------- Building ---------- */
 
 function buildTitleBar(win) {
@@ -95,29 +135,49 @@ export function focusWindow(id) {
   updateActive();
 }
 
-export function openWindow(id) {
+export async function openWindow(id) {
   const entry = windows.get(id);
-  if (!entry) return;
-  const wasClosed = entry.state !== 'open';
+  if (!entry || entry.animating) return;
+
+  const previous = entry.state;
   setState(id, 'open');
   focusWindow(id);
-  if (wasClosed) {
-    entry.el.classList.remove('is-opening');
-    void entry.el.offsetWidth; // restart the open animation
-    entry.el.classList.add('is-opening');
-    emit('window:open', { id });
-  }
   if (!DESKTOP_QUERY.matches) entry.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (previous === 'open') return;
+
+  entry.animating = true;
+  if (previous === 'minimized') {
+    aimAtTaskButton(entry);
+    await animate(entry.el, 'is-restoring');
+  } else {
+    await animate(entry.el, 'is-opening');
+  }
+  entry.animating = false;
+  emit('window:open', { id });
 }
 
-export function minimizeWindow(id) {
+export async function minimizeWindow(id) {
+  const entry = windows.get(id);
+  if (!entry || entry.state !== 'open' || entry.animating) return;
+
+  entry.animating = true;
+  aimAtTaskButton(entry);
+  await animate(entry.el, 'is-minimizing');
+  entry.animating = false;
+
   setState(id, 'minimized');
   emit('window:minimize', { id });
 }
 
-export function closeWindow(id) {
+export async function closeWindow(id) {
   const entry = windows.get(id);
-  if (!entry) return;
+  if (!entry || entry.state === 'closed' || entry.animating) return;
+
+  if (entry.state === 'open') {
+    entry.animating = true;
+    await animate(entry.el, 'is-closing');
+    entry.animating = false;
+  }
   entry.el.classList.remove('is-maximized');
   setState(id, 'closed');
   emit('window:close', { id });
@@ -126,10 +186,34 @@ export function closeWindow(id) {
 export function toggleMaximize(id) {
   const entry = windows.get(id);
   if (!entry || !DESKTOP_QUERY.matches) return;
+
+  // Animate position and size only while toggling, so dragging stays instant.
+  entry.el.classList.add('is-resizing');
+  clearTimeout(entry.resizeTimer);
+  entry.resizeTimer = setTimeout(() => entry.el.classList.remove('is-resizing'), 320);
+
   const maximized = entry.el.classList.toggle('is-maximized');
   focusWindow(id);
   if (maximized) emit('window:maximize', { id });
 }
+
+/**
+ * Slides a window by (dx, dy) pixels, as if the visitor dragged it.
+ * Used by the tutorial's "Do it for me" button.
+ */
+export function nudgeWindow(id, dx = 60, dy = 30) {
+  const entry = windows.get(id);
+  if (!entry || entry.state !== 'open') return;
+  if (DESKTOP_QUERY.matches && !entry.el.classList.contains('is-maximized')) {
+    entry.el.classList.add('is-resizing');
+    entry.el.style.left = `${entry.el.offsetLeft + dx}px`;
+    entry.el.style.top = `${entry.el.offsetTop + dy}px`;
+    setTimeout(() => entry.el.classList.remove('is-resizing'), 320);
+  }
+  emit('window:drag', { id });
+}
+
+export const getWindowState = (id) => windows.get(id)?.state;
 
 function onTaskButtonClick(id) {
   const entry = windows.get(id);
@@ -216,8 +300,16 @@ export function initWindows(root = document) {
   });
   hydrateIcons(root);
 
-  // Stack windows in document order, so the last one starts on top.
-  windows.forEach((_, id) => focusWindow(id));
+  // Stack windows in document order, so the last one starts on top,
+  // and let the open ones pop in one after another.
+  let delay = 0;
+  windows.forEach((entry, id) => {
+    focusWindow(id);
+    if (entry.state !== 'open') return;
+    entry.el.style.setProperty('--open-delay', `${delay}ms`);
+    animate(entry.el, 'is-opening').then(() => entry.el.style.removeProperty('--open-delay'));
+    delay += 70;
+  });
 
   // Anything with data-open-window="id" opens that window.
   document.addEventListener('click', (event) => {
