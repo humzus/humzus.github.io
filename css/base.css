@@ -1,9 +1,10 @@
 /* ==========================================================================
    base.css — design tokens, reset, typography and shared utilities.
 
-   Visual language: "paper & ink". Warm paper surfaces, 1px ink hairlines,
-   one cobalt accent. Instrument Serif for display type, Geist for the UI,
-   Geist Mono for labels and the terminal.
+   Visual language: "midnight & marigold". A deep navy desktop, off-white
+   text, hairline outlines, a marigold accent and a teal second colour.
+   Space Grotesk for display type, Geist for the UI, Geist Mono for labels
+   and the terminal.
 
    Every colour is a variable, so the secret Arcade theme (bottom of file)
    can recolour the whole OS by swapping tokens.
@@ -11,7 +12,7 @@
 
 :root {
   /* Typography */
-  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
@@ -27,30 +28,34 @@
   --radius-sm: 2px;
   --space: 8px;
 
-  /* Colour: paper & ink */
-  --paper: #e8e6df;        /* desktop */
-  --paper-2: #f5f4ef;      /* window surface */
-  --paper-3: #dedbd2;      /* subtle fills, inactive chrome */
-  --ink: #141414;          /* text, hairlines, active chrome */
-  --ink-2: #45443f;        /* secondary text */
-  --muted: #7d7a72;        /* captions, labels */
-  --line: #141414;
-  --line-soft: rgba(20, 20, 20, 0.14);
-  --grid: rgba(20, 20, 20, 0.055);
-  --accent: #2f3cff;       /* cobalt */
-  --accent-soft: rgba(47, 60, 255, 0.1);
-  --on-accent: #ffffff;
-  --on-ink: #f5f4ef;
-  --danger: #e5432d;
+  /* Colour: midnight & marigold.
+     (The names come from the earlier light theme: "paper" is the
+     background, "ink" is text and strong lines.) */
+  --paper: #14161f;        /* desktop */
+  --paper-2: #1c1f2b;      /* window surface */
+  --paper-3: #252938;      /* subtle fills, inactive chrome */
+  --ink: #ece7da;          /* text, primary buttons */
+  --ink-2: #bcb7aa;        /* secondary text */
+  --muted: #80849a;        /* captions, labels */
+  --line: #3b4058;         /* window and control outlines */
+  --line-soft: rgba(236, 231, 218, 0.09);
+  --grid: rgba(236, 231, 218, 0.035);
+  --accent: #ffb627;       /* marigold */
+  --accent-soft: rgba(255, 182, 39, 0.12);
+  --accent-2: #3fc1b0;     /* teal */
+  --on-accent: #14161f;
+  --on-ink: #14161f;
+  --danger: #ff6b5a;
+  --dim: rgba(5, 6, 10, 0.55); /* behind the tour spotlight */
 
-  --term-bg: #141414;
-  --term-text: #e8e6df;
-  --term-muted: #8a877e;
-  --term-accent: #a7adff;
-  --term-error: #ff8f7a;
+  --term-bg: #10121a;
+  --term-text: #ece7da;
+  --term-muted: #6f7389;
+  --term-accent: #3fc1b0;
+  --term-error: #ff7b6b;
 
   /* Effects */
-  --shadow: 0 1px 0 rgba(20, 20, 20, 0.04), 0 18px 40px -18px rgba(20, 20, 20, 0.35);
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
   --focus-ring: 0 0 0 2px var(--paper-2), 0 0 0 4px var(--accent);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -134,8 +139,8 @@ button {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
@@ -251,6 +256,8 @@ button {
   --grid: rgba(200, 255, 77, 0.06);
   --accent: #ff4fd8;
   --accent-soft: rgba(255, 79, 216, 0.14);
+  --accent-2: #ff4fd8;
+  --dim: rgba(0, 0, 0, 0.5);
   --on-accent: #0b0c0a;
   --on-ink: #0b0c0a;
   --danger: #ff4fd8;

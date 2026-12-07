@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Project 1 screenshot placeholder">
-  <rect width="1200" height="750" fill="#e8e6df"/>
-  <g stroke="#141414" stroke-opacity="0.06">
+  <rect width="1200" height="750" fill="#14161F"/>
+  <g stroke="#ECE7DA" stroke-opacity="0.06">
     <path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/>
   </g>
   <!-- browser window -->
-  <g transform="translate(190 120)" stroke="#141414" stroke-width="3" fill="none">
-    <rect width="820" height="480" fill="#f5f4ef"/>
+  <g transform="translate(190 120)" stroke="#ECE7DA" stroke-width="3" fill="none">
+    <rect width="820" height="480" fill="#1C1F2B"/>
     <path d="M0 48h820"/>
     <rect x="18" y="16" width="16" height="16"/>
     <rect x="44" y="16" width="16" height="16"/>
-    <rect x="70" y="16" width="16" height="16" fill="#141414"/>
+    <rect x="70" y="16" width="16" height="16" fill="#ECE7DA"/>
     <rect x="300" y="14" width="300" height="20"/>
     <!-- hero -->
-    <rect x="48" y="96" width="340" height="30" fill="#141414"/>
+    <rect x="48" y="96" width="340" height="30" fill="#ECE7DA"/>
     <path d="M48 160h300M48 186h260"/>
-    <rect x="48" y="226" width="140" height="44" fill="#2f3cff" stroke="#2f3cff"/>
+    <rect x="48" y="226" width="140" height="44" fill="#FFB627" stroke="#FFB627"/>
     <rect x="440" y="96" width="332" height="174"/>
     <path d="M440 96l332 174M772 96L440 270" stroke-opacity="0.35"/>
     <!-- cards -->
@@ -22,6 +22,6 @@
     <rect x="297" y="318" width="226" height="118"/>
     <rect x="546" y="318" width="226" height="118"/>
   </g>
-  <text x="190" y="672" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#141414">PROJECT_01</text>
-  <text x="1010" y="672" text-anchor="end" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#7d7a72">SCREENSHOT COMING SOON</text>
+  <text x="190" y="672" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#ECE7DA">PROJECT_01</text>
+  <text x="1010" y="672" text-anchor="end" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#80849A">SCREENSHOT COMING SOON</text>
 </svg>

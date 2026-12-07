@@ -8,7 +8,7 @@ Built with plain HTML, CSS and JavaScript (no frameworks, no build step) and hos
 
 ## Design
 
-The look is called *paper & ink*: warm paper surfaces, 1px ink outlines and one cobalt accent, borrowing from Swiss print design and early desktop software. Display type is **Instrument Serif**, the interface uses **Geist** and labels and the terminal use **Geist Mono**. The focused window gets an inverted ink title bar, and the desktop backdrop is a large outlined clock. Every colour is a CSS variable in `css/base.css`.
+The look is called *midnight & marigold*: a deep navy desktop, off-white text, hairline outlines, a marigold accent and a teal second colour. Display type is **Space Grotesk**, the interface uses **Geist** and labels and the terminal use **Geist Mono**. The focused window gets a marigold title bar, and the desktop backdrop is a large outlined clock. Every colour is a CSS variable in `css/base.css`.
 
 ## Pages
 
@@ -75,6 +75,6 @@ ES modules don't load from `file://`, so serve the folder over HTTP. Any one of 
 
 ## Credits
 
-- Fonts: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), [Geist](https://fonts.google.com/specimen/Geist) and [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) via Google Fonts
+- Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), [Geist](https://fonts.google.com/specimen/Geist) and [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) via Google Fonts
 - GitHub mark: [GitHub logos](https://github.com/logos)
 - Built with the help of an AI coding assistant (Claude Code). The full chat is submitted with the project, as the assignment requires.

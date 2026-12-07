@@ -2,7 +2,7 @@
    main.css — entry stylesheet shared by every page.
    Page-specific styles live in css/pages/ and are linked separately.
    ========================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap");
 
 @import url("base.css");
 @import url("layout/shell.css");

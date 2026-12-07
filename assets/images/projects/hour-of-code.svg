@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Hour of Code screenshot placeholder">
-  <rect width="1200" height="750" fill="#e8e6df"/>
-  <g stroke="#141414" stroke-opacity="0.06">
+  <rect width="1200" height="750" fill="#14161F"/>
+  <g stroke="#ECE7DA" stroke-opacity="0.06">
     <path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/>
   </g>
   <!-- code blocks -->
-  <g font-family="Consolas, monospace" font-size="26" letter-spacing="1" stroke="#141414" stroke-width="3">
-    <path d="M190 150h80l10 12h40l10-12h270v64H190Z" fill="#141414"/>
-    <text x="214" y="192" fill="#f5f4ef" stroke="none">when run</text>
-    <path d="M230 214h80l10 12h40l10-12h310v64H230Z" fill="#f5f4ef"/>
-    <text x="254" y="256" fill="#141414" stroke="none">repeat 4 times</text>
-    <path d="M270 278h80l10 12h40l10-12h240v64H270Z" fill="#2f3cff" stroke="#2f3cff"/>
-    <text x="294" y="320" fill="#ffffff" stroke="none">move forward</text>
-    <path d="M270 342h80l10 12h40l10-12h240v64H270Z" fill="#2f3cff" stroke="#2f3cff"/>
-    <text x="294" y="384" fill="#ffffff" stroke="none">turn right 90°</text>
-    <path d="M230 406h80l10 12h40l10-12h310v36H230Z" fill="#f5f4ef"/>
+  <g font-family="Consolas, monospace" font-size="26" letter-spacing="1" stroke="#ECE7DA" stroke-width="3">
+    <path d="M190 150h80l10 12h40l10-12h270v64H190Z" fill="#ECE7DA"/>
+    <text x="214" y="192" fill="#1C1F2B" stroke="none">when run</text>
+    <path d="M230 214h80l10 12h40l10-12h310v64H230Z" fill="#1C1F2B"/>
+    <text x="254" y="256" fill="#ECE7DA" stroke="none">repeat 4 times</text>
+    <path d="M270 278h80l10 12h40l10-12h240v64H270Z" fill="#FFB627" stroke="#FFB627"/>
+    <text x="294" y="320" fill="#14161F" stroke="none">move forward</text>
+    <path d="M270 342h80l10 12h40l10-12h240v64H270Z" fill="#FFB627" stroke="#FFB627"/>
+    <text x="294" y="384" fill="#14161F" stroke="none">turn right 90°</text>
+    <path d="M230 406h80l10 12h40l10-12h310v36H230Z" fill="#1C1F2B"/>
   </g>
   <!-- stage -->
-  <g transform="translate(760 150)" stroke="#141414" stroke-width="3" fill="none">
-    <rect width="260" height="292" fill="#f5f4ef"/>
+  <g transform="translate(760 150)" stroke="#ECE7DA" stroke-width="3" fill="none">
+    <rect width="260" height="292" fill="#1C1F2B"/>
     <path d="M56 236V70h148v166Z" stroke-dasharray="14 12"/>
-    <rect x="40" y="220" width="32" height="32" fill="#141414"/>
-    <rect x="188" y="54" width="32" height="32" fill="#2f3cff" stroke="#2f3cff"/>
+    <rect x="40" y="220" width="32" height="32" fill="#ECE7DA"/>
+    <rect x="188" y="54" width="32" height="32" fill="#FFB627" stroke="#FFB627"/>
   </g>
-  <text x="190" y="672" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#141414">HOUR_OF_CODE</text>
-  <text x="1020" y="672" text-anchor="end" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#7d7a72">SCREENSHOT COMING SOON</text>
+  <text x="190" y="672" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#ECE7DA">HOUR_OF_CODE</text>
+  <text x="1020" y="672" text-anchor="end" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#80849A">SCREENSHOT COMING SOON</text>
 </svg>

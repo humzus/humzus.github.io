@@ -98,8 +98,8 @@
 }
 
 .window.is-active .window__titlebar {
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .window__icon {
