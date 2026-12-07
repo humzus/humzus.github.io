@@ -10,7 +10,7 @@
   z-index: 1500;
   border: 2px solid var(--accent);
   border-radius: var(--radius);
-  box-shadow: 0 0 0 200vmax var(--dim);
+  box-shadow: 0 0 0 200vmax rgba(20, 20, 20, 0.22);
   pointer-events: none;
   transition:
     transform 0.3s var(--ease),
@@ -71,8 +71,8 @@
   align-items: center;
   height: 32px;
   padding: 0 4px 0 12px;
-  background: var(--accent-2);
-  color: var(--on-accent);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .tour-card__step {

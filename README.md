@@ -8,7 +8,7 @@ Built with plain HTML, CSS and JavaScript (no frameworks, no build step) and hos
 
 ## Design
 
-The look is called *midnight & marigold*: a deep navy desktop, off-white text, hairline outlines, a marigold accent and a teal second colour. Display type is **Space Grotesk**, the interface uses **Geist** and labels and the terminal use **Geist Mono**. The focused window gets a marigold title bar, and the desktop backdrop is a large outlined clock. Every colour is a CSS variable in `css/base.css`.
+The look is called *paper & ink*: warm paper surfaces, 1px ink outlines and one cobalt accent, borrowing from Swiss print design and early desktop software. Display type is **Space Grotesk**, the interface uses **Geist** and labels and the terminal use **Geist Mono**. The focused window gets an inverted ink title bar, and the desktop backdrop is a large outlined clock. Every colour is a CSS variable in `css/base.css`.
 
 ## Pages
 
