@@ -7,11 +7,11 @@
  * Anything in [square brackets] is a placeholder to replace with your own words.
  */
 export const profile = {
-  name: 'Hamza [Last Name]',
+  name: 'Hamza Hamzayev',
   firstName: 'Hamza',
   username: 'hamza', // shown in the terminal prompt: hamza@hamzaos
   photo: 'assets/images/profile.svg', // swap for e.g. assets/images/profile.jpg
-  photoAlt: 'Portrait of Hamza',
+  photoAlt: 'Portrait of Hamza Hamzayev',
 
   tagline: '[Your major] student at [University] who likes to build things for the web.',
   summary:

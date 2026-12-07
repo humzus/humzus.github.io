@@ -4,7 +4,7 @@
  */
 export const site = {
   osName: 'HamzaOS',
-  owner: 'Hamza',
+  owner: 'Hamza Hamzayev',
   year: 2026,
   course: 'SITE 1101',
   repoUrl: 'https://github.com/humzus/humzus.github.io',
