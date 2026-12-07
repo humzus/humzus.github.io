@@ -1,0 +1,132 @@
+/* ==========================================================================
+   home.css — Home page windows: welcome, system.info and readme.txt.
+   ========================================================================== */
+
+/* ---------- Welcome window ---------- */
+.welcome {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.6rem;
+  align-items: start;
+  padding: 1.6rem;
+}
+
+.welcome__photo {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 4px solid #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.welcome__eyebrow {
+  color: var(--c-accent-dark);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.welcome__name {
+  margin: 0.1rem 0 0.4rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.welcome__tagline {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.welcome__summary {
+  margin-top: 0.75rem;
+  color: var(--c-text-muted);
+}
+
+.welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+
+/* ---------- system.info ---------- */
+.facts {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.facts__row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--c-window-border);
+}
+
+.facts__row:last-child {
+  border-bottom: none;
+}
+
+.facts dt {
+  color: var(--c-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding-top: 0.1rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---------- readme.txt ---------- */
+.readme {
+  font-size: 0.92rem;
+}
+
+.readme__lead {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.readme__list {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.1rem;
+}
+
+.readme__list li::marker {
+  color: var(--c-accent-dark);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 899px) {
+  /* Show the welcome window first when windows stack. */
+  .desktop {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop-icons { order: 0; }
+  #win-welcome { order: 1; }
+  #win-sysinfo { order: 2; }
+  #win-readme { order: 3; }
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .welcome__photo {
+    width: 160px;
+    height: 160px;
+  }
+
+  .welcome__actions {
+    justify-content: center;
+  }
+}
