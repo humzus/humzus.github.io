@@ -1,0 +1,336 @@
+/* ==========================================================================
+   shell.css — page layout: wallpaper, top menu bar (nav), desktop area,
+   desktop shortcut icons and the taskbar (footer).
+   ========================================================================== */
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(91, 192, 190, 0.28), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(244, 162, 89, 0.22), transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(150deg, var(--c-wall-1), var(--c-wall-2) 55%, var(--c-wall-3));
+  background-attachment: fixed;
+}
+
+/* ---------- Menu bar (navigation) ---------- */
+.menubar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: var(--menubar-h);
+  padding: 0 1rem;
+  background: var(--c-bar);
+  color: var(--c-bar-text);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.menubar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menubar__brand .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--c-accent);
+}
+
+.menubar__nav ul {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.menubar__link {
+  display: block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  color: var(--c-bar-muted);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.menubar__link:hover {
+  color: var(--c-bar-text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menubar__link[aria-current="page"] {
+  color: #1d2128;
+  background: var(--c-accent);
+  font-weight: 600;
+}
+
+.menubar__status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.menubar__trophy {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s;
+}
+
+.menubar__trophy:hover,
+.menubar__trophy[aria-expanded="true"] {
+  background: rgba(244, 162, 89, 0.22);
+}
+
+.menubar__trophy .icon {
+  color: var(--c-accent);
+  width: 17px;
+  height: 17px;
+}
+
+.menubar__clock {
+  color: var(--c-bar-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Desktop ---------- */
+.desktop {
+  position: relative;
+  flex: 1;
+  min-height: 600px;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+
+/* Shortcut icons down the left side of the desktop */
+.desktop-icons {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 96px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 96px;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.desktop-icon__glyph {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--c-accent), var(--c-accent-3));
+  box-shadow: var(--shadow-soft);
+  color: #fff;
+}
+
+.desktop-icon__glyph .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.desktop-icon__glyph--teal { background: linear-gradient(145deg, #6fd3d1, #2f8f9d); }
+.desktop-icon__glyph--violet { background: linear-gradient(145deg, #a796ff, #5f4bd1); }
+.desktop-icon__glyph--slate { background: linear-gradient(145deg, #8394ab, #46546a); }
+
+.desktop-icon__label {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Taskbar (footer) ---------- */
+.taskbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--taskbar-h);
+  padding: 0 0.75rem;
+  background: var(--c-bar);
+  color: var(--c-bar-text);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.taskbar__start {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--c-accent);
+}
+
+.taskbar__start .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.taskbar__windows {
+  display: flex;
+  flex: 1;
+  gap: 0.4rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.taskbar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 200px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.taskbar__item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskbar__item:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Small indicator line under the focused window's button */
+.taskbar__item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-accent);
+  transform: translateX(-50%);
+  transition: width 0.2s var(--ease);
+}
+
+.taskbar__item.is-active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.taskbar__item.is-active::after {
+  width: 40%;
+}
+
+.taskbar__item.is-minimized {
+  opacity: 0.6;
+}
+
+.taskbar__tray {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.taskbar__credit {
+  color: var(--c-bar-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.taskbar__github {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.taskbar__github:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: scale(1.06);
+}
+
+.taskbar__github .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 899px) {
+  .desktop {
+    min-height: 0;
+    padding: 1rem;
+    overflow: visible;
+  }
+
+  .desktop-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+    margin-bottom: 1rem;
+  }
+
+  .desktop-icon {
+    width: 84px;
+  }
+}
+
+@media (max-width: 640px) {
+  .menubar {
+    gap: 0.6rem;
+    padding: 0 0.6rem;
+  }
+
+  .menubar__brand span,
+  .menubar__clock,
+  .taskbar__credit {
+    display: none;
+  }
+
+  .menubar__link {
+    padding: 0.3rem 0.55rem;
+  }
+}
