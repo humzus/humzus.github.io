@@ -1,35 +1,38 @@
 /**
  * shell.js — renders the parts of the OS that appear on every page:
- * the top menu bar (site navigation), the desktop backdrop and the
+ * the top menu bar (site navigation), the poster backdrop and the
  * taskbar (site footer). The navigation is defined in one place only.
  */
 import { site } from '../data/site.js';
 import { icon } from '../core/icons.js';
 
+const number = (i) => String(i + 1).padStart(2, '0');
+
 function menuBarTemplate(activePage) {
   const links = site.nav
-    .map(({ id, label, href }) => {
+    .map(({ id, label, href }, i) => {
       const current = id === activePage ? ' aria-current="page"' : '';
-      return `<li><a class="menubar__link" href="${href}"${current}>${label}</a></li>`;
+      return `<li><a class="menubar__link" href="${href}"${current}><span class="menubar__num" aria-hidden="true">${number(i)}</span>${label}</a></li>`;
     })
     .join('');
 
   return `
     <a class="menubar__brand" href="index.html" aria-label="${site.osName}: home">
-      ${icon('logo')}<span>${site.osName}</span>
+      <i class="dot" aria-hidden="true"></i><span>${site.osName}</span>
     </a>
     <nav class="menubar__nav" aria-label="Main">
       <ul role="list">${links}</ul>
     </nav>
     <div class="menubar__status">
       <button class="menubar__btn" type="button" data-tour-start>
-        ${icon('map')}<span class="menubar__btn-label">Tour</span>
+        <span class="menubar__btn-label">Tour</span>
+        <span class="visually-hidden">: start the guided tour</span>
       </button>
-      <button class="menubar__btn menubar__btn--trophy" type="button" data-achievements-toggle
+      <button class="menubar__btn" type="button" data-achievements-toggle
               aria-expanded="false" aria-controls="achievements-panel">
-        ${icon('trophy')}
-        <span class="visually-hidden">Achievements:</span>
-        <span data-achievement-count>0/0</span>
+        <span class="menubar__btn-label">Achievements</span>
+        <span class="visually-hidden">:</span>
+        <span class="menubar__count" data-achievement-count>0/0</span>
       </button>
       <button class="menubar__btn" type="button" data-sound-toggle aria-pressed="true" aria-label="Sound effects">
         <span data-sound-icon>${icon('volume')}</span>
@@ -43,15 +46,20 @@ function menuBarTemplate(activePage) {
 function wallpaperTemplate() {
   return `
     <div class="wallpaper" aria-hidden="true">
-      <p class="wallpaper__time" data-clock-time></p>
-      <p class="wallpaper__date" data-clock-date></p>
+      <div class="wallpaper__grid">${'<i></i>'.repeat(12)}</div>
+      <div class="wallpaper__circle">
+        <div class="wallpaper__clock">
+          <p class="wallpaper__time" data-clock-time></p>
+          <p class="wallpaper__date" data-clock-date></p>
+        </div>
+      </div>
     </div>
   `;
 }
 
 function taskbarTemplate() {
   return `
-    <div class="taskbar__start" aria-hidden="true">${icon('logo')}</div>
+    <div class="taskbar__start" aria-hidden="true"><i class="dot"></i></div>
     <div class="taskbar__windows" role="toolbar" aria-label="Open windows" data-taskbar-windows></div>
     <div class="taskbar__tray">
       <p class="taskbar__credit">&copy; ${site.year} ${site.owner} / ${site.course}</p>

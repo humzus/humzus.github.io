@@ -8,7 +8,7 @@ Built with plain HTML, CSS and JavaScript (no frameworks, no build step) and hos
 
 ## Design
 
-The look is called *paper & ink*: warm paper surfaces, 1px ink outlines and one cobalt accent, borrowing from Swiss print design and early desktop software. Display type is **Space Grotesk**, the interface uses **Geist** and labels and the terminal use **Geist Mono**. The focused window gets an inverted ink title bar, and the desktop backdrop is a large outlined clock. Every colour is a CSS variable in `css/base.css`.
+The look is a *Swiss poster*: off-white paper, black and one signal red, laid out on a 12-column grid. One typeface, **Inter Tight**, does everything: huge, bold and tight for your name and headings, plain for the interface. **Geist Mono** is used only inside the terminal. Windows are poster panels with a 2px black frame and a hard offset shadow; the focused one gets a black title bar. The backdrop is a red circle with the clock inside it. Every colour is a CSS variable in `css/base.css`.
 
 ## Pages
 
@@ -75,6 +75,6 @@ ES modules don't load from `file://`, so serve the folder over HTTP. Any one of 
 
 ## Credits
 
-- Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), [Geist](https://fonts.google.com/specimen/Geist) and [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) via Google Fonts
+- Fonts: [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) and [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) via Google Fonts
 - GitHub mark: [GitHub logos](https://github.com/logos)
 - Built with the help of an AI coding assistant (Claude Code). The full chat is submitted with the project, as the assignment requires.

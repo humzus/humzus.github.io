@@ -8,9 +8,8 @@
   top: 0;
   left: 0;
   z-index: 1500;
-  border: 2px solid var(--accent);
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 200vmax rgba(20, 20, 20, 0.22);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 200vmax rgba(17, 17, 17, 0.18);
   pointer-events: none;
   transition:
     transform 0.3s var(--ease),
@@ -18,45 +17,12 @@
     height 0.3s var(--ease);
 }
 
-/* Corner ticks, like crop marks, pulsing gently */
-.tour-ring::before,
-.tour-ring::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--accent);
-  animation: tour-tick 1.6s ease-in-out infinite;
-}
-
-.tour-ring::before {
-  top: -8px;
-  left: -8px;
-  border-right: none;
-  border-bottom: none;
-}
-
-.tour-ring::after {
-  right: -8px;
-  bottom: -8px;
-  border-left: none;
-  border-top: none;
-}
-
-@keyframes tour-tick {
-  50% {
-    transform: scale(1.5);
-    opacity: 0.4;
-  }
-}
-
 /* ---------- Guide card ---------- */
 .tour-card {
   position: fixed;
   z-index: 1600;
   width: 340px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: var(--frame) solid var(--ink);
   background: var(--paper-2);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -69,8 +35,8 @@
 .tour-card__top {
   display: flex;
   align-items: center;
-  height: 32px;
-  padding: 0 4px 0 12px;
+  height: 34px;
+  padding: 0 6px 0 12px;
   background: var(--ink);
   color: var(--on-ink);
 }
@@ -80,10 +46,9 @@
   flex: 1;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .tour-card__step .icon {
@@ -113,8 +78,8 @@
 }
 
 .tour-card__bar {
-  height: 2px;
-  background: var(--line-soft);
+  height: 3px;
+  background: var(--paper-3);
 }
 
 .tour-card__bar span {
@@ -131,7 +96,7 @@
 .tour-card__title {
   font-family: var(--font-display);
   font-size: 1.75rem;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
@@ -148,7 +113,7 @@
   padding: 1px 5px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: var(--text-xs);
   color: var(--ink);
 }
@@ -166,10 +131,9 @@
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--accent);
 }
 

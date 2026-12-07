@@ -14,7 +14,7 @@
     <!-- hero -->
     <rect x="48" y="96" width="340" height="30" fill="#141414"/>
     <path d="M48 160h300M48 186h260"/>
-    <rect x="48" y="226" width="140" height="44" fill="#2f3cff" stroke="#2f3cff"/>
+    <rect x="48" y="226" width="140" height="44" fill="#e3241b" stroke="#e3241b"/>
     <rect x="440" y="96" width="332" height="174"/>
     <path d="M440 96l332 174M772 96L440 270" stroke-opacity="0.35"/>
     <!-- cards -->

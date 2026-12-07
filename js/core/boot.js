@@ -3,7 +3,6 @@
  * a "power-on self test" log types out, then the desktop appears.
  * Click or press any key to skip. Skipped for reduced-motion visitors.
  */
-import { icon } from './icons.js';
 import { play } from './sound.js';
 
 const SESSION_KEY = 'hamzaos:booted';
@@ -35,7 +34,7 @@ export function runBootSequence() {
   overlay.setAttribute('aria-hidden', 'true');
   overlay.innerHTML = `
     <div class="boot__inner">
-      <div class="boot__brand">${icon('logo')}<p class="boot__name">HamzaOS</p></div>
+      <div class="boot__brand"><i class="dot" aria-hidden="true"></i><p class="boot__name">HamzaOS</p></div>
       <div class="boot__log" data-boot-log></div>
       <div class="boot__rule"><span></span></div>
     </div>

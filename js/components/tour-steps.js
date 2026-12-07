@@ -23,7 +23,7 @@ export const tourSteps = [
   {
     page: 'home',
     title: 'Welcome to HamzaOS',
-    text: 'Every step unlocks an achievement. The counter by the trophy keeps score, and you already have one.',
+    text: 'Every step unlocks an achievement. <strong>Achievements</strong> in the menu bar keeps score, and you already have one.',
     target: '[data-achievements-toggle]',
   },
   {
@@ -175,7 +175,7 @@ export const tourSteps = [
       const { unlocked, total } = getProgress();
       return isUnlocked('root')
         ? `All ${total} achievements, including <strong>Root Access</strong>. The terminal now calls you <code>root</code>.`
-        : `${unlocked} of ${total} achievements. The trophy menu shows what’s left.`;
+        : `${unlocked} of ${total} achievements. Achievements in the menu bar shows what’s left.`;
     },
     target: '[data-achievements-toggle]',
   },

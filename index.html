@@ -15,7 +15,11 @@
   <header class="menubar" data-shell="menubar"></header>
 
   <main class="desktop" id="desktop">
-    <h1 class="visually-hidden">HamzaOS: Home</h1>
+    <!-- The poster: your name, set big. Filled from js/data/profile.js -->
+    <header class="poster">
+      <p class="poster__meta"><span>Portfolio &mdash; SITE 1101</span><span>Fall 2026</span></p>
+      <h1 class="poster__name display"><span data-profile="name">Hamza Hamzayev</span><span class="poster__dot" aria-hidden="true">.</span></h1>
+    </header>
 
     <ul class="desktop-icons" aria-label="Desktop shortcuts">
       <li>
@@ -44,30 +48,28 @@
       </li>
     </ul>
 
-    <!-- Quick facts, filled from js/data/profile.js -->
-    <section class="window window--facts" id="win-facts" data-window data-title="Quick facts" data-window-icon="info"
-             style="--x: calc(100% - 352px); --y: 64px; --w: 320px;">
-      <div class="window__body">
-        <dl class="facts" data-facts></dl>
-      </div>
-    </section>
-
     <!-- Welcome window, filled from js/data/profile.js -->
-    <section class="window window--welcome" id="win-welcome" data-window data-title="Welcome" data-window-icon="user"
-             style="--x: 132px; --y: 40px; --w: 680px;">
+    <section class="window window--welcome" id="win-welcome" data-window data-focus data-title="Welcome" data-window-icon="user"
+             style="--x: 132px; --y: max(250px, calc(100% - 372px)); --w: 690px;">
       <div class="window__body welcome">
         <img class="welcome__photo" data-profile-photo src="assets/images/profile.svg" alt="Portrait of Hamza Hamzayev"
-             width="200" height="240">
+             width="200" height="250">
         <div class="welcome__text">
-          <p class="label">Hello, I'm</p>
-          <h2 class="welcome__name display" data-profile="name">Hamza Hamzayev</h2>
-          <p class="welcome__tagline" data-profile="tagline"></p>
+          <h2 class="welcome__tagline display" data-profile="tagline"></h2>
           <p class="welcome__summary" data-profile="summary"></p>
           <div class="welcome__actions">
-            <a class="btn btn--primary" href="about.html">About me <span data-icon="arrowRight"></span></a>
+            <a class="btn btn--primary" href="about.html">About me</a>
             <a class="btn" href="projects.html">Projects</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Quick facts, filled from js/data/profile.js -->
+    <section class="window window--facts" id="win-facts" data-window data-title="Quick facts" data-window-icon="info"
+             style="--x: 870px; --y: max(250px, calc(100% - 372px)); --w: 320px;">
+      <div class="window__body">
+        <dl class="facts" data-facts></dl>
       </div>
     </section>
   </main>

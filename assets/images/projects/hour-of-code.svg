@@ -9,9 +9,9 @@
     <text x="214" y="192" fill="#f5f4ef" stroke="none">when run</text>
     <path d="M230 214h80l10 12h40l10-12h310v64H230Z" fill="#f5f4ef"/>
     <text x="254" y="256" fill="#141414" stroke="none">repeat 4 times</text>
-    <path d="M270 278h80l10 12h40l10-12h240v64H270Z" fill="#2f3cff" stroke="#2f3cff"/>
+    <path d="M270 278h80l10 12h40l10-12h240v64H270Z" fill="#e3241b" stroke="#e3241b"/>
     <text x="294" y="320" fill="#ffffff" stroke="none">move forward</text>
-    <path d="M270 342h80l10 12h40l10-12h240v64H270Z" fill="#2f3cff" stroke="#2f3cff"/>
+    <path d="M270 342h80l10 12h40l10-12h240v64H270Z" fill="#e3241b" stroke="#e3241b"/>
     <text x="294" y="384" fill="#ffffff" stroke="none">turn right 90°</text>
     <path d="M230 406h80l10 12h40l10-12h310v36H230Z" fill="#f5f4ef"/>
   </g>
@@ -20,7 +20,7 @@
     <rect width="260" height="292" fill="#f5f4ef"/>
     <path d="M56 236V70h148v166Z" stroke-dasharray="14 12"/>
     <rect x="40" y="220" width="32" height="32" fill="#141414"/>
-    <rect x="188" y="54" width="32" height="32" fill="#2f3cff" stroke="#2f3cff"/>
+    <rect x="188" y="54" width="32" height="32" fill="#e3241b" stroke="#e3241b"/>
   </g>
   <text x="190" y="672" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#141414">HOUR_OF_CODE</text>
   <text x="1020" y="672" text-anchor="end" font-family="Consolas, monospace" font-size="22" letter-spacing="3" fill="#7d7a72">SCREENSHOT COMING SOON</text>

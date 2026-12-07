@@ -1,65 +1,113 @@
 /* ==========================================================================
-   home.css — Home page: the Welcome window and Quick facts.
+   home.css — Home page: the name poster, the Welcome window and
+   Quick facts.
    ========================================================================== */
 
+/* ---------- Poster ---------- */
+.poster {
+  position: absolute;
+  inset: 0 24px auto 132px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.poster__meta {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1040px;
+  padding-top: 2px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.poster__meta span + span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.poster__name {
+  max-width: 9ch;
+  margin-top: 22px;
+  font-size: min(12.4vw, 20.5vh);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+}
+
+.poster__dot {
+  color: var(--accent);
+}
+
 /* ---------- Welcome ---------- */
+.window--welcome .window__body {
+  padding: 0;
+}
+
 .welcome {
   display: grid;
   grid-template-columns: 200px 1fr;
-  gap: 32px;
-  align-items: start;
-  padding: 32px;
 }
 
 .welcome__photo {
   width: 200px;
-  height: 240px;
+  height: 100%;
+  min-height: 250px;
   object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-right: var(--frame) solid var(--ink);
   background: var(--paper-3);
 }
 
 .welcome__text {
-  padding-top: 4px;
-}
-
-.welcome__name {
-  margin: 10px 0 16px;
-  font-size: clamp(2.6rem, 4.4vw, 3.6rem);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px;
 }
 
 .welcome__tagline {
-  max-width: 34ch;
-  font-size: var(--text-lg);
-  line-height: 1.45;
+  max-width: 22ch;
+  font-size: 1.875rem;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .welcome__summary {
   max-width: 44ch;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: var(--text-sm);
-  line-height: 1.6;
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  line-height: 1.55;
 }
 
 .welcome__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 24px;
 }
 
-/* ---------- Quick facts ---------- */
+/* ---------- Quick facts: a numbered list ---------- */
 .window--facts .window__body {
-  padding: 8px 20px;
+  padding: 0;
+}
+
+.facts {
+  counter-reset: fact;
 }
 
 .facts__row {
   display: grid;
-  gap: 2px;
-  padding: 12px 0;
+  grid-template-columns: 44px 1fr;
+  padding: 13px 16px 13px 0;
   border-bottom: 1px solid var(--line-soft);
+  counter-increment: fact;
+}
+
+.facts__row::before {
+  content: counter(fact);
+  grid-row: span 2;
+  padding-left: 16px;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .facts__row:last-child {
@@ -67,10 +115,8 @@
 }
 
 .facts dt {
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -85,20 +131,39 @@
     flex-direction: column;
   }
 
-  .desktop-icons { order: 0; }
-  #win-welcome { order: 1; }
-  #win-facts { order: 2; }
+  .poster {
+    position: relative;
+    inset: auto;
+    order: 0;
+    margin-bottom: 24px;
+  }
+
+  .poster__name {
+    font-size: 17vw;
+  }
+
+  .desktop-icons { order: 1; }
+  #win-welcome { order: 2; }
+  #win-facts { order: 3; }
 }
 
 @media (max-width: 600px) {
   .welcome {
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 20px;
   }
 
   .welcome__photo {
-    width: 140px;
-    height: 168px;
+    width: 100%;
+    height: 220px;
+    border-right: none;
+    border-bottom: var(--frame) solid var(--ink);
+  }
+
+  .welcome__text {
+    padding: 20px;
+  }
+
+  .welcome__tagline {
+    font-size: 1.5rem;
   }
 }

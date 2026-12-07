@@ -5,7 +5,7 @@
   </g>
   <circle cx="250" cy="230" r="92" fill="#f5f4ef" stroke="#141414" stroke-width="3"/>
   <path d="M74 600c10-140 86-226 176-226s166 86 176 226" fill="#f5f4ef" stroke="#141414" stroke-width="3"/>
-  <rect x="404" y="36" width="60" height="60" fill="#2f3cff"/>
+  <rect x="404" y="36" width="60" height="60" fill="#e3241b"/>
   <text x="36" y="66" font-family="Consolas, monospace" font-size="20" letter-spacing="2" fill="#141414">PHOTO.JPG</text>
   <text x="36" y="92" font-family="Consolas, monospace" font-size="16" letter-spacing="2" fill="#7d7a72">COMING SOON</text>
 </svg>

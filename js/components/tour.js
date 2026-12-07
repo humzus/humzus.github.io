@@ -148,7 +148,7 @@ export function initTour(page, steps) {
   function renderCard({ stepLabel, title, text, status = '', buttons, progress, back = index > 0 }) {
     card.innerHTML = `
       <div class="tour-card__top">
-        <span class="tour-card__step">${icon('map')}<span>${stepLabel}</span></span>
+        <span class="tour-card__step"><span>${stepLabel}</span></span>
         <button class="tour-card__close" type="button" data-tour="end" aria-label="End the tour">${icon('close')}</button>
       </div>
       ${progress === undefined ? '' : `<div class="tour-card__bar"><span style="width: ${progress}%"></span></div>`}
@@ -188,7 +188,7 @@ export function initTour(page, steps) {
     const buttons = [
       isTask && !done && step.action ? '<button class="btn" type="button" data-tour="do">Do it for me</button>' : '',
       !isTask || done
-        ? `<button class="btn btn--primary" type="button" data-tour="next">${isLast ? 'Finish' : `Next ${icon('arrowRight')}`}</button>`
+        ? `<button class="btn btn--primary" type="button" data-tour="next">${isLast ? 'Finish' : 'Next'}</button>`
         : '',
     ].join('');
 
@@ -213,7 +213,7 @@ export function initTour(page, steps) {
       progress: (index / steps.length) * 100,
       title: `Next stop: ${escapeHTML(info.label)}`,
       text: `This part of the tour is on the <strong>${escapeHTML(info.label)}</strong> page.`,
-      buttons: `<a class="btn btn--primary" href="${info.href}">Go to ${escapeHTML(info.label)} ${icon('arrowRight')}</a>`,
+      buttons: `<a class="btn btn--primary" href="${info.href}">Go to ${escapeHTML(info.label)}</a>`,
     });
   }
 
@@ -323,7 +323,7 @@ export function initTour(page, steps) {
       back: false,
       buttons: `
         <button class="btn btn--ghost" type="button" data-tour="end">Skip</button>
-        <button class="btn btn--primary" type="button" data-tour="start">Start tour ${icon('arrowRight')}</button>`,
+        <button class="btn btn--primary" type="button" data-tour="start">Start tour</button>`,
     });
   }
 

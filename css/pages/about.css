@@ -94,8 +94,6 @@
   margin-top: 8px;
   color: var(--term-muted);
   font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .terminal__cmd {
@@ -147,8 +145,6 @@
   flex-shrink: 0;
   color: var(--term-muted);
   font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .terminal__ask-list {
@@ -171,9 +167,9 @@
 
 .terminal__chip:hover,
 .terminal__chip:focus-visible {
-  border-color: var(--term-text);
-  background: var(--term-text);
-  color: var(--term-bg);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* ---------- About_Me.txt ---------- */
@@ -214,7 +210,7 @@
   display: flex;
   gap: 2px;
   padding: 0 24px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--frame) solid var(--ink);
   background: var(--paper-2);
   overflow-x: auto;
   scrollbar-width: none;
@@ -225,10 +221,9 @@
   padding: 10px 10px 11px;
   border: none;
   background: none;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -246,8 +241,8 @@
   position: absolute;
   left: 10px;
   right: 10px;
-  bottom: -1px;
-  height: 2px;
+  bottom: -2px;
+  height: 3px;
   background: var(--accent);
 }
 
@@ -305,13 +300,15 @@
 
 .timeline__period {
   padding-top: 2px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
 .timeline__title {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .timeline__sub {

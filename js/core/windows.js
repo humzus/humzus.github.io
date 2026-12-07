@@ -73,7 +73,7 @@ function buildTitleBar(win) {
   const bar = document.createElement('div');
   bar.className = 'window__titlebar';
   bar.innerHTML = `
-    <span class="window__icon">${icon(win.dataset.windowIcon || 'file')}</span>
+    <span class="window__num" aria-hidden="true">${String(windows.size + 1).padStart(2, '0')}</span>
     <h2 class="window__title" id="${titleId}">${title}</h2>
     <div class="window__controls">
       <button class="window__btn" type="button" data-action="minimize" aria-label="Minimize ${title}">${icon('minimize')}</button>
@@ -317,6 +317,10 @@ export function initWindows(root = document) {
     animate(entry.el, 'is-opening').then(() => entry.el.style.removeProperty('--open-delay'));
     delay += 70;
   });
+
+  // A window marked data-focus starts in front instead (e.g. Welcome).
+  const preferred = root.querySelector('[data-window][data-focus]');
+  if (preferred) focusWindow(preferred.id);
 
   // Anything with data-open-window="id" opens that window.
   document.addEventListener('click', (event) => {
