@@ -1,0 +1,165 @@
+/* ==========================================================================
+   window.css — the draggable window component used on every page.
+   Position and size come from CSS variables set in the HTML:
+   --x (left), --y (top), --w (width), --h (optional height).
+   ========================================================================== */
+
+.window {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-window-border);
+  border-radius: var(--radius);
+  background: var(--c-window);
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+}
+
+.window.is-opening {
+  animation: window-open 0.22s var(--ease);
+}
+
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+}
+
+/* ---------- Title bar ---------- */
+.window__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+  height: 42px;
+  padding: 0 0.4rem 0 0.85rem;
+  background: var(--c-chrome);
+  border-bottom: 1px solid var(--c-window-border);
+  user-select: none;
+}
+
+.window:not(.is-active) .window__titlebar {
+  background: var(--c-window-alt);
+  color: var(--c-text-muted);
+}
+
+.window__icon {
+  display: grid;
+  color: var(--c-accent-dark);
+}
+
+.window__icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.window__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.window__controls {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.window__btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--c-text-muted);
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.window__btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.window__btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--c-text);
+}
+
+.window__btn--close:hover {
+  background: var(--c-accent-3);
+  color: #fff;
+}
+
+/* ---------- Body ---------- */
+.window__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.25rem 1.4rem;
+}
+
+.window__body--flush {
+  padding: 0;
+}
+
+/* ---------- Desktop layout: free-floating windows ---------- */
+@media (min-width: 900px) {
+  .window {
+    position: absolute;
+    left: var(--x, 15%);
+    top: var(--y, 40px);
+    width: min(var(--w, 560px), calc(100% - 2.5rem));
+    height: var(--h, auto);
+    max-height: calc(100% - var(--y, 40px) - 1.25rem);
+  }
+
+  .window__titlebar {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .window.is-dragging {
+    opacity: 0.94;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  }
+
+  .window.is-dragging .window__titlebar {
+    cursor: grabbing;
+  }
+
+  .window.is-maximized {
+    left: 0.75rem !important;
+    top: 0.75rem !important;
+    width: calc(100% - 1.5rem);
+    height: calc(100% - 1.5rem);
+    max-height: none;
+  }
+
+  .window.is-maximized .window__titlebar {
+    cursor: default;
+  }
+}
+
+/* ---------- Small screens: windows stack in normal flow ---------- */
+@media (max-width: 899px) {
+  .window {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1rem;
+    z-index: auto !important;
+  }
+
+  .window__btn--max {
+    display: none;
+  }
+
+  .window__body {
+    max-height: none;
+  }
+}

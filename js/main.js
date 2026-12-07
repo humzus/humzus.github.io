@@ -6,9 +6,11 @@
 import { renderShell } from './components/shell.js';
 import { hydrateIcons } from './core/icons.js';
 import { initClock } from './core/clock.js';
+import { initWindows } from './core/windows.js';
 
 export async function startOS(page) {
   renderShell(page);
   hydrateIcons();
   initClock();
+  initWindows();
 }
