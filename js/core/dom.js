@@ -9,13 +9,6 @@ export function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ESCAPES[char]);
 }
 
-/** Shorthand for querySelector that throws a helpful error when missing. */
-export function $(selector, root = document) {
-  const el = root.querySelector(selector);
-  if (!el) throw new Error(`HamzaOS: element not found: ${selector}`);
-  return el;
-}
-
 /** Only keeps links that have a URL, so empty placeholders stay hidden. */
 export function visibleLinks(links = []) {
   return links.filter((link) => link.url);
