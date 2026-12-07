@@ -17,10 +17,10 @@ const terminal = createTerminal(document.querySelector('[data-terminal]'), {
   commands: createAboutCommands({ exit: () => closeWindow('win-terminal') }),
   // Unlocking every achievement ("Root Access") turns the prompt into root.
   getPrompt: () => (isUnlocked('root') ? 'root@hamzaos:~#' : `${profile.username}@hamzaos:~$`),
-  suggestions: ['help', 'whoami', 'skills', 'education', 'activities', 'ls'],
   banner: [
-    '<span class="is-accent">HamzaOS terminal</span> v1.0',
-    'Type <span class="terminal__cmd">help</span> to see what you can ask, or tap a command below.',
+    '<span class="is-accent">HamzaOS terminal</span> v2.0',
+    'This is a terminal: you ask it things by typing short commands.',
+    'Never used one? Just click a command in the menu below, or type <button class="terminal__link" type="button" data-command="whoami">whoami</button> and press Enter.',
     '',
   ],
 });

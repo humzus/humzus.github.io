@@ -92,13 +92,118 @@
   color: var(--c-accent-2);
 }
 
-.terminal__chips {
+/* Clickable command names inside the output */
+.terminal__link {
+  padding: 0 0.15em;
+  border: none;
+  border-radius: 3px;
+  background: none;
+  color: var(--c-accent);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.terminal__link:hover {
+  background: rgba(244, 162, 89, 0.18);
+  text-decoration-style: solid;
+}
+
+.terminal__next {
+  margin-top: 0.3rem;
+}
+
+/* Input with inline autocomplete ("ghost" text behind the input) */
+.terminal__field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.terminal__ghost {
+  position: absolute;
+  inset: 0;
+  color: #5d6b7d;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.terminal__ghost .is-typed {
+  color: transparent;
+}
+
+.terminal__field .terminal__input {
+  position: relative;
+  width: 100%;
+}
+
+/* ---------- Command menu ---------- */
+.terminal__menu {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 0.6rem 1rem 0.75rem;
+}
+
+.terminal__menu-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.terminal__hint {
+  flex: 1;
+  min-width: 0;
+  color: #b8c6d6;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+}
+
+.terminal__menu-toggle {
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: transparent;
+  color: #8796a8;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+}
+
+.terminal__menu-toggle:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.terminal__groups {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.terminal__group {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.terminal__group-label {
+  padding-top: 0.25rem;
+  color: #8796a8;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.terminal__group-cmds {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0.7rem 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.18);
+  gap: 0.35rem;
 }
 
 .terminal__chip {
@@ -112,9 +217,17 @@
   transition: background-color 0.15s, color 0.15s;
 }
 
-.terminal__chip:hover {
+.terminal__chip:hover,
+.terminal__chip:focus-visible {
   background: var(--c-accent-2);
   color: var(--c-term-bg);
+}
+
+@media (max-width: 520px) {
+  .terminal__group {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }
 
 /* ---------- Readable About_Me.txt ---------- */

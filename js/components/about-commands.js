@@ -2,12 +2,19 @@
  * about-commands.js — the commands understood by the About page terminal.
  * Every answer is built from js/data/profile.js, so the terminal and the
  * readable About_Me.txt panel always show the same information.
+ *
+ * `group` decides where a command appears in the menu and in `help`;
+ * `menu` is the text its menu button runs (false = not in the menu).
  */
 import { profile } from '../data/profile.js';
 import { site } from '../data/site.js';
 import { projects } from '../data/projects.js';
 import { escapeHTML, visibleLinks } from '../core/dom.js';
 import { getProgress } from '../core/achievements.js';
+
+const ABOUT = 'About me';
+const EXPLORE = 'Explore';
+const TERMINAL = 'Terminal';
 
 const bar = (level, max = 5) => '█'.repeat(level * 2) + '░'.repeat((max - level) * 2);
 
@@ -20,8 +27,15 @@ const FILES = {
   'interests.txt': 'interests',
 };
 
+const DESTINATIONS = { projects: 'projects.html', 'projects/': 'projects.html', home: 'index.html', '~': 'index.html', '..': 'index.html' };
+
 function heading(term, text) {
   term.print(text, 'is-heading');
+}
+
+/** A muted "try this next" line with clickable commands. */
+function next(term, ...names) {
+  term.printHTML(`Next, try ${names.map((n) => term.link(n)).join(' or ')}.`, 'is-muted terminal__next');
 }
 
 /**
@@ -30,43 +44,34 @@ function heading(term, text) {
  */
 export function createAboutCommands(actions = {}) {
   const commands = [
-    {
-      name: 'help',
-      description: 'list available commands',
-      run(_, term) {
-        heading(term, 'Available commands');
-        term.commands()
-          .filter((cmd) => !cmd.hidden)
-          .forEach((cmd) => {
-            term.printHTML(
-              `<span class="terminal__cmd">${cmd.name.padEnd(14)}</span><span class="is-muted">${escapeHTML(cmd.description)}</span>`,
-            );
-          });
-        term.print('Tip: use Tab to autocomplete and ↑ / ↓ for history.', 'is-muted');
-      },
-    },
+    /* ---------- About me ---------- */
     {
       name: 'whoami',
+      group: ABOUT,
       description: 'who is behind HamzaOS',
       run(_, term) {
         term.print(profile.name, 'is-accent');
         term.print(profile.tagline);
+        next(term, 'about', 'skills');
       },
     },
     {
       name: 'about',
       aliases: ['bio'],
+      group: ABOUT,
       description: 'a short bio',
       run(_, term) {
         profile.bio.forEach((paragraph, i) => {
           if (i) term.print('');
           term.print(paragraph);
         });
+        next(term, 'education');
       },
     },
     {
       name: 'education',
-      aliases: ['edu'],
+      aliases: ['edu', 'school'],
+      group: ABOUT,
       description: 'where I study and studied',
       run(_, term) {
         heading(term, 'Education');
@@ -75,11 +80,13 @@ export function createAboutCommands(actions = {}) {
           term.print(`  ${item.degree}`);
           term.print(`  ${item.details}`, 'is-muted');
         });
+        next(term, 'skills');
       },
     },
     {
       name: 'skills',
-      description: 'what I can do (and how well)',
+      group: ABOUT,
+      description: 'what I can do, and how well (out of 5)',
       run(_, term) {
         const width = Math.max(...profile.skills.flatMap((g) => g.items.map((s) => s.name.length))) + 2;
         profile.skills.forEach((group) => {
@@ -90,53 +97,48 @@ export function createAboutCommands(actions = {}) {
             );
           });
         });
+        next(term, 'activities', 'projects');
       },
     },
     {
       name: 'activities',
       aliases: ['experience'],
-      description: 'things I have been part of',
+      group: ABOUT,
+      description: 'clubs, roles and things I took part in',
       run(_, term) {
         heading(term, 'Activities & experience');
         profile.activities.forEach((item) => {
           term.printHTML(`<span class="is-accent">${escapeHTML(item.title)}</span> · ${escapeHTML(item.org)} <span class="is-muted">(${escapeHTML(item.period)})</span>`);
           term.print(`  ${item.details}`, 'is-muted');
         });
+        next(term, 'qualifications');
       },
     },
     {
       name: 'qualifications',
       aliases: ['certs', 'awards'],
+      group: ABOUT,
       description: 'certificates and awards',
       run(_, term) {
         heading(term, 'Qualifications');
         profile.qualifications.forEach((item) => term.print(`  ✓ ${item}`));
+        next(term, 'interests');
       },
     },
     {
       name: 'interests',
       aliases: ['hobbies'],
+      group: ABOUT,
       description: 'what I do when I am not coding',
       run(_, term) {
         term.print(profile.interests.map((item) => `#${item}`).join('  '));
-      },
-    },
-    {
-      name: 'projects',
-      description: 'list my projects',
-      run(_, term) {
-        heading(term, 'Projects');
-        projects.forEach((p, i) => {
-          term.printHTML(
-            `  ${i + 1}. <a href="projects.html#${escapeHTML(p.id)}">${escapeHTML(p.title)}</a> <span class="is-muted">· ${escapeHTML(p.summary)}</span>`,
-          );
-        });
-        term.print('Type "cd projects" to open the file explorer.', 'is-muted');
+        next(term, 'contact');
       },
     },
     {
       name: 'contact',
       aliases: ['socials', 'links'],
+      group: ABOUT,
       description: 'where to find me online',
       run(_, term) {
         visibleLinks(profile.links).forEach((link) => {
@@ -146,54 +148,26 @@ export function createAboutCommands(actions = {}) {
         });
       },
     },
+
+    /* ---------- Explore ---------- */
     {
-      name: 'ls',
-      description: 'list files in this folder',
+      name: 'projects',
+      group: EXPLORE,
+      description: 'list my projects',
       run(_, term) {
-        term.printHTML(
-          `${Object.keys(FILES).map((f) => `<span>${f}</span>`).join('  ')}  <span class="is-accent">projects/</span>`,
-        );
-      },
-    },
-    {
-      name: 'cat',
-      description: 'print a file, e.g. cat about.txt',
-      run(args, term) {
-        const target = FILES[args[0]];
-        if (!target) {
-          term.print(args[0] ? `cat: ${args[0]}: no such file` : 'usage: cat <file>   (try "ls")', 'is-error');
-          return;
-        }
-        commands.find((cmd) => cmd.name === target).run([], term);
-      },
-    },
-    {
-      name: 'cd',
-      description: 'go somewhere, e.g. cd projects',
-      run(args, term) {
-        const destinations = { projects: 'projects.html', 'projects/': 'projects.html', '~': 'index.html', home: 'index.html', '..': 'index.html' };
-        const target = destinations[args[0]];
-        if (!args[0]) {
-          term.print('usage: cd <projects | home>', 'is-muted');
-        } else if (target) {
-          term.print(`opening ${target}…`, 'is-muted');
-          setTimeout(() => window.location.assign(target), 450);
-        } else {
-          term.print(`cd: ${args[0]}: no such directory`, 'is-error');
-        }
-      },
-    },
-    {
-      name: 'github',
-      description: 'open the source code of this site',
-      run(_, term) {
-        term.print(`opening ${site.repoUrl} in a new tab…`, 'is-muted');
-        window.open(site.repoUrl, '_blank', 'noopener');
+        heading(term, 'Projects');
+        projects.forEach((p, i) => {
+          term.printHTML(
+            `  ${i + 1}. <a href="projects.html#${escapeHTML(p.id)}">${escapeHTML(p.title)}</a> <span class="is-muted">· ${escapeHTML(p.summary)}</span>`,
+          );
+        });
+        term.printHTML(`Click a project, or run ${term.link('cd projects')} to open the file explorer.`, 'is-muted');
       },
     },
     {
       name: 'achievements',
       aliases: ['trophies'],
+      group: EXPLORE,
       description: 'see what you have unlocked',
       run(_, term) {
         const { unlocked, total, list } = getProgress();
@@ -208,7 +182,101 @@ export function createAboutCommands(actions = {}) {
       },
     },
     {
+      name: 'ls',
+      aliases: ['dir'],
+      group: EXPLORE,
+      description: 'list the files in this folder',
+      run(_, term) {
+        term.printHTML(
+          `${Object.keys(FILES).map((file) => term.link(`cat ${file}`, file)).join('  ')}  ${term.link('cd projects', 'projects/')}`,
+        );
+        term.printHTML('Click a file to open it (that runs <span class="terminal__cmd">cat</span> for you).', 'is-muted');
+      },
+    },
+    {
+      name: 'cat',
+      aliases: ['open'],
+      group: EXPLORE,
+      menu: false,
+      description: 'open a file, e.g. cat about.txt',
+      run(args, term) {
+        const target = FILES[args[0]];
+        if (target) {
+          commands.find((cmd) => cmd.name === target).run([], term);
+          return;
+        }
+        if (args[0]) term.print(`There is no file called "${args[0]}".`, 'is-error');
+        term.printHTML(`Pick a file: ${Object.keys(FILES).map((file) => term.link(`cat ${file}`, file)).join('  ')}`);
+      },
+    },
+    {
+      name: 'cd',
+      group: EXPLORE,
+      menu: 'cd projects',
+      description: 'go to another page, e.g. cd projects',
+      run(args, term) {
+        const target = DESTINATIONS[args[0]];
+        if (target) {
+          term.print(`opening ${target}…`, 'is-muted');
+          setTimeout(() => window.location.assign(target), 450);
+          return;
+        }
+        if (args[0]) term.print(`There is no folder called "${args[0]}".`, 'is-error');
+        term.printHTML(`Where to? ${term.link('cd projects', 'projects')}  ${term.link('cd home', 'home')}`);
+      },
+    },
+    {
+      name: 'github',
+      aliases: ['source'],
+      group: EXPLORE,
+      description: 'open the source code of this site',
+      run(_, term) {
+        term.print(`opening ${site.repoUrl} in a new tab…`, 'is-muted');
+        window.open(site.repoUrl, '_blank', 'noopener');
+      },
+    },
+
+    /* ---------- Terminal ---------- */
+    {
+      name: 'help',
+      aliases: ['commands', 'menu'],
+      group: TERMINAL,
+      description: 'list every command',
+      run(_, term) {
+        term.groups().forEach((group) => {
+          heading(term, group.label);
+          group.commands.forEach((cmd) => {
+            const padding = ' '.repeat(Math.max(1, 15 - cmd.name.length));
+            term.printHTML(`  ${term.link(cmd.menu || cmd.name, cmd.name)}${padding}<span class="is-muted">${escapeHTML(cmd.description)}</span>`);
+          });
+        });
+        term.print('');
+        term.print('Click any command to run it. While typing, Tab or → completes a command and ↑ / ↓ go through history.', 'is-muted');
+      },
+    },
+    {
+      name: 'history',
+      group: TERMINAL,
+      description: 'show the commands you have typed',
+      run(_, term) {
+        const past = term.history();
+        if (!past.length) term.print('Nothing yet.', 'is-muted');
+        past.forEach((cmd, i) => term.printHTML(`${String(i + 1).padStart(4)}  ${term.link(cmd)}`));
+      },
+    },
+    {
+      name: 'clear',
+      aliases: ['cls'],
+      group: TERMINAL,
+      description: 'clear the screen',
+      run(_, term) {
+        term.clear();
+      },
+    },
+    {
       name: 'date',
+      group: TERMINAL,
+      menu: false,
       description: 'show the current date and time',
       run(_, term) {
         term.print(new Date().toString());
@@ -216,28 +284,18 @@ export function createAboutCommands(actions = {}) {
     },
     {
       name: 'echo',
-      description: 'repeat what you type',
+      group: TERMINAL,
+      menu: false,
+      description: 'repeat what you type, e.g. echo hi',
       run(args, term) {
         term.print(args.join(' '));
       },
     },
     {
-      name: 'history',
-      description: 'commands you have typed',
-      run(_, term) {
-        term.history().forEach((cmd, i) => term.print(`${String(i + 1).padStart(4)}  ${cmd}`));
-      },
-    },
-    {
-      name: 'clear',
-      aliases: ['cls'],
-      description: 'clear the screen',
-      run(_, term) {
-        term.clear();
-      },
-    },
-    {
       name: 'exit',
+      aliases: ['quit'],
+      group: TERMINAL,
+      menu: false,
       description: 'close the terminal window',
       run(_, term) {
         term.print('bye 👋', 'is-muted');
@@ -260,7 +318,7 @@ export function createAboutCommands(actions = {}) {
       hidden: true,
       description: '',
       run(_, term) {
-        term.print(`Hey! I'm ${profile.firstName}. Try "whoami" or "skills".`);
+        term.printHTML(`Hey! I'm ${escapeHTML(profile.firstName)}. Try ${term.link('whoami')} or ${term.link('skills')}.`);
       },
     },
     {
