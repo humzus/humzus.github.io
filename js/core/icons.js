@@ -28,6 +28,11 @@ const STROKE = {
   shield: '<path d="M12 3.5 19.5 6v6c0 4.5-3.2 7.5-7.5 8.5-4.3-1-7.5-4-7.5-8.5V6Z"/><path d="m9 12 2 2 4-4"/>',
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
   trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7"/><path d="M6.5 7 7.5 20h9l1-13"/>',
+  volume: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
+  arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  play: '<path d="M7 5v14l11-7Z"/>',
+  gamepad: '<rect x="2.5" y="7" width="19" height="11" rx="3"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
 };
 
@@ -36,9 +41,11 @@ const FILLED = {
     viewBox: '0 0 16 16',
     body: '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>',
   },
+  // A solid ink square with an "H" cut out in the paper colour,
+  // plus the accent dot. Uses CSS variables so it follows the theme.
   logo: {
     viewBox: '0 0 24 24',
-    body: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M8.5 7.5v9M15.5 7.5v9M8.5 12h7" stroke="#0d1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+    body: '<rect x="1" y="1" width="22" height="22" rx="2"/><path d="M8 6.5v11M16 6.5v11M8 12h8" style="stroke: var(--paper-2); fill: none" stroke-width="2.2" stroke-linecap="square"/><rect x="18.5" y="1" width="4.5" height="4.5" style="fill: var(--accent)"/>',
   },
 };
 

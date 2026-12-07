@@ -11,6 +11,8 @@ import { projects } from '../data/projects.js';
 import { on, emit } from './events.js';
 import { icon } from './icons.js';
 import { escapeHTML } from './dom.js';
+import { play } from './sound.js';
+import { toggleArcade } from './theme.js';
 
 const STORAGE_KEY = 'hamzaos:progress:v1';
 const PAGES = ['home', 'about', 'projects'];
@@ -65,7 +67,7 @@ export function unlock(id) {
 
   state.unlocked[id] = Date.now();
   save();
-  showToast(achievement);
+  notify({ icon: achievement.icon, label: 'Achievement unlocked', title: achievement.title, sound: 'achievement' });
   renderPanel();
   emit('achievement:unlock', { id });
 
@@ -85,32 +87,35 @@ const toastQueue = [];
 let toastRegion = null;
 let toastBusy = false;
 
-function showToast(achievement) {
-  toastQueue.push(achievement);
+/** Shows a toast: { icon, label, title, sound }. Toasts queue up one at a time. */
+export function notify(message) {
+  toastQueue.push(message);
   if (!toastBusy) nextToast();
 }
 
 function nextToast() {
-  const achievement = toastQueue.shift();
-  if (!achievement) {
+  const message = toastQueue.shift();
+  if (!message || !toastRegion) {
     toastBusy = false;
     return;
   }
   toastBusy = true;
 
   const toast = document.createElement('div');
-  toast.className = `toast${achievement.id === 'root' ? ' toast--gold' : ''}`;
+  toast.className = 'toast';
   toast.innerHTML = `
-    <span class="toast__icon">${icon(achievement.icon)}</span>
+    <span class="toast__icon">${icon(message.icon)}</span>
     <span class="toast__text">
-      <span class="toast__label">Achievement unlocked</span>
-      <span class="toast__title">${escapeHTML(achievement.title)}</span>
+      <span class="toast__label">${escapeHTML(message.label)}</span>
+      <span class="toast__title">${escapeHTML(message.title)}</span>
     </span>`;
   toastRegion.append(toast);
+  if (message.sound) play(message.sound);
 
   setTimeout(() => {
     toast.classList.add('is-leaving');
     toast.addEventListener('animationend', () => toast.remove(), { once: true });
+    setTimeout(() => toast.remove(), 400); // in case the animation never runs
     setTimeout(nextToast, 250);
   }, TOAST_MS);
 }
@@ -211,7 +216,13 @@ function wireRules() {
     if (recentKeys.length > KONAMI.length) recentKeys.shift();
     if (recentKeys.join() === KONAMI.join()) {
       recentKeys.length = 0;
-      unlock('konami');
+      // The code switches the whole OS into Arcade mode (and back).
+      const arcade = toggleArcade();
+      if (isUnlocked('konami')) {
+        notify({ icon: 'gamepad', label: 'Cheat code', title: arcade ? 'Arcade mode on' : 'Arcade mode off' });
+      } else {
+        unlock('konami');
+      }
     }
   });
 }

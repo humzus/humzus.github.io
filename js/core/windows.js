@@ -14,6 +14,7 @@
  */
 import { icon, hydrateIcons } from './icons.js';
 import { emit } from './events.js';
+import { play } from './sound.js';
 
 const DESKTOP_QUERY = window.matchMedia('(min-width: 900px)');
 const windows = new Map(); // id -> { el, taskButton, state }
@@ -148,9 +149,11 @@ export async function openWindow(id) {
 
   entry.animating = true;
   if (previous === 'minimized') {
+    play('restore');
     aimAtTaskButton(entry);
     await animate(entry.el, 'is-restoring');
   } else {
+    play('open');
     await animate(entry.el, 'is-opening');
   }
   entry.animating = false;
@@ -163,6 +166,7 @@ export async function minimizeWindow(id) {
 
   entry.animating = true;
   aimAtTaskButton(entry);
+  play('minimize');
   await animate(entry.el, 'is-minimizing');
   entry.animating = false;
 
@@ -176,6 +180,7 @@ export async function closeWindow(id) {
 
   if (entry.state === 'open') {
     entry.animating = true;
+    play('close');
     await animate(entry.el, 'is-closing');
     entry.animating = false;
   }
@@ -194,6 +199,7 @@ export function toggleMaximize(id) {
   entry.resizeTimer = setTimeout(() => entry.el.classList.remove('is-resizing'), 320);
 
   const maximized = entry.el.classList.toggle('is-maximized');
+  play(maximized ? 'maximize' : 'restore');
   focusWindow(id);
   if (maximized) emit('window:maximize', { id });
 }

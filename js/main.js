@@ -6,6 +6,7 @@
 import { renderShell } from './components/shell.js';
 import { hydrateIcons } from './core/icons.js';
 import { initClock } from './core/clock.js';
+import { initSound } from './core/sound.js';
 import { initWindows } from './core/windows.js';
 import { runBootSequence } from './core/boot.js';
 import { initAchievements } from './core/achievements.js';
@@ -14,6 +15,7 @@ import { tourSteps } from './components/tour-steps.js';
 
 export async function startOS(page) {
   renderShell(page);
+  initSound();
   hydrateIcons();
   initClock();
   initWindows();
