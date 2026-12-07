@@ -1,15 +1,13 @@
 /**
  * profile.js — ALL personal information shown on the site lives here.
- * The Home page, the About page's readable panel and the terminal
- * commands all read from this one object, so edit it once and every
- * page updates.
+ * The Home page and the About page both read from this one object,
+ * so edit it once and every page updates.
  *
  * Anything in [square brackets] is a placeholder to replace with your own words.
  */
 export const profile = {
   name: 'Hamza Hamzayev',
   firstName: 'Hamza',
-  username: 'hamza', // shown in the terminal prompt: hamza@hamzaos
   photo: 'assets/images/profile.svg', // swap for e.g. assets/images/profile.jpg
   photoAlt: 'Portrait of Hamza Hamzayev',
 

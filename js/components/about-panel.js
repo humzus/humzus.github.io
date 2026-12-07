@@ -1,10 +1,11 @@
 /**
- * about-panel.js — renders the readable "About_Me.txt" window: the same
- * profile information as the terminal, split into tabs so only one
- * category is on screen at a time.
+ * about-panel.js — renders the "About_Me.txt" window: the profile
+ * information split into tabs, so only one category is on screen at
+ * a time. Switching tabs emits "about:tab" (used by achievements).
  */
 import { profile } from '../data/profile.js';
 import { escapeHTML, visibleLinks } from '../core/dom.js';
+import { emit } from '../core/events.js';
 
 const timeline = (items, titleKey, subKey) => `
   <ol class="timeline" role="list">
@@ -99,6 +100,7 @@ export function renderAboutPanel(container) {
       container.querySelector(`#${t.getAttribute('aria-controls')}`).hidden = !selected;
     });
     if (focus) tab.focus();
+    emit('about:tab', { id: tab.id.replace('tab-', ''), total: tabs.length });
   }
 
   container.querySelector('[role="tablist"]').addEventListener('click', (event) => {
@@ -115,4 +117,7 @@ export function renderAboutPanel(container) {
     event.preventDefault();
     select(tabs[(index + moves[event.key] + tabs.length) % tabs.length], true);
   });
+
+  // Tells about.js which tab is shown first and how many there are.
+  return { first: TABS[0].id, total: tabs.length };
 }

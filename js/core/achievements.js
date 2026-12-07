@@ -4,7 +4,7 @@
  * between pages and visits.
  *
  * It listens to events from other modules (see events.js), so the window
- * manager, terminal and explorer never need to know achievements exist.
+ * manager, About panel and explorer never need to know achievements exist.
  */
 import { achievements } from '../data/achievements.js';
 import { projects } from '../data/projects.js';
@@ -16,11 +16,10 @@ import { toggleArcade } from './theme.js';
 
 const STORAGE_KEY = 'hamzaos:progress:v1';
 const PAGES = ['home', 'about', 'projects'];
-const POWER_USER_COMMANDS = 6;
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 const TOAST_MS = 3200;
 
-const emptyState = () => ({ unlocked: {}, pages: [], commands: [], projects: [] });
+const emptyState = () => ({ unlocked: {}, pages: [], tabs: [], projects: [] });
 
 /* ---------- Persistence ---------- */
 function load() {
@@ -52,9 +51,6 @@ function remember(list, value) {
 
 /* ---------- Public API ---------- */
 export const isUnlocked = (id) => Boolean(state.unlocked[id]);
-
-/** Counters used by the tour to show progress, e.g. "4 of 6 commands". */
-export const getStats = () => ({ commands: state.commands.length, projects: state.projects.length });
 
 export function getProgress() {
   const unlocked = achievements.filter((a) => isUnlocked(a.id)).length;
@@ -198,11 +194,10 @@ function wireRules() {
   on('window:close', () => unlock('close'));
   on('viewer:open', () => unlock('viewer'));
 
-  on('terminal:command', ({ name }) => {
-    unlock('shell');
-    if (name === 'sudo') unlock('sudo');
-    if (name === 'github') unlock('source');
-    if (remember('commands', name) >= POWER_USER_COMMANDS) unlock('power-user');
+  // About_Me.txt tabs. The first tab is shown on load (initial: true).
+  on('about:tab', ({ id, total, initial }) => {
+    if (!initial) unlock('reader');
+    if (remember('tabs', id) >= total) unlock('bookworm');
   });
 
   on('project:open', ({ id }) => {

@@ -1,6 +1,6 @@
 /**
- * projects.js — the projects shown in the file explorer (and by the
- * terminal's `projects` command). Add a project by adding an object.
+ * projects.js — the projects shown in the file explorer.
+ * Add a project by adding an object.
  *
  * Anything in [square brackets] is a placeholder to replace with your own words.
  * Images go in assets/images/projects/. Links with an empty url are hidden.

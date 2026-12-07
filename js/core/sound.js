@@ -85,7 +85,6 @@ const arpeggio = (notes, { gap = 0.07, dur = 0.3, gain = 0.06, type = 'triangle'
 const SOUNDS = {
   click: () => noise({ dur: 0.025, gain: 0.12, freq: 2200, q: 2 }),
   tick: () => noise({ dur: 0.012, gain: 0.08, freq: 5200 }),
-  key: () => noise({ dur: 0.016, gain: 0.06, freq: 2600 + Math.random() * 1600, q: 3 }),
   open: () => {
     tone({ freq: 520, to: 780, dur: 0.14, gain: 0.07 });
     tone({ freq: 1040, start: 0.05, dur: 0.12, gain: 0.025 });
@@ -137,11 +136,11 @@ export function initSound() {
     });
   }
 
-  // A soft click for ordinary buttons and links. Window controls, the
-  // taskbar and the terminal make their own sounds.
+  // A soft click for ordinary buttons and links. Window controls
+  // and the taskbar make their own sounds.
   document.addEventListener('click', (event) => {
     const el = event.target.closest('button, a');
-    if (!el || el.matches('[data-sound-toggle], .window__btn, .taskbar__item, [data-command]')) return;
+    if (!el || el.matches('[data-sound-toggle], .window__btn, .taskbar__item')) return;
     play('click');
   });
 }

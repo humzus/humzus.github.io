@@ -4,17 +4,15 @@
  * About and Projects, and each task step unlocks one achievement, so
  * finishing the tour unlocks all of them.
  */
-import { emit } from '../core/events.js';
 import { getProgress, isUnlocked } from '../core/achievements.js';
 import { openWindow, minimizeWindow, closeWindow, toggleMaximize, nudgeWindow, getWindowState } from '../core/windows.js';
 import { projects } from '../data/projects.js';
 
-const POWER_USER_COMMANDS = ['whoami', 'about', 'education', 'skills', 'activities', 'interests'];
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-const TYPE_TIME_MS = 650; // roughly how long the terminal takes to type one command
+const TAB_IDS = ['bio', 'education', 'experience', 'skills', 'more'];
 
-/** Asks the About page terminal to type and run a command (see pages/about.js). */
-const run = (command) => emit('tutorial:run', { command });
+/** Clicks one of the About_Me.txt tabs. */
+const clickTab = (id) => document.getElementById(`tab-${id}`)?.click();
 
 const isMaximized = (id) => document.getElementById(id)?.classList.contains('is-maximized');
 
@@ -87,37 +85,38 @@ export const tourSteps = [
     action: () => document.querySelector('.taskbar__github')?.click(),
   },
 
+  {
+    page: 'home',
+    achievement: 'dot',
+    title: 'A secret',
+    text: 'Some things here are hidden. Click the red full stop after my name.',
+    target: '.poster__dot',
+    action: () => document.querySelector('.poster__dot')?.click(),
+  },
+
   /* ---------- About ---------- */
   {
     page: 'about',
-    achievement: 'shell',
-    title: 'The terminal',
-    text: 'Pick a question under the terminal. It types the command for you, so you can see how it works.',
-    target: '[data-tour="terminal-menu"]',
-    prepare: () => openWindow('win-terminal'),
-    action: () => run('whoami'),
-    fallbackMs: TYPE_TIME_MS + 300,
+    achievement: 'reader',
+    title: 'About me, in tabs',
+    text: 'Everything about me is in About_Me.txt. Click <strong>Education</strong>.',
+    target: '#tab-education',
+    prepare: () => openWindow('win-about'),
+    action: () => clickTab('education'),
   },
   {
     page: 'about',
-    count: { event: 'terminal:command', key: (detail) => detail.name, need: 6 },
-    title: 'Keep asking',
-    text: 'Run six different commands. The same answers are in About_Me.txt if you’d rather read.',
-    target: '[data-tour="terminal-menu"]',
-    prepare: () => openWindow('win-terminal'),
-    progress: (n) => `${n} / 6 commands`,
-    action: () => POWER_USER_COMMANDS.forEach(run), // the terminal queues them
-    fallbackMs: POWER_USER_COMMANDS.length * (TYPE_TIME_MS + 150) + 400,
-  },
-  {
-    page: 'about',
-    achievement: 'sudo',
-    title: 'A secret command',
-    text: 'Type <code>sudo</code> and press Enter. It asks for admin powers.',
-    target: '.terminal__form',
-    prepare: () => openWindow('win-terminal'),
-    action: () => run('sudo'),
-    fallbackMs: TYPE_TIME_MS + 300,
+    count: { event: 'about:tab', key: (detail) => detail.id, need: TAB_IDS.length },
+    title: 'Read the rest',
+    text: 'Open every tab: Bio, Education, Experience, Skills and More.',
+    target: '[role="tablist"]',
+    prepare: () => {
+      openWindow('win-about');
+      clickTab('bio'); // start from the first tab, which counts as read
+    },
+    progress: (n) => `${n} / ${TAB_IDS.length} tabs read`,
+    action: () => TAB_IDS.forEach((id, i) => setTimeout(() => clickTab(id), i * 500)),
+    fallbackMs: TAB_IDS.length * 500 + 300,
   },
   {
     page: 'about',
@@ -174,7 +173,7 @@ export const tourSteps = [
     text: () => {
       const { unlocked, total } = getProgress();
       return isUnlocked('root')
-        ? `All ${total} achievements, including <strong>Root Access</strong>. The terminal now calls you <code>root</code>.`
+        ? `All ${total} achievements, including <strong>Root Access</strong>. Nothing left to find.`
         : `${unlocked} of ${total} achievements. Achievements in the menu bar shows what’s left.`;
     },
     target: '[data-achievements-toggle]',

@@ -11,7 +11,7 @@ const LOG = [
   ['Memory check', 'OK'],
   ['Loading desktop', 'OK'],
   ['Mounting /projects', '3 items'],
-  ['Starting terminal', 'OK'],
+  ['Opening About_Me.txt', 'OK'],
   ['Achievements', 'ready'],
 ];
 

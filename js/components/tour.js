@@ -337,7 +337,7 @@ export function initTour(page, steps) {
     if (action === 'start') start(0);
   });
 
-  // Entry points: Tour button in the menu bar, desktop icon, terminal command.
+  // Entry point: the Tour button in the menu bar.
   document.addEventListener('click', (event) => {
     if (!event.target.closest('[data-tour-start]')) return;
     event.preventDefault();
@@ -346,7 +346,6 @@ export function initTour(page, steps) {
     const resumable = saved.status === 'dismissed' && saved.step > 0 && saved.step < steps.length;
     start(resumable ? saved.step : 0);
   });
-  on('tour:start', () => start(0));
 
   on('achievement:earn', ({ id }) => {
     const step = current();
