@@ -79,6 +79,28 @@ body {
   margin-left: auto;
 }
 
+.menubar__tour {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(91, 192, 190, 0.45);
+  border-radius: 999px;
+  background: rgba(91, 192, 190, 0.12);
+  font-size: 0.85rem;
+  transition: background-color 0.15s;
+}
+
+.menubar__tour:hover {
+  background: rgba(91, 192, 190, 0.28);
+}
+
+.menubar__tour .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--c-accent-2);
+}
+
 .menubar__trophy {
   display: flex;
   align-items: center;
@@ -173,6 +195,7 @@ body {
 .desktop-icon__glyph--teal { background: linear-gradient(145deg, #6fd3d1, #2f8f9d); }
 .desktop-icon__glyph--violet { background: linear-gradient(145deg, #a796ff, #5f4bd1); }
 .desktop-icon__glyph--slate { background: linear-gradient(145deg, #8394ab, #46546a); }
+.desktop-icon__glyph--gold { background: linear-gradient(145deg, #ffd166, #e09a2c); }
 
 .desktop-icon__label {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
@@ -313,8 +336,12 @@ body {
     margin-bottom: 1rem;
   }
 
+  .desktop-icons {
+    gap: 0.25rem;
+  }
+
   .desktop-icon {
-    width: 76px;
+    width: 68px;
     font-size: 0.78rem;
   }
 
@@ -337,6 +364,7 @@ body {
   }
 
   .menubar__brand span,
+  .menubar__tour-label,
   .menubar__clock,
   .taskbar__credit {
     display: none;

@@ -51,6 +51,9 @@ function remember(list, value) {
 /* ---------- Public API ---------- */
 export const isUnlocked = (id) => Boolean(state.unlocked[id]);
 
+/** Counters used by the tour to show progress, e.g. "4 of 6 commands". */
+export const getStats = () => ({ commands: state.commands.length, projects: state.projects.length });
+
 export function getProgress() {
   const unlocked = achievements.filter((a) => isUnlocked(a.id)).length;
   return { unlocked, total: achievements.length, list: achievements.map((a) => ({ ...a, unlocked: isUnlocked(a.id) })) };
@@ -203,7 +206,7 @@ function wireRules() {
   // The Konami code, typed anywhere outside a text field.
   const recentKeys = [];
   document.addEventListener('keydown', (event) => {
-    if (event.target.matches('input, textarea')) return;
+    if (event.target instanceof Element && event.target.matches('input, textarea')) return;
     recentKeys.push(event.key.length === 1 ? event.key.toLowerCase() : event.key);
     if (recentKeys.length > KONAMI.length) recentKeys.shift();
     if (recentKeys.join() === KONAMI.join()) {

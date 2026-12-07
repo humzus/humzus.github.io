@@ -11,6 +11,7 @@ import { site } from '../data/site.js';
 import { projects } from '../data/projects.js';
 import { escapeHTML, visibleLinks } from '../core/dom.js';
 import { getProgress } from '../core/achievements.js';
+import { emit } from '../core/events.js';
 
 const ABOUT = 'About me';
 const EXPLORE = 'Explore';
@@ -223,6 +224,16 @@ export function createAboutCommands(actions = {}) {
         }
         if (args[0]) term.print(`There is no folder called "${args[0]}".`, 'is-error');
         term.printHTML(`Where to? ${term.link('cd projects', 'projects')}  ${term.link('cd home', 'home')}`);
+      },
+    },
+    {
+      name: 'tour',
+      aliases: ['tutorial', 'guide'],
+      group: EXPLORE,
+      description: 'start the guided tour of the whole site',
+      run(_, term) {
+        term.print('Starting the guided tour…', 'is-muted');
+        emit('tour:start');
       },
     },
     {

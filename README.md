@@ -19,8 +19,9 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 
 ## Features
 
-- **Windows you can move.** Drag them by the title bar, minimize them to the taskbar, maximize them (double-click the title bar) or close them and reopen them from the desktop icons.
-- **Terminal.** It has command history (↑ / ↓), Tab completion, fake files (`ls`, `cat about.txt`), `cd projects` to navigate, and a few hidden easter eggs. Commands can also be shared as links, e.g. `about.html?run=whoami,skills`.
+- **Windows you can move.** Drag them by the title bar, minimize them to the taskbar, maximize them (double-click the title bar) or close them and reopen them from the desktop icons. Each of these is animated: windows pop in, shrink down into their taskbar button and slide when maximized.
+- **Beginner-friendly terminal.** A clickable command menu, grouped into About me / Explore / Terminal, has a hint line that explains each command. As you type, ghost-text autocomplete appears (accept it with Tab or →). Typos and plain sentences get a "did you mean…?" suggestion. Command names in the output are clickable. It also has history (↑ / ↓), fake files (`ls`, `cat about.txt`), `cd projects` to navigate, and a few easter eggs. Commands can be shared as links, e.g. `about.html?run=whoami,skills`.
+- **Guided tour.** A 15-step tutorial walks visitors through Home, About and Projects. A spotlight highlights what to click, and each step finishes when the visitor actually does it. Every step also has a *Do it for me* button. Finishing the tour unlocks every achievement. Start it from the **Tour** button in the menu bar, the Tutorial desktop icon or the `tour` command. First-time visitors are invited automatically.
 - **Achievements (gamification).** Exploring the site unlocks 14 achievements, two of them secret. A toast pops up for each one, the trophy in the menu bar shows your progress, and it is saved in `localStorage`. Unlock everything and the terminal gives you root.
 - **Responsive.** On phones the windows stack vertically and stay readable, and dragging is turned off.
 - **Accessible.** It uses semantic landmarks (`header`/`nav`, `main`, `footer`), a skip link, keyboard-usable controls, visible focus styles and `prefers-reduced-motion` support.
@@ -36,12 +37,13 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 │   ├── main.css              entry file: imports the shared styles below
 │   ├── base.css              design tokens (colours, fonts), reset, buttons
 │   ├── layout/shell.css      wallpaper, menu bar, desktop icons, taskbar
-│   ├── components/           window, achievements panel + toasts, boot screen
+│   ├── components/           window, achievements panel + toasts, boot screen, tour
 │   └── pages/                styles used by a single page
 └── js/
     ├── main.js               startOS(): boots the shared OS on every page
     ├── pages/                one entry script per HTML page
-    ├── components/           shell (nav + footer), terminal, explorer, about panel
+    ├── components/           shell (nav + footer), terminal, explorer, about panel,
+    │                         tour engine + tour steps
     ├── core/                 window manager, achievements, events, icons, clock…
     └── data/                 ALL site content: profile, projects, achievements
 ```

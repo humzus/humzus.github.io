@@ -25,6 +25,9 @@ const terminal = createTerminal(document.querySelector('[data-terminal]'), {
   ],
 });
 
+// The guided tour can type commands for the visitor ("Do it for me").
+on('tutorial:run', ({ command }) => terminal.run(command));
+
 on('achievement:unlock', () => terminal.term.refreshPrompt());
 on('achievement:reset', () => terminal.term.refreshPrompt());
 

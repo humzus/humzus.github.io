@@ -120,8 +120,8 @@
 /* ---------- Toasts ---------- */
 .toasts {
   position: fixed;
+  top: calc(var(--menubar-h) + 1rem);
   right: 1rem;
-  bottom: calc(var(--taskbar-h) + 1rem);
   z-index: 2000;
   display: grid;
   gap: 0.5rem;
@@ -184,7 +184,7 @@
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.96);
+    transform: translateY(-16px) scale(0.96);
   }
 }
 

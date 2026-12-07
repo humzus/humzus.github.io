@@ -88,6 +88,7 @@ function buildTaskButton(win) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'taskbar__item';
+  button.dataset.windowId = win.id;
   button.innerHTML = `${icon(win.dataset.windowIcon || 'file')}<span>${win.dataset.title || 'Window'}</span>`;
   button.addEventListener('click', () => onTaskButtonClick(win.id));
   return button;

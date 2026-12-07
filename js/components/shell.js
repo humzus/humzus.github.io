@@ -22,6 +22,9 @@ function menuBarTemplate(activePage) {
       <ul role="list">${links}</ul>
     </nav>
     <div class="menubar__status">
+      <button class="menubar__tour" type="button" data-tour-start title="Take the guided tour">
+        ${icon('map')}<span class="menubar__tour-label">Tour</span>
+      </button>
       <button class="menubar__trophy" type="button" data-achievements-toggle
               aria-expanded="false" aria-controls="achievements-panel">
         ${icon('trophy')}

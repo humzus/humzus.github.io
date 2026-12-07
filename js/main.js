@@ -9,6 +9,8 @@ import { initClock } from './core/clock.js';
 import { initWindows } from './core/windows.js';
 import { runBootSequence } from './core/boot.js';
 import { initAchievements } from './core/achievements.js';
+import { initTour } from './components/tour.js';
+import { tourSteps } from './components/tour-steps.js';
 
 export async function startOS(page) {
   renderShell(page);
@@ -17,4 +19,5 @@ export async function startOS(page) {
   initWindows();
   await runBootSequence();
   initAchievements(page);
+  initTour(page, tourSteps);
 }
