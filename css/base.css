@@ -290,3 +290,54 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Notice in the menu bar while Arcade mode is on (see theme.js) */
+.arcade-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 3px 3px 10px;
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  animation: arcade-hint-in 0.3s var(--ease);
+}
+
+.arcade-hint kbd {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.arcade-hint__btn {
+  height: 24px;
+  padding: 0 10px;
+  border: none;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.arcade-hint__btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@keyframes arcade-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .arcade-hint__text {
+    display: none;
+  }
+
+  .arcade-hint {
+    padding: 3px;
+  }
+}
