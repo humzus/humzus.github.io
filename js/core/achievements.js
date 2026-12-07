@@ -61,9 +61,16 @@ export function getProgress() {
   return { unlocked, total: achievements.length, list: achievements.map((a) => ({ ...a, unlocked: isUnlocked(a.id) })) };
 }
 
+/**
+ * Called whenever the visitor does something that earns an achievement.
+ * 'achievement:earn' fires every time, even for one already unlocked, so
+ * the tour can tell that the task was really done.
+ */
 export function unlock(id) {
   const achievement = achievements.find((a) => a.id === id);
-  if (!achievement || isUnlocked(id)) return;
+  if (!achievement) return;
+  emit('achievement:earn', { id });
+  if (isUnlocked(id)) return;
 
   state.unlocked[id] = Date.now();
   save();
@@ -220,9 +227,8 @@ function wireRules() {
       const arcade = toggleArcade();
       if (isUnlocked('konami')) {
         notify({ icon: 'gamepad', label: 'Cheat code', title: arcade ? 'Arcade mode on' : 'Arcade mode off' });
-      } else {
-        unlock('konami');
       }
+      unlock('konami');
     }
   });
 }

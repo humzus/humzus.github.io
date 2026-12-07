@@ -11,17 +11,24 @@
  *   title, text  card content (text may be a function returning HTML)
  *   mobileText   replaces text on small screens
  *   target       CSS selector of the element to highlight
- *   achievement  the step is done when this achievement unlocks
+ *   achievement  the step is done when the visitor earns this achievement
+ *                during the tour (earning it again counts, so returning
+ *                visitors still have to do the task)
  *   until        { event, test }: or when this event fires
- *   isDone()     or when this returns true on entry
- *   progress()   short progress text, refreshed on progressEvents
+ *   count        { event, key(detail), need }: or after `need` different
+ *                keys were seen during the step (e.g. six commands)
+ *   progress(n)  short progress text, refreshed on progressEvents; count
+ *                steps get the current count
+ *
+ * A step with a task shows no Next button until the task is done. Steps
+ * finished earlier in the same tour stay finished, so Back never locks.
  *   prepare()    runs when the step starts (e.g. open a window)
  *   action()     what "Do it for me" does; fallbackMs later the step is
  *                completed anyway, so a visitor can never get stuck
  *   after()      runs when leaving the step
  */
 import { on } from '../core/events.js';
-import { isUnlocked, unlock, getProgress } from '../core/achievements.js';
+import { unlock, getProgress } from '../core/achievements.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/dom.js';
 import { site } from '../data/site.js';
@@ -33,7 +40,7 @@ const AUTO_ADVANCE_MS = 1600;
 const INVITE_DELAY_MS = 900;
 const GAP = 16;
 
-/* ---------- Saved state: { status: 'active' | 'dismissed' | 'done', step } ---------- */
+/* ---------- Saved state: { status: 'active' | 'dismissed' | 'done', step, completed: [step indexes] } ---------- */
 function load() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
@@ -55,10 +62,14 @@ const overlap = (a, b) =>
   Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
   Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
 
+const isTaskStep = (step) => Boolean(step.achievement || step.until || step.count);
+
 export function initTour(page, steps) {
   let state = load();
   let index = -1;
   let done = false;
+  let completed = new Set(state.completed ?? []); // steps finished in this tour
+  const counted = new Set(); // keys seen during the current count step
   let autoTimer = null;
   let fallbackTimer = null;
   let frame = null;
@@ -163,7 +174,7 @@ export function initTour(page, steps) {
         ? `${icon('trophy')} Unlocked: ${escapeHTML(achievementTitle(step.achievement))}`
         : `${icon('sparkle')} Done!`;
     }
-    return step.progress ? step.progress() : '';
+    return step.progress ? step.progress(counted.size) : '';
   }
 
   function achievementTitle(id) {
@@ -173,7 +184,7 @@ export function initTour(page, steps) {
   function renderStep() {
     const step = current();
     const isLast = index === steps.length - 1;
-    const isTask = Boolean(step.achievement || step.until || step.isDone);
+    const isTask = isTaskStep(step);
     const buttons = [
       isTask && !done && step.action ? '<button class="btn" type="button" data-tour="do">Do it for me</button>' : '',
       !isTask || done
@@ -217,8 +228,8 @@ export function initTour(page, steps) {
     index = i;
     done = false;
     travelStep = null;
-    state = { status: 'active', step: i };
-    save(state);
+    counted.clear();
+    persist('active', i);
 
     const step = current();
     if (!step) {
@@ -231,7 +242,7 @@ export function initTour(page, steps) {
     }
 
     step.prepare?.();
-    done = (step.achievement && isUnlocked(step.achievement)) || Boolean(step.isDone?.());
+    done = completed.has(i);
     renderStep();
     play('tour');
 
@@ -243,6 +254,8 @@ export function initTour(page, steps) {
   function complete() {
     if (done) return;
     done = true;
+    completed.add(index);
+    persist('active', index);
     clearTimers();
     if (!current().achievement) play('success'); // achievements play their own chime
     renderStep();
@@ -274,6 +287,11 @@ export function initTour(page, steps) {
     }, step.fallbackMs ?? 700);
   }
 
+  function persist(status, step) {
+    state = { status, step, completed: [...completed] };
+    save(state);
+  }
+
   function hide() {
     clearTimers();
     card.hidden = true;
@@ -288,11 +306,12 @@ export function initTour(page, steps) {
   }
 
   function end() {
-    save({ status: 'dismissed', step: Math.max(index, 0) });
+    persist('dismissed', Math.max(index, 0));
     hide();
   }
 
   function start(fromStep = 0) {
+    if (fromStep === 0) completed = new Set(); // a fresh tour: every task again
     showStep(fromStep);
   }
 
@@ -329,19 +348,24 @@ export function initTour(page, steps) {
   });
   on('tour:start', () => start(0));
 
-  on('achievement:unlock', ({ id }) => {
+  on('achievement:earn', ({ id }) => {
     const step = current();
     if (step && step.page === page && step.achievement === id) complete();
   });
 
   // Steps that finish on other events, and steps that show live progress.
-  const eventNames = new Set(steps.flatMap((s) => [s.until?.event, ...(s.progressEvents ?? [])]).filter(Boolean));
+  const eventNames = new Set(steps.flatMap((s) => [s.until?.event, s.count?.event, ...(s.progressEvents ?? [])]).filter(Boolean));
   eventNames.forEach((name) => {
     on(name, (detail) => {
       const step = current();
       if (!step || step.page !== page) return;
-      if (step.until?.event === name && step.until.test(detail)) complete();
-      else if (!done && step.progressEvents?.includes(name)) {
+      if (done) return;
+      if (step.until?.event === name && step.until.test(detail)) return complete();
+      if (step.count?.event === name) {
+        counted.add(step.count.key(detail));
+        if (counted.size >= step.count.need) return complete();
+      }
+      if (step.count?.event === name || step.progressEvents?.includes(name)) {
         const status = card.querySelector('[data-tour-status]');
         if (status) status.innerHTML = statusFor(step);
       }
