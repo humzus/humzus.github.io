@@ -3,21 +3,20 @@
  *
  * createTerminal(root, options) turns an empty element into a terminal.
  * Commands are plain objects:
- *   { name, aliases, description, group, menu, hidden, run(args, term) }
- *   - group: heading the command is listed under in the menu and in `help`
- *   - menu:  text run when its menu button is clicked (default: name),
- *            or false to leave it out of the menu
+ *   { name, aliases, description, group, hidden, run(args, term) }
  *
  * Made for people who have never used a terminal:
- *   - a clickable command menu with a hint line explaining each command
+ *   - a single row of plain-language questions under the screen; clicking
+ *     one *types* the real command, so visitors learn it by watching
  *   - inline autocomplete (ghost text) accepted with Tab or →
  *   - "did you mean…?" for typos and for sentences like "show me skills"
  *   - command names printed in the output are clickable
  */
 import { escapeHTML } from '../core/dom.js';
 import { emit } from '../core/events.js';
+import { play } from '../core/sound.js';
 
-const DEFAULT_HINT = 'Click a command below, or type one and press Enter.';
+const TYPE_DELAY_MS = 32;
 
 /** Number of single-letter edits between two words (for typo suggestions). */
 function editDistance(a, b) {
@@ -34,7 +33,9 @@ function editDistance(a, b) {
   return row[b.length];
 }
 
-export function createTerminal(root, { commands, getPrompt, banner = [] }) {
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export function createTerminal(root, { commands, getPrompt, banner = [], suggestions = [] }) {
   const registry = new Map();
   commands.forEach((cmd) => {
     registry.set(cmd.name, cmd);
@@ -42,7 +43,7 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
   });
   const visible = commands.filter((cmd) => !cmd.hidden);
 
-  // Group commands for the menu and for `help`, keeping their order.
+  // Groups for `help`, in the order commands are defined.
   const groups = [];
   visible.forEach((cmd) => {
     let group = groups.find((g) => g.label === cmd.group);
@@ -57,22 +58,6 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
   const link = (command, label = command) =>
     `<button class="terminal__link" type="button" data-command="${escapeHTML(command)}">${escapeHTML(label)}</button>`;
 
-  const menuHTML = groups
-    .map((group) => {
-      const buttons = group.commands
-        .filter((cmd) => cmd.menu !== false)
-        .map((cmd) => {
-          const text = cmd.menu || cmd.name;
-          return `<button class="terminal__chip" type="button" data-command="${escapeHTML(text)}"
-                    data-hint="${escapeHTML(`${text}: ${cmd.description}`)}">${escapeHTML(text)}</button>`;
-        })
-        .join('');
-      return buttons
-        ? `<div class="terminal__group"><span class="terminal__group-label">${escapeHTML(group.label)}</span><div class="terminal__group-cmds">${buttons}</div></div>`
-        : '';
-    })
-    .join('');
-
   root.classList.add('terminal');
   root.innerHTML = `
     <div class="terminal__screen" data-screen>
@@ -82,16 +67,16 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
         <div class="terminal__field">
           <span class="terminal__ghost" data-ghost aria-hidden="true"></span>
           <input class="terminal__input" id="terminal-input" type="text" spellcheck="false"
-                 autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-describedby="terminal-hint">
+                 autocapitalize="off" autocorrect="off" enterkeyhint="go">
         </div>
       </form>
     </div>
-    <div class="terminal__menu" data-tour="terminal-menu">
-      <div class="terminal__menu-head">
-        <p class="terminal__hint" id="terminal-hint" data-hint-line>${DEFAULT_HINT}</p>
-        <button class="terminal__menu-toggle" type="button" data-menu-toggle aria-expanded="true" aria-controls="terminal-groups">Hide menu</button>
+    <div class="terminal__ask" data-tour="terminal-menu">
+      <div class="terminal__ask-list">
+        ${suggestions
+          .map(({ label, command }) => `<button class="terminal__chip" type="button" data-command="${escapeHTML(command)}" title="Runs: ${escapeHTML(command)}">${escapeHTML(label)}</button>`)
+          .join('')}
       </div>
-      <div class="terminal__groups" id="terminal-groups" data-groups>${menuHTML}</div>
     </div>
   `;
 
@@ -101,9 +86,6 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
   const promptLabel = root.querySelector('[data-prompt]');
   const input = root.querySelector('.terminal__input');
   const ghost = root.querySelector('[data-ghost]');
-  const hintLine = root.querySelector('[data-hint-line]');
-  const menuToggle = root.querySelector('[data-menu-toggle]');
-  const groupsEl = root.querySelector('[data-groups]');
 
   /* ---------- Output API given to commands ---------- */
   const term = {
@@ -168,36 +150,19 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
     return best;
   }
 
-  function updateAssist() {
+  function updateGhost() {
     const value = input.value;
     const completion = completionFor(value);
-
     ghost.innerHTML = completion
       ? `<span class="is-typed">${escapeHTML(value)}</span>${escapeHTML(completion.slice(value.length))}`
       : '';
-
-    const typed = value.trim().split(/\s+/)[0].toLowerCase();
-    const exact = registry.get(typed);
-    if (!value.trim()) {
-      setHint(DEFAULT_HINT);
-    } else if (exact && !exact.hidden) {
-      setHint(`${exact.name}: ${exact.description}. Press Enter to run it.`);
-    } else if (completion) {
-      setHint(`Press Tab or → to complete "${completion}". ${registry.get(completion).description}.`);
-    } else {
-      setHint('No command starts like that. Press Enter and I will try to guess what you meant.');
-    }
-  }
-
-  function setHint(text) {
-    hintLine.textContent = text;
   }
 
   function acceptCompletion() {
     const completion = completionFor(input.value);
     if (!completion) return false;
     input.value = completion;
-    updateAssist();
+    updateGhost();
     return true;
   }
 
@@ -220,12 +185,11 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
         cmd.run(args, term);
         emit('terminal:command', { name: cmd.name, args });
       } else {
+        play('error');
         const guess = suggest(text);
-        term.print(`I don't know the command "${rawName}".`, 'is-error');
+        term.print(`I don't know "${rawName}".`, 'is-error');
         term.printHTML(
-          guess
-            ? `Did you mean ${link(guess)}? Click it to run it.`
-            : `Try ${link('help')} to see everything I understand, or use the menu below.`,
+          guess ? `Did you mean ${link(guess)}?` : `Try ${link('help')} for a list of commands.`,
           'is-muted',
         );
       }
@@ -235,18 +199,40 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
     scrollToBottom();
   }
 
+  /* Types a command into the input like a person would, then runs it.
+     Calls are queued, so several can be requested at once. */
+  let queue = Promise.resolve();
+  function typeAndRun(command) {
+    queue = queue.then(async () => {
+      input.value = '';
+      for (const char of command) {
+        input.value += char;
+        updateGhost();
+        play('key');
+        await wait(TYPE_DELAY_MS + Math.random() * 30);
+      }
+      await wait(120);
+      run(input.value);
+      input.value = '';
+      updateGhost();
+    });
+    return queue;
+  }
+
   /* ---------- Events ---------- */
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     run(input.value);
     input.value = '';
-    updateAssist();
+    updateGhost();
   });
 
-  input.addEventListener('input', updateAssist);
+  input.addEventListener('input', updateGhost);
 
   input.addEventListener('keydown', (event) => {
     const atEnd = input.selectionStart === input.value.length;
+    if (event.key.length === 1 || event.key === 'Backspace') play('key');
+
     if (event.key === 'Tab') {
       if (acceptCompletion() || input.value) event.preventDefault();
     } else if (event.key === 'ArrowRight' && atEnd && acceptCompletion()) {
@@ -255,56 +241,39 @@ export function createTerminal(root, { commands, getPrompt, banner = [] }) {
       event.preventDefault();
       historyIndex = Math.max(0, historyIndex - 1);
       input.value = history[historyIndex];
-      updateAssist();
+      updateGhost();
     } else if (event.key === 'ArrowDown' && history.length) {
       event.preventDefault();
       historyIndex = Math.min(history.length, historyIndex + 1);
       input.value = history[historyIndex] ?? '';
-      updateAssist();
+      updateGhost();
     } else if (event.key === 'Escape') {
       input.value = '';
-      updateAssist();
+      updateGhost();
     } else if (event.key === 'l' && event.ctrlKey) {
       event.preventDefault();
       term.clear();
     }
   });
 
-  // Any [data-command] (menu buttons, links in the output) runs its command.
+  // Question chips type their command; links in the output run straight away.
   root.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-command]');
     if (trigger) {
-      run(trigger.dataset.command);
+      if (trigger.classList.contains('terminal__chip')) typeAndRun(trigger.dataset.command);
+      else run(trigger.dataset.command);
       // Only move focus with a mouse, so phones don't pop up the keyboard.
       if (window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
       return;
     }
-    // Clicking the screen focuses the input, unless the user is selecting text.
     if (event.target.closest('[data-screen]') && !window.getSelection().toString()) {
       input.focus({ preventScroll: true });
     }
-  });
-
-  // The hint line explains whichever menu button is hovered or focused.
-  const showButtonHint = (event) => {
-    const button = event.target.closest('[data-hint]');
-    if (button) setHint(button.dataset.hint);
-  };
-  groupsEl.addEventListener('mouseover', showButtonHint);
-  groupsEl.addEventListener('focusin', showButtonHint);
-  groupsEl.addEventListener('mouseleave', updateAssist);
-  groupsEl.addEventListener('focusout', updateAssist);
-
-  menuToggle.addEventListener('click', () => {
-    const open = groupsEl.hidden;
-    groupsEl.hidden = !open;
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.textContent = open ? 'Hide menu' : 'Show menu';
   });
 
   /* ---------- Start ---------- */
   refreshPrompt();
   banner.forEach((line) => term.printHTML(line, 'is-muted'));
 
-  return { run, term, focus: () => input.focus({ preventScroll: true }) };
+  return { run, typeAndRun, term, focus: () => input.focus({ preventScroll: true }) };
 }

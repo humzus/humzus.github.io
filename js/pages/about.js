@@ -17,16 +17,21 @@ const terminal = createTerminal(document.querySelector('[data-terminal]'), {
   commands: createAboutCommands({ exit: () => closeWindow('win-terminal') }),
   // Unlocking every achievement ("Root Access") turns the prompt into root.
   getPrompt: () => (isUnlocked('root') ? 'root@hamzaos:~#' : `${profile.username}@hamzaos:~$`),
-  banner: [
-    '<span class="is-accent">HamzaOS terminal</span> v2.0',
-    'This is a terminal: you ask it things by typing short commands.',
-    'Never used one? Just click a command in the menu below, or type <button class="terminal__link" type="button" data-command="whoami">whoami</button> and press Enter.',
-    '',
+  banner: ['Ask me something: pick a question below, or type a command and press Enter.', ''],
+  // Plain-language questions under the terminal. Each one types its command.
+  suggestions: [
+    { label: 'Who are you?', command: 'whoami' },
+    { label: 'Background', command: 'about' },
+    { label: 'Education', command: 'education' },
+    { label: 'Skills', command: 'skills' },
+    { label: 'Experience', command: 'activities' },
+    { label: 'Projects', command: 'projects' },
+    { label: 'More', command: 'help' },
   ],
 });
 
 // The guided tour can type commands for the visitor ("Do it for me").
-on('tutorial:run', ({ command }) => terminal.run(command));
+on('tutorial:run', ({ command }) => terminal.typeAndRun(command));
 
 on('achievement:unlock', () => terminal.term.refreshPrompt());
 on('achievement:reset', () => terminal.term.refreshPrompt());

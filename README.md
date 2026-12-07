@@ -6,25 +6,30 @@ My personal portfolio website for **SITE 1101: Principles of Information Systems
 
 Built with plain HTML, CSS and JavaScript (no frameworks, no build step) and hosted on GitHub Pages.
 
+## Design
+
+The look is called *paper & ink*: warm paper surfaces, 1px ink outlines and one cobalt accent, borrowing from Swiss print design and early desktop software. Display type is **Instrument Serif**, the interface uses **Geist** and labels and the terminal use **Geist Mono**. The focused window gets an inverted ink title bar, and the desktop backdrop is a large outlined clock. Every colour is a CSS variable in `css/base.css`.
+
 ## Pages
 
 | Page | File | What it does |
 | --- | --- | --- |
-| Home | `index.html` | A desktop with a welcome window (profile photo and short intro), a `system.info` window of quick facts and a `readme.txt` explaining how to use the site. |
-| About | `about.html` | An interactive **terminal** (try `help`, `whoami`, `skills`, `education`) next to `About_Me.txt`, a readable version of the same information. |
-| Projects | `projects.html` | A **file explorer** with Project 1, Project 2 (Hour of Code) and Project 3 (Robotics). Each project has a title, description, screenshot and tools used. Screenshots open in an image-viewer window. |
-| 404 | `404.html` | A themed "file not found" window for broken links. |
+| Home | `index.html` | The desktop: a Welcome window (photo and short intro) and a Quick facts window. |
+| About | `about.html` | An interactive **terminal** next to `About_Me.txt`, a readable version of the same information split into tabs (Bio, Education, Experience, Skills, More). |
+| Projects | `projects.html` | A **file explorer** with Project 1, Project 2 (Hour of Code) and Project 3 (Robotics). Each has a title, description, screenshot and tools. Screenshots open in an image viewer. |
+| 404 | `404.html` | A "file not found" window for broken links. |
 
 The **top menu bar** is the navigation bar and the **taskbar** is the footer, with a GitHub icon linking to this repository.
 
 ## Features
 
-- **Windows you can move.** Drag them by the title bar, minimize them to the taskbar, maximize them (double-click the title bar) or close them and reopen them from the desktop icons. Each of these is animated: windows pop in, shrink down into their taskbar button and slide when maximized.
-- **Beginner-friendly terminal.** A clickable command menu, grouped into About me / Explore / Terminal, has a hint line that explains each command. As you type, ghost-text autocomplete appears (accept it with Tab or →). Typos and plain sentences get a "did you mean…?" suggestion. Command names in the output are clickable. It also has history (↑ / ↓), fake files (`ls`, `cat about.txt`), `cd projects` to navigate, and a few easter eggs. Commands can be shared as links, e.g. `about.html?run=whoami,skills`.
-- **Guided tour.** A 15-step tutorial walks visitors through Home, About and Projects. A spotlight highlights what to click, and each step finishes when the visitor actually does it. Every step also has a *Do it for me* button. Finishing the tour unlocks every achievement. Start it from the **Tour** button in the menu bar, the Tutorial desktop icon or the `tour` command. First-time visitors are invited automatically.
-- **Achievements (gamification).** Exploring the site unlocks 14 achievements, two of them secret. A toast pops up for each one, the trophy in the menu bar shows your progress, and it is saved in `localStorage`. Unlock everything and the terminal gives you root.
-- **Responsive.** On phones the windows stack vertically and stay readable, and dragging is turned off.
-- **Accessible.** It uses semantic landmarks (`header`/`nav`, `main`, `footer`), a skip link, keyboard-usable controls, visible focus styles and `prefers-reduced-motion` support.
+- **Windows.** Drag them by the title bar, minimize them to the taskbar, maximize them (double-click the title bar), or close them and reopen them from the desktop icons. Every action is animated.
+- **Terminal for beginners.** A row of plain questions ("Who are you?", "Skills", …) sits under the terminal. Clicking one *types* the real command, so visitors learn it as they watch. Typing gets ghost-text autocomplete (accept it with Tab or →), typos get "did you mean…?", and command names in the output are clickable. Commands can be shared as links, e.g. `about.html?run=whoami,skills`.
+- **Guided tour.** A 15-step tour covers all three pages. A spotlight shows what to click, and each step finishes when the visitor does it. **Back** and **Do it for me** buttons are on every step. Finishing the tour unlocks every achievement. Start it from **Tour** in the menu bar or with the `tour` command. First-time visitors are invited.
+- **Achievements.** There are 14 achievements, two of them secret, saved in `localStorage`. Unlock everything and the terminal gives you root.
+- **Arcade mode.** The Konami code (↑ ↑ ↓ ↓ ← → ← → B A) switches the whole OS to a black-and-phosphor theme with CRT scanlines. Enter it again to switch back.
+- **Sound effects.** Small sounds for windows, typing, achievements and the tour are synthesized live with the Web Audio API, so there are no audio files. The speaker button in the menu bar mutes them.
+- **Responsive and accessible.** Windows stack on phones. The site uses semantic landmarks, a skip link, keyboard-friendly tabs and controls, visible focus and `prefers-reduced-motion` support.
 
 ## Project structure
 
@@ -37,14 +42,14 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 │   ├── main.css              entry file: imports the shared styles below
 │   ├── base.css              design tokens (colours, fonts), reset, buttons
 │   ├── layout/shell.css      wallpaper, menu bar, desktop icons, taskbar
-│   ├── components/           window, achievements panel + toasts, boot screen, tour
+│   ├── components/           window, achievements + toasts, boot screen, tour
 │   └── pages/                styles used by a single page
 └── js/
     ├── main.js               startOS(): boots the shared OS on every page
     ├── pages/                one entry script per HTML page
     ├── components/           shell (nav + footer), terminal, explorer, about panel,
     │                         tour engine + tour steps
-    ├── core/                 window manager, achievements, events, icons, clock…
+    ├── core/                 window manager, achievements, sound, theme, events…
     └── data/                 ALL site content: profile, projects, achievements
 ```
 
@@ -70,6 +75,6 @@ ES modules don't load from `file://`, so serve the folder over HTTP. Any one of 
 
 ## Credits
 
-- Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
+- Fonts: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), [Geist](https://fonts.google.com/specimen/Geist) and [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) via Google Fonts
 - GitHub mark: [GitHub logos](https://github.com/logos)
 - Built with the help of an AI coding assistant (Claude Code). The full chat is submitted with the project, as the assignment requires.

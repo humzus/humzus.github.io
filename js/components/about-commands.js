@@ -3,8 +3,8 @@
  * Every answer is built from js/data/profile.js, so the terminal and the
  * readable About_Me.txt panel always show the same information.
  *
- * `group` decides where a command appears in the menu and in `help`;
- * `menu` is the text its menu button runs (false = not in the menu).
+ * `group` is the heading a command is listed under in `help`;
+ * `menu` is the example `help` runs when clicked (e.g. 'cd projects').
  */
 import { profile } from '../data/profile.js';
 import { site } from '../data/site.js';
@@ -12,6 +12,7 @@ import { projects } from '../data/projects.js';
 import { escapeHTML, visibleLinks } from '../core/dom.js';
 import { getProgress } from '../core/achievements.js';
 import { emit } from '../core/events.js';
+import { toggleArcade } from '../core/theme.js';
 
 const ABOUT = 'About me';
 const EXPLORE = 'Explore';
@@ -330,6 +331,14 @@ export function createAboutCommands(actions = {}) {
       description: '',
       run(_, term) {
         term.printHTML(`Hey! I'm ${escapeHTML(profile.firstName)}. Try ${term.link('whoami')} or ${term.link('skills')}.`);
+      },
+    },
+    {
+      name: 'arcade',
+      hidden: true,
+      description: '',
+      run(_, term) {
+        term.print(toggleArcade() ? 'Arcade mode on. Insert coin.' : 'Arcade mode off.', 'is-accent');
       },
     },
     {

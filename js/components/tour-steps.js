@@ -11,14 +11,10 @@ import { projects } from '../data/projects.js';
 
 const POWER_USER_COMMANDS = ['whoami', 'about', 'education', 'skills', 'activities', 'interests'];
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+const TYPE_TIME_MS = 650; // roughly how long the terminal takes to type one command
 
-/** Asks the About page terminal to run a command (see pages/about.js). */
+/** Asks the About page terminal to type and run a command (see pages/about.js). */
 const run = (command) => emit('tutorial:run', { command });
-
-/** Runs functions one after another with a pause between them. */
-function sequence(fns, gap) {
-  fns.forEach((fn, i) => setTimeout(fn, i * gap));
-}
 
 const isMaximized = (id) => document.getElementById(id)?.classList.contains('is-maximized');
 
@@ -27,15 +23,15 @@ export const tourSteps = [
   {
     page: 'home',
     title: 'Welcome to HamzaOS',
-    text: 'This tour shows you around the site. Each step unlocks an achievement, and the counter next to the trophy keeps score. You already have the first one, <strong>Hello, World</strong>, just for turning the computer on.',
+    text: 'Every step unlocks an achievement. The counter by the trophy keeps score, and you already have one.',
     target: '[data-achievements-toggle]',
   },
   {
     page: 'home',
     achievement: 'drag',
     title: 'Move a window',
-    text: 'Windows here work like on a real computer. Grab the <strong>Welcome</strong> window by its title bar (the strip along the top) and drag it somewhere else.',
-    mobileText: 'On a big screen you can drag windows around by their title bar. Phones keep them stacked, so tap <strong>Do it for me</strong> to collect this one.',
+    text: 'Drag the <strong>Welcome</strong> window by its title bar.',
+    mobileText: 'On a big screen, windows move by their title bar. Tap <strong>Do it for me</strong>.',
     target: '#win-welcome .window__titlebar',
     prepare: () => openWindow('win-welcome'),
     action: () => nudgeWindow('win-welcome', 70, 40),
@@ -44,26 +40,26 @@ export const tourSteps = [
     page: 'home',
     achievement: 'minimize',
     title: 'Minimize it',
-    text: 'Click the <strong>–</strong> button on <strong>readme.txt</strong> to tuck it away into the taskbar at the bottom.',
-    target: '#win-readme [data-action="minimize"]',
-    prepare: () => openWindow('win-readme'),
-    action: () => minimizeWindow('win-readme'),
+    text: 'Press <strong>–</strong> on Quick facts to send it to the taskbar.',
+    target: '#win-facts [data-action="minimize"]',
+    prepare: () => openWindow('win-facts'),
+    action: () => minimizeWindow('win-facts'),
   },
   {
     page: 'home',
-    until: { event: 'window:open', test: (detail) => detail.id === 'win-readme' },
-    isDone: () => getWindowState('win-readme') === 'open',
+    until: { event: 'window:open', test: (detail) => detail.id === 'win-facts' },
+    isDone: () => getWindowState('win-facts') === 'open',
     title: 'Bring it back',
-    text: 'Minimized windows wait in the taskbar. Click the <strong>readme.txt</strong> button down there to restore it.',
-    target: '.taskbar__item[data-window-id="win-readme"]',
-    action: () => openWindow('win-readme'),
+    text: 'Click <strong>Quick facts</strong> in the taskbar.',
+    target: '.taskbar__item[data-window-id="win-facts"]',
+    action: () => openWindow('win-facts'),
   },
   {
     page: 'home',
     achievement: 'maximize',
     title: 'Go full screen',
-    text: 'Click the <strong>□</strong> button on the Welcome window, or double-click its title bar, to make it fill the desktop. Do the same again to shrink it back.',
-    mobileText: 'On a big screen the <strong>□</strong> button makes a window fill the desktop. Phones are already full width, so tap <strong>Do it for me</strong>.',
+    text: 'Press <strong>□</strong> on Welcome, or double-click its title bar. Do it again to shrink it.',
+    mobileText: 'On a big screen, <strong>□</strong> makes a window fill the desktop. Tap <strong>Do it for me</strong>.',
     target: '#win-welcome [data-action="maximize"]',
     prepare: () => openWindow('win-welcome'),
     action: () => toggleMaximize('win-welcome'),
@@ -73,16 +69,16 @@ export const tourSteps = [
     page: 'home',
     achievement: 'close',
     title: 'Close a window',
-    text: 'Now close <strong>readme.txt</strong> with its <strong>×</strong> button. It isn\'t gone for good: the readme.txt icon on the desktop opens it again.',
-    target: '#win-readme [data-action="close"]',
-    prepare: () => openWindow('win-readme'),
-    action: () => closeWindow('win-readme'),
+    text: 'Press <strong>×</strong> on Quick facts. The Facts icon on the desktop opens it again.',
+    target: '#win-facts [data-action="close"]',
+    prepare: () => openWindow('win-facts'),
+    action: () => closeWindow('win-facts'),
   },
   {
     page: 'home',
     achievement: 'source',
-    title: 'Look behind the scenes',
-    text: 'All of this site\'s code is public on GitHub. Click the <strong>GitHub icon</strong> in the bottom-right corner. It opens in a new tab, so you won\'t lose your place.',
+    title: 'See the code',
+    text: 'The GitHub icon opens this site’s source in a new tab.',
     target: '.taskbar__github',
     action: () => document.querySelector('.taskbar__github')?.click(),
   },
@@ -91,39 +87,41 @@ export const tourSteps = [
   {
     page: 'about',
     achievement: 'shell',
-    title: 'Meet the terminal',
-    text: 'The About page has a terminal: you type a command and it answers. Click <strong>whoami</strong> in the menu under the terminal, or type it and press Enter.',
-    target: '#win-terminal',
+    title: 'The terminal',
+    text: 'Pick a question under the terminal. It types the command for you, so you can see how it works.',
+    target: '[data-tour="terminal-menu"]',
     prepare: () => openWindow('win-terminal'),
     action: () => run('whoami'),
+    fallbackMs: TYPE_TIME_MS + 300,
   },
   {
     page: 'about',
     achievement: 'power-user',
-    title: 'Ask a few more questions',
-    text: 'Run six different commands. The menu has all of them: <strong>about</strong>, <strong>education</strong>, <strong>skills</strong> and more. The same information is also in About_Me.txt, if you\'d rather just read it.',
+    title: 'Keep asking',
+    text: 'Run six different commands. The same answers are in About_Me.txt if you’d rather read.',
     target: '[data-tour="terminal-menu"]',
     prepare: () => openWindow('win-terminal'),
-    progress: () => `${Math.min(getStats().commands, 6)} of 6 commands`,
+    progress: () => `${Math.min(getStats().commands, 6)} / 6 commands`,
     progressEvents: ['terminal:command'],
-    action: () => sequence(POWER_USER_COMMANDS.map((cmd) => () => run(cmd)), 350),
-    fallbackMs: POWER_USER_COMMANDS.length * 350 + 400,
+    action: () => POWER_USER_COMMANDS.forEach(run), // the terminal queues them
+    fallbackMs: POWER_USER_COMMANDS.length * (TYPE_TIME_MS + 150) + 400,
   },
   {
     page: 'about',
     achievement: 'sudo',
     title: 'A secret command',
-    text: 'Real terminals have a command called <strong>sudo</strong> that gives you admin powers. Type <code>sudo</code> and press Enter to see whether it works here.',
+    text: 'Type <code>sudo</code> and press Enter. It asks for admin powers.',
     target: '.terminal__form',
     prepare: () => openWindow('win-terminal'),
     action: () => run('sudo'),
+    fallbackMs: TYPE_TIME_MS + 300,
   },
   {
     page: 'about',
     achievement: 'konami',
-    title: 'One more secret',
-    text: 'A classic video-game cheat code is hidden on this site. Click an empty spot on the desktop (so the terminal stops listening), then press:<br><kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>B</kbd> <kbd>A</kbd>',
-    mobileText: 'A classic cheat code is hidden on this site, but it needs a keyboard: ↑ ↑ ↓ ↓ ← → ← → B A. Tap <strong>Do it for me</strong> to enter it.',
+    title: 'Arcade mode',
+    text: 'Click the desktop, then press<br><kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>B</kbd> <kbd>A</kbd><br>It switches the whole OS to arcade colours. Do it again to switch back.',
+    mobileText: 'A cheat code (↑ ↑ ↓ ↓ ← → ← → B A) switches the OS to arcade colours. Tap <strong>Do it for me</strong>.',
     action: () => {
       document.activeElement?.blur();
       KONAMI.forEach((key) => document.dispatchEvent(new KeyboardEvent('keydown', { key })));
@@ -134,27 +132,27 @@ export const tourSteps = [
   {
     page: 'projects',
     achievement: 'tourist',
-    title: 'You\'ve seen every page',
-    text: 'Home, About and now Projects. Visiting all three is the <strong>Tourist</strong> achievement.',
+    title: 'All three pages',
+    text: 'Home, About and Projects. That’s <strong>Tourist</strong>.',
     target: '.menubar__nav',
   },
   {
     page: 'projects',
     achievement: 'reviewer',
     title: 'Open every project',
-    text: `This file explorer holds my projects. Open all ${projects.length} of them by clicking the cards or the folders on the left. The <strong>←</strong> button takes you back to the list.`,
+    text: 'Open each project from the cards or the list on the left.',
     target: '#win-explorer',
     prepare: () => openWindow('win-explorer'),
-    progress: () => `${Math.min(getStats().projects, projects.length)} of ${projects.length} projects opened`,
+    progress: () => `${Math.min(getStats().projects, projects.length)} / ${projects.length} opened`,
     progressEvents: ['project:open'],
-    action: () => sequence(projects.map((p) => () => (window.location.hash = p.id)), 800),
+    action: () => projects.forEach((p, i) => setTimeout(() => (window.location.hash = p.id), i * 800)),
     fallbackMs: projects.length * 800 + 300,
   },
   {
     page: 'projects',
     achievement: 'viewer',
-    title: 'Take a closer look',
-    text: 'Each project has a screenshot. Click it to open it in the image viewer window.',
+    title: 'Look closer',
+    text: 'Click the screenshot to open it in the image viewer.',
     target: '[data-open-image]',
     prepare: () => {
       openWindow('win-explorer');
@@ -164,12 +162,12 @@ export const tourSteps = [
   },
   {
     page: 'projects',
-    title: 'Tour complete',
+    title: 'That’s the tour',
     text: () => {
       const { unlocked, total } = getProgress();
       return isUnlocked('root')
-        ? `That's all ${total} achievements, so you also got <strong>Root Access</strong>. The trophy menu lists everything you unlocked, and the terminal on the About page now calls you <code>root</code>. Thanks for visiting!`
-        : `You have ${unlocked} of ${total} achievements. Open the trophy menu to see which ones are left. Thanks for visiting!`;
+        ? `All ${total} achievements, including <strong>Root Access</strong>. The terminal now calls you <code>root</code>.`
+        : `${unlocked} of ${total} achievements. The trophy menu shows what’s left.`;
     },
     target: '[data-achievements-toggle]',
   },

@@ -25,6 +25,7 @@ import { isUnlocked, unlock, getProgress } from '../core/achievements.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/dom.js';
 import { site } from '../data/site.js';
+import { play } from '../core/sound.js';
 
 const STORAGE_KEY = 'hamzaos:tour:v1';
 const DESKTOP_QUERY = window.matchMedia('(min-width: 900px)');
@@ -133,18 +134,23 @@ export function initTour(page, steps) {
   }
 
   /* ---------- Rendering ---------- */
-  function renderCard({ stepLabel, title, text, status = '', buttons, progress }) {
+  function renderCard({ stepLabel, title, text, status = '', buttons, progress, back = index > 0 }) {
     card.innerHTML = `
       <div class="tour-card__top">
-        <span class="tour-card__step">${icon('map')}${stepLabel}</span>
-        <button class="tour-card__link" type="button" data-tour="restart">Restart</button>
+        <span class="tour-card__step">${icon('map')}<span>${stepLabel}</span></span>
         <button class="tour-card__close" type="button" data-tour="end" aria-label="End the tour">${icon('close')}</button>
       </div>
       ${progress === undefined ? '' : `<div class="tour-card__bar"><span style="width: ${progress}%"></span></div>`}
-      <h2 class="tour-card__title">${title}</h2>
-      <p class="tour-card__text">${text}</p>
-      <p class="tour-card__status" data-tour-status aria-live="polite">${status}</p>
-      <div class="tour-card__actions">${buttons}</div>
+      <div class="tour-card__body">
+        <h2 class="tour-card__title">${title}</h2>
+        <p class="tour-card__text">${text}</p>
+        <p class="tour-card__status" data-tour-status aria-live="polite">${status}</p>
+      </div>
+      <div class="tour-card__actions">
+        ${back ? `<button class="btn btn--ghost tour-card__back" type="button" data-tour="back">${icon('arrowLeft')} Back</button>` : ''}
+        <span class="tour-card__spacer"></span>
+        ${buttons}
+      </div>
     `;
     card.hidden = false;
     placeCard();
@@ -170,11 +176,13 @@ export function initTour(page, steps) {
     const isTask = Boolean(step.achievement || step.until || step.isDone);
     const buttons = [
       isTask && !done && step.action ? '<button class="btn" type="button" data-tour="do">Do it for me</button>' : '',
-      !isTask || done ? `<button class="btn btn--primary" type="button" data-tour="next">${isLast ? 'Finish' : 'Next'}</button>` : '',
+      !isTask || done
+        ? `<button class="btn btn--primary" type="button" data-tour="next">${isLast ? 'Finish' : `Next ${icon('arrowRight')}`}</button>`
+        : '',
     ].join('');
 
     renderCard({
-      stepLabel: `Step ${index + 1} of ${steps.length}`,
+      stepLabel: `Guide ${String(index + 1).padStart(2, '0')} / ${steps.length}`,
       progress: ((index + (done ? 1 : 0)) / steps.length) * 100,
       title: step.title,
       text: textOf(step),
@@ -190,11 +198,11 @@ export function initTour(page, steps) {
     const info = pageInfo(step.page);
     travelStep = { target: `.menubar__link[href="${info.href}"]` };
     renderCard({
-      stepLabel: `Step ${index + 1} of ${steps.length}`,
+      stepLabel: `Guide ${String(index + 1).padStart(2, '0')} / ${steps.length}`,
       progress: (index / steps.length) * 100,
       title: `Next stop: ${escapeHTML(info.label)}`,
-      text: `The next part of the tour is on the <strong>${escapeHTML(info.label)}</strong> page. Click it in the menu bar at the top, or use the button below.`,
-      buttons: `<a class="btn btn--primary" href="${info.href}">Go to ${escapeHTML(info.label)}</a>`,
+      text: `This part of the tour is on the <strong>${escapeHTML(info.label)}</strong> page.`,
+      buttons: `<a class="btn btn--primary" href="${info.href}">Go to ${escapeHTML(info.label)} ${icon('arrowRight')}</a>`,
     });
   }
 
@@ -225,6 +233,7 @@ export function initTour(page, steps) {
     step.prepare?.();
     done = (step.achievement && isUnlocked(step.achievement)) || Boolean(step.isDone?.());
     renderStep();
+    play('tour');
 
     if (!DESKTOP_QUERY.matches) {
       setTimeout(() => targetOf(step)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
@@ -235,6 +244,7 @@ export function initTour(page, steps) {
     if (done) return;
     done = true;
     clearTimers();
+    if (!current().achievement) play('success'); // achievements play their own chime
     renderStep();
     if (index < steps.length - 1) autoTimer = setTimeout(next, AUTO_ADVANCE_MS);
   }
@@ -243,6 +253,14 @@ export function initTour(page, steps) {
     clearTimers();
     current()?.after?.();
     showStep(index + 1);
+  }
+
+  /** Goes back one step. A finished step shows as done, with Next. */
+  function back() {
+    if (index <= 0) return;
+    clearTimers();
+    current()?.after?.();
+    showStep(index - 1);
   }
 
   function doItForMe() {
@@ -280,23 +298,24 @@ export function initTour(page, steps) {
 
   function showInvite() {
     renderCard({
-      stepLabel: 'Guided tour',
-      title: 'New here?',
-      text: `Take the guided tour. It walks you through every page and unlocks all ${getProgress().total} achievements as you go. It takes about three minutes.`,
+      stepLabel: 'Guide',
+      title: 'First time here?',
+      text: `A two-minute tour shows you around and unlocks all ${getProgress().total} achievements.`,
+      back: false,
       buttons: `
-        <button class="btn" type="button" data-tour="end">No thanks</button>
-        <button class="btn btn--primary" type="button" data-tour="start">Start the tour</button>`,
+        <button class="btn btn--ghost" type="button" data-tour="end">Skip</button>
+        <button class="btn btn--primary" type="button" data-tour="start">Start tour ${icon('arrowRight')}</button>`,
     });
-    card.querySelector('[data-tour="restart"]').hidden = true;
   }
 
   /* ---------- Events ---------- */
   card.addEventListener('click', (event) => {
     const action = event.target.closest('[data-tour]')?.dataset.tour;
     if (action === 'next') next();
+    if (action === 'back') back();
     if (action === 'do') doItForMe();
     if (action === 'end') end();
-    if (action === 'start' || action === 'restart') start(0);
+    if (action === 'start') start(0);
   });
 
   // Entry points: Tour button in the menu bar, desktop icon, terminal command.
