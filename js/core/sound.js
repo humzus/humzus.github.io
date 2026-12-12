@@ -94,6 +94,10 @@ const SOUNDS = {
   restore: () => tone({ freq: 190, to: 760, dur: 0.24, gain: 0.05, type: 'triangle' }),
   maximize: () => tone({ freq: 330, to: 660, dur: 0.16, gain: 0.05, type: 'triangle' }),
   error: () => tone({ freq: 150, dur: 0.14, gain: 0.04, type: 'square' }),
+  install: () => {
+    noise({ dur: 0.05, gain: 0.16, freq: 900, q: 1 });
+    tone({ freq: 220, to: 330, dur: 0.08, gain: 0.04, type: 'square' });
+  },
   success: () => arpeggio([660, 990], { gap: 0.06, dur: 0.18, gain: 0.05 }),
   achievement: () => arpeggio([784, 988, 1175, 1568], { gap: 0.075, dur: 0.4, gain: 0.06 }),
   tour: () => tone({ freq: 1175, dur: 0.3, gain: 0.04 }),

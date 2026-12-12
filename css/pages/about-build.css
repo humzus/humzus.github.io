@@ -1,0 +1,431 @@
+/* ==========================================================================
+   about-build.css — Build_Me.exe, the PC-building game on the About page.
+   Left: the case (slots drawn in % of its size, see js/data/build.js)
+   and the power button. Right: intro, the parts tray and the readout
+   that shows what each installed part says about me.
+   ========================================================================== */
+
+.build-window {
+  padding: 0;
+}
+
+.build {
+  display: grid;
+  grid-template-columns: min-content 1fr;
+  gap: 32px;
+  padding: 24px;
+  min-height: 100%;
+}
+
+/* ---------- Case ---------- */
+.build__rig {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.case {
+  position: relative;
+  width: min(400px, calc((100vh - 300px) * 0.8));
+  min-width: 260px;
+  aspect-ratio: 4 / 5;
+  border: var(--frame) solid var(--ink);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-rest);
+}
+
+/* Motherboard: a faint grid, like the desktop wallpaper */
+.case__board {
+  position: absolute;
+  inset: 4% 20% 28% 5%;
+  border: 1px solid var(--line-soft);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 12px 12px,
+    var(--paper-3);
+}
+
+/* The line between the board and the PSU compartment */
+.case__shroud {
+  position: absolute;
+  inset: 74% 0 auto;
+  border-top: var(--frame) solid var(--ink);
+}
+
+/* Three front fans; they spin once the PC is on */
+.case__fans {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  width: 12%;
+  display: grid;
+  gap: 18%;
+}
+
+.case__fans i {
+  aspect-ratio: 1;
+  border: var(--frame) solid var(--ink);
+  border-radius: 50%;
+  --blade: var(--ink);
+  background:
+    linear-gradient(var(--blade), var(--blade)) center / 2px 64% no-repeat,
+    linear-gradient(var(--blade), var(--blade)) center / 64% 2px no-repeat;
+}
+
+.case.is-on .case__fans i {
+  --blade: var(--accent);
+  animation: fan-spin 0.7s linear infinite;
+}
+
+@keyframes fan-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- Slots ---------- */
+.slot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--muted);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.slot__label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* While a part is dragged, every empty slot shows it can take a drop */
+.case.is-dropping .slot:not(.is-filled) {
+  border-color: var(--accent);
+}
+
+.slot.is-over {
+  border-style: solid;
+  border-width: 2px;
+  background: var(--accent-soft);
+}
+
+.slot.is-wrong {
+  animation: slot-shake 0.35s;
+  border-color: var(--accent);
+}
+
+@keyframes slot-shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* An installed part: solid ink with a red status light */
+.slot.is-filled {
+  border: none;
+  animation: slot-in 0.3s var(--ease);
+}
+
+@keyframes slot-in {
+  from {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.slot__part {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.slot__part::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  background: var(--muted);
+}
+
+.case.is-on .slot__part::after {
+  background: var(--accent);
+}
+
+.slot__part:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* RAM: four sticks instead of one block */
+.slot--ram .slot__part {
+  background: repeating-linear-gradient(90deg, var(--ink) 0 16%, transparent 16% 28%);
+}
+
+.slot--ram .slot__part span {
+  padding: 2px 4px;
+  background: var(--ink);
+}
+
+/* ---------- Power ---------- */
+.build__power {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.power {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px;
+  border: var(--frame) solid var(--ink);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.power__led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.power:disabled {
+  cursor: not-allowed;
+  border-color: var(--line-soft);
+  color: var(--muted);
+}
+
+.power.is-ready {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  animation: power-pulse 1.2s var(--ease) infinite;
+}
+
+.power.is-ready .power__led {
+  background: var(--on-accent);
+}
+
+.power.is-ready:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.power.is-on {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.power.is-on .power__led {
+  background: var(--accent);
+}
+
+@keyframes power-pulse {
+  50% {
+    box-shadow: 0 0 0 6px var(--accent-soft);
+  }
+}
+
+.build__status {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.build__reset {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.build__reset:hover {
+  color: var(--accent);
+}
+
+/* ---------- Side: intro, parts, readout ---------- */
+.build__side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.build__title {
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.build__title span {
+  color: var(--accent);
+}
+
+.build__lede {
+  max-width: 46ch;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.build__skip {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.build__skip:hover {
+  color: var(--ink);
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.parts:empty {
+  display: none;
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px 11px;
+  border: var(--frame) solid var(--ink);
+  background: var(--paper-2);
+  text-align: left;
+  cursor: grab;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.part:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.part__name {
+  font-size: var(--text-md);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.part__role {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.part.is-dragging {
+  opacity: 0.3;
+}
+
+/* The copy that follows the pointer while dragging */
+.part--ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+  box-shadow: var(--shadow-rest);
+  cursor: grabbing;
+}
+
+.readout {
+  padding: 18px 20px 20px;
+  border: var(--frame) solid var(--ink);
+  box-shadow: var(--shadow-rest);
+  animation: tab-in 0.25s var(--ease);
+}
+
+.readout__kicker {
+  display: flex;
+  gap: 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.readout__kicker span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.readout__title {
+  margin: 6px 0 14px;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.readout__title span {
+  color: var(--accent);
+}
+
+.readout__body .label {
+  margin: 0 0 8px;
+}
+
+.readout__body * + .label {
+  margin-top: 18px;
+}
+
+.readout__body .bio-facts .label {
+  margin: 0 0 2px;
+}
+
+.readout__body > p + p {
+  margin-top: 8px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 899px) {
+  .build {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* intro, case, readout, parts */
+  .build__side {
+    display: contents;
+  }
+
+  .build__intro { order: 1; }
+  .build__rig { order: 2; }
+  .readout { order: 3; }
+  .parts { order: 4; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+
+  .case {
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
+  }
+}

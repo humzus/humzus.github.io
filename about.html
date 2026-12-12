@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · HamzaOS</title>
-  <meta name="description" content="About Hamza Hamzayev: background, education, skills and activities, in a tabbed About_Me.txt window.">
+  <meta name="description" content="About Hamza Hamzayev: build a PC to unlock his bio, education, skills and interests, or read it all in About_Me.txt.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>try { if (localStorage.getItem('hamzaos:theme') === 'arcade') document.documentElement.dataset.theme = 'arcade'; } catch (e) {}</script>
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages/about.css">
+  <link rel="stylesheet" href="css/pages/about-build.css">
 </head>
 <body data-page="about">
   <a class="skip-link" href="#desktop">Skip to content</a>
@@ -25,6 +26,12 @@
         </a>
       </li>
       <li>
+        <button class="desktop-icon" type="button" data-open-window="win-build">
+          <span class="desktop-icon__glyph" data-icon="cpu"></span>
+          <span class="desktop-icon__label">Build_Me</span>
+        </button>
+      </li>
+      <li>
         <button class="desktop-icon" type="button" data-open-window="win-about">
           <span class="desktop-icon__glyph" data-icon="file"></span>
           <span class="desktop-icon__label">About_Me</span>
@@ -38,9 +45,15 @@
       </li>
     </ul>
 
-    <!-- Everything about me, in tabs (filled from js/data/profile.js) -->
-    <section class="window" id="win-about" data-window data-title="About_Me.txt" data-window-icon="file"
-             style="--x: 132px; --y: 32px; --w: min(980px, calc(100% - 164px)); --h: calc(100% - 64px);">
+    <!-- The game: build a PC, each part shows part of my profile (js/components/pc-build.js) -->
+    <section class="window" id="win-build" data-window data-focus data-title="Build_Me.exe" data-window-icon="cpu"
+             style="--x: 132px; --y: 32px; --w: min(1040px, calc(100% - 164px)); --h: calc(100% - 64px);">
+      <article class="window__body build-window" data-build></article>
+    </section>
+
+    <!-- The same profile as plain text, in tabs. Opens from the desktop icon or "Skip the game". -->
+    <section class="window" id="win-about" data-window data-state="closed" data-title="About_Me.txt" data-window-icon="file"
+             style="--x: 172px; --y: 56px; --w: min(980px, calc(100% - 204px)); --h: calc(100% - 88px);">
       <article class="window__body about-panel" data-about-panel></article>
     </section>
   </main>
