@@ -114,8 +114,6 @@ export function play(name) {
   }
 }
 
-export const isSoundOn = () => enabled;
-
 /* ---------- Menu bar toggle + generic UI clicks ---------- */
 function renderToggle(button) {
   button.setAttribute('aria-pressed', String(enabled));
