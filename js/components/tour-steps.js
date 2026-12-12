@@ -97,9 +97,27 @@ export const tourSteps = [
   /* ---------- About ---------- */
   {
     page: 'about',
+    achievement: 'assembler',
+    title: 'Build me',
+    text: 'The About page is a game. Drag each part into the case, or click it, then press <strong>Power on</strong>.',
+    mobileText: 'The About page is a game. Tap each part to put it in the case, then press <strong>Power on</strong>.',
+    target: '#win-build',
+    prepare: () => {
+      openWindow('win-build');
+      document.querySelector('[data-reset]:not([hidden])')?.click(); // already built: start over
+    },
+    action: () => {
+      const ids = [...document.querySelectorAll('[data-part]')].map((b) => b.dataset.part);
+      ids.forEach((id, i) => setTimeout(() => document.querySelector(`[data-part="${id}"]`)?.click(), i * 350));
+      setTimeout(() => document.querySelector('[data-power]')?.click(), ids.length * 350 + 200);
+    },
+    fallbackMs: 6 * 350 + 600,
+  },
+  {
+    page: 'about',
     achievement: 'reader',
-    title: 'About me, in tabs',
-    text: 'Everything about me is in About_Me.txt. Click <strong>Education</strong>.',
+    title: 'Or just read it',
+    text: 'The same profile is in About_Me.txt, as plain text. Click <strong>Education</strong>.',
     target: '#tab-education',
     prepare: () => openWindow('win-about'),
     action: () => clickTab('education'),

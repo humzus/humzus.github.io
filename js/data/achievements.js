@@ -10,6 +10,7 @@ export const achievements = [
   { id: 'minimize', title: 'Out of Sight', description: 'Minimize a window.', icon: 'minimize' },
   { id: 'maximize', title: 'Go Big', description: 'Maximize a window.', icon: 'maximize' },
   { id: 'close', title: 'Clean Desk', description: 'Close a window.', icon: 'close' },
+  { id: 'assembler', title: 'Assembler', description: 'Build the PC in Build_Me.exe and power it on.', icon: 'cpu' },
   { id: 'reader', title: 'Page Turner', description: 'Switch tabs in About_Me.txt.', icon: 'file' },
   { id: 'bookworm', title: 'Bookworm', description: 'Read every tab in About_Me.txt.', icon: 'user' },
   { id: 'reviewer', title: 'Code Reviewer', description: 'Open every project.', icon: 'folder' },

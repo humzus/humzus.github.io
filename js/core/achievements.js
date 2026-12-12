@@ -193,6 +193,7 @@ function wireRules() {
   on('window:maximize', () => unlock('maximize'));
   on('window:close', () => unlock('close'));
   on('viewer:open', () => unlock('viewer'));
+  on('build:power', () => unlock('assembler'));
 
   // About_Me.txt tabs. The first tab is shown on load (initial: true).
   // Only tabs that still exist count, so a tab saved by an older
