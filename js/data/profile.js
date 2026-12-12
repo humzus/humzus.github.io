@@ -29,7 +29,7 @@ export const profile = {
   ],
 
   bio: [
-    "I'm your regular teenage guy who doesn't really have that one thing he specializes in, but one who is always up for trying something new. I grew up a bit of a tech nerd, especially when it came to building desktop computers, and that's pretty much how I ended up doing a bachelor's in engineering. Outside of that, you'll find me playing sports, both solo and with a team, and there's also a bit of an artist in me, as I've been playing guitar for the past two years.",
+    "I'm your regular teenage guy who doesn't really have that one thing he specializes in, and I'm okay with that, because I'd rather be a jack of all trades than a master of one. I'm always up for trying something new. I grew up a bit of a tech nerd, especially when it came to building desktop computers, and that's pretty much how I ended up doing a bachelor's in engineering. Naturally, I also game, a lot. Competitive, solo, you name it, I've probably given it a go. Outside of that, you'll find me playing sports, both solo and with a team, and there's also a bit of an artist in me, as I've been playing guitar for the past two years.",
   ],
 
   // Shown in italics under the bio.
