@@ -102,7 +102,6 @@ const SOUNDS = {
   achievement: () => arpeggio([784, 988, 1175, 1568], { gap: 0.075, dur: 0.4, gain: 0.06 }),
   tour: () => tone({ freq: 1175, dur: 0.3, gain: 0.04 }),
   boot: () => arpeggio([262, 392, 523, 784], { gap: 0.09, dur: 0.9, gain: 0.035, type: 'sine' }),
-  arcade: () => arpeggio([523, 659, 784, 1046, 784, 1046, 1318], { gap: 0.06, dur: 0.09, gain: 0.035, type: 'square' }),
 };
 
 export function play(name) {

@@ -16,7 +16,5 @@ export const achievements = [
   { id: 'reviewer', title: 'Code Reviewer', description: 'Open every project.', icon: 'folder' },
   { id: 'viewer', title: 'Shutterbug', description: 'Open the image viewer.', icon: 'image' },
   { id: 'source', title: 'Source Seeker', description: 'Find the GitHub repo.', icon: 'github' },
-  { id: 'dot', title: 'Full Stop', description: 'Click the dot after my name.', icon: 'sparkle', secret: true },
-  { id: 'konami', title: 'Arcade Mode', description: '↑↑↓↓←→←→BA switches the theme.', icon: 'gamepad', secret: true },
   { id: 'root', title: 'Root Access', description: 'Unlock everything else.', icon: 'trophy' },
 ];

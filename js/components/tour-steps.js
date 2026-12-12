@@ -8,7 +8,6 @@ import { getProgress, isUnlocked } from '../core/achievements.js';
 import { openWindow, minimizeWindow, closeWindow, toggleMaximize, nudgeWindow, getWindowState } from '../core/windows.js';
 import { projects } from '../data/projects.js';
 
-const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 const TAB_IDS = ['bio', 'education', 'skills', 'more'];
 
 /** Clicks one of the About_Me.txt tabs. */
@@ -85,15 +84,6 @@ export const tourSteps = [
     action: () => document.querySelector('.taskbar__github')?.click(),
   },
 
-  {
-    page: 'home',
-    achievement: 'dot',
-    title: 'A secret',
-    text: 'Some things here are hidden. Click the red full stop after my name.',
-    target: '.poster__dot',
-    action: () => document.querySelector('.poster__dot')?.click(),
-  },
-
   /* ---------- About ---------- */
   {
     page: 'about',
@@ -135,17 +125,6 @@ export const tourSteps = [
     progress: (n) => `${n} / ${TAB_IDS.length} tabs read`,
     action: () => TAB_IDS.forEach((id, i) => setTimeout(() => clickTab(id), i * 500)),
     fallbackMs: TAB_IDS.length * 500 + 300,
-  },
-  {
-    page: 'about',
-    achievement: 'konami',
-    title: 'Arcade mode',
-    text: 'Click the desktop, then press<br><kbd>↑</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>B</kbd> <kbd>A</kbd><br>It switches the whole OS to arcade colours. Do it again to switch back.',
-    mobileText: 'A cheat code (↑ ↑ ↓ ↓ ← → ← → B A) switches the OS to arcade colours. Tap <strong>Do it for me</strong>.',
-    action: () => {
-      document.activeElement?.blur();
-      KONAMI.forEach((key) => document.dispatchEvent(new KeyboardEvent('keydown', { key })));
-    },
   },
 
   /* ---------- Projects ---------- */

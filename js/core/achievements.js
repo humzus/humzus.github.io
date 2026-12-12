@@ -12,11 +12,9 @@ import { on, emit } from './events.js';
 import { icon } from './icons.js';
 import { escapeHTML } from './dom.js';
 import { play } from './sound.js';
-import { toggleArcade } from './theme.js';
 
 const STORAGE_KEY = 'hamzaos:progress:v1';
 const PAGES = ['home', 'about', 'projects'];
-const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 const TOAST_MS = 3200;
 
 const emptyState = () => ({ unlocked: {}, pages: [], tabs: [], projects: [] });
@@ -144,13 +142,12 @@ function renderPanel() {
     <ul class="achievements__list" role="list">
       ${list
         .map((a) => {
-          const hidden = a.secret && !a.unlocked;
           return `
           <li class="achievement ${a.unlocked ? 'is-unlocked' : ''}">
             <span class="achievement__icon">${icon(a.unlocked ? a.icon : 'lock')}</span>
             <span>
-              <span class="achievement__title">${hidden ? '???' : escapeHTML(a.title)}</span>
-              <span class="achievement__desc">${hidden ? 'A secret. Keep exploring.' : escapeHTML(a.description)}</span>
+              <span class="achievement__title">${escapeHTML(a.title)}</span>
+              <span class="achievement__desc">${escapeHTML(a.description)}</span>
             </span>
             <span class="visually-hidden">${a.unlocked ? '(unlocked)' : '(locked)'}</span>
           </li>`;
@@ -212,23 +209,6 @@ function wireRules() {
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-achievement]');
     if (trigger) unlock(trigger.dataset.achievement);
-  });
-
-  // The Konami code, typed anywhere outside a text field.
-  const recentKeys = [];
-  document.addEventListener('keydown', (event) => {
-    if (event.target instanceof Element && event.target.matches('input, textarea')) return;
-    recentKeys.push(event.key.length === 1 ? event.key.toLowerCase() : event.key);
-    if (recentKeys.length > KONAMI.length) recentKeys.shift();
-    if (recentKeys.join() === KONAMI.join()) {
-      recentKeys.length = 0;
-      // The code switches the whole OS into Arcade mode (and back).
-      const arcade = toggleArcade();
-      if (isUnlocked('konami')) {
-        notify({ icon: 'gamepad', label: 'Cheat code', title: arcade ? 'Arcade mode on' : 'Arcade mode off' });
-      }
-      unlock('konami');
-    }
   });
 }
 

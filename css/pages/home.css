@@ -33,20 +33,9 @@
   letter-spacing: -0.055em;
 }
 
-/* The full stop hides a secret achievement (data-achievement="dot") */
+/* The red full stop: the HamzaOS dot, part of the headline */
 .poster__dot {
-  display: inline-block;
   color: var(--accent);
-  pointer-events: auto;
-  transition: transform 0.25s var(--ease);
-}
-
-.poster__dot:hover {
-  transform: scale(1.15);
-}
-
-.poster__dot:active {
-  transform: scale(0.8);
 }
 
 /* ---------- Welcome ---------- */

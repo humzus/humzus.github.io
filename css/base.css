@@ -7,15 +7,13 @@
    poster panels: 2px black frames with a hard offset shadow. Layout sits
    on a 12-column grid.
 
-   Every colour is a variable, so the secret Arcade theme (bottom of file)
-   can recolour the whole OS by swapping tokens.
+   Every colour is a variable: use the tokens below, never raw colours.
    ========================================================================== */
 
 :root {
   /* Typography */
   --font-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-ui: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
   --text-xs: 0.75rem;    /* 12px — small labels */
   --text-sm: 0.875rem;   /* 14px */
@@ -236,40 +234,6 @@ button {
   color: var(--ink);
 }
 
-/* ---------- Secret Arcade theme (unlocked with the Konami code) ---------- */
-:root[data-theme="arcade"] {
-  --paper: #0b0c0a;
-  --paper-2: #10120e;
-  --paper-3: #191c15;
-  --ink: #c8ff4d;
-  --ink-2: #a6d63f;
-  --muted: #6b8a32;
-  --line: #c8ff4d;
-  --line-soft: rgba(200, 255, 77, 0.22);
-  --grid: rgba(200, 255, 77, 0.06);
-  --accent: #ff4fd8;
-  --accent-soft: rgba(255, 79, 216, 0.14);
-  --on-accent: #0b0c0a;
-  --on-ink: #0b0c0a;
-  --danger: #ff4fd8;
-  --shadow: 0 0 0 1px rgba(200, 255, 77, 0.08), 0 0 32px rgba(200, 255, 77, 0.08);
-}
-
-/* CRT scanlines over everything in Arcade mode */
-:root[data-theme="arcade"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
-  mix-blend-mode: multiply;
-}
-
-:root[data-theme="arcade"] img {
-  filter: grayscale(1) contrast(1.1) sepia(1) hue-rotate(40deg) saturate(3);
-}
-
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -278,56 +242,5 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* Notice in the menu bar while Arcade mode is on (see theme.js) */
-.arcade-hint {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 3px 3px 3px 10px;
-  border: 1px solid var(--accent);
-  color: var(--ink);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  white-space: nowrap;
-  animation: arcade-hint-in 0.3s var(--ease);
-}
-
-.arcade-hint kbd {
-  font-family: var(--font-mono);
-  color: var(--accent);
-}
-
-.arcade-hint__btn {
-  height: 24px;
-  padding: 0 10px;
-  border: none;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: var(--text-xs);
-  font-weight: 700;
-}
-
-.arcade-hint__btn:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-@keyframes arcade-hint-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-
-@media (max-width: 1100px) {
-  .arcade-hint__text {
-    display: none;
-  }
-
-  .arcade-hint {
-    padding: 3px;
   }
 }
