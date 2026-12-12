@@ -3,7 +3,7 @@
  *
  * The folder view shows every project as a card (thumbnail, title,
  * summary). Opening one shows the full project. The URL hash
- * (#hour-of-code) tracks the open project, so links can point straight
+ * (#hour-of-ai) tracks the open project, so links can point straight
  * at a project and the browser's back button works.
  */
 import { icon } from '../core/icons.js';
@@ -50,7 +50,7 @@ export function createExplorer(root, { projects, onOpenImage }) {
           <li>
             <a class="project-card" href="#${p.id}">
               <span class="project-card__media">
-                <img src="${escapeHTML(p.image)}" alt="" loading="lazy" width="400" height="250">
+                <img src="${escapeHTML(p.images[0].src)}" alt="" loading="lazy" width="400" height="225">
               </span>
               <span class="project-card__body">
                 <span class="project-card__num">${number(i)}</span>
@@ -69,16 +69,30 @@ export function createExplorer(root, { projects, onOpenImage }) {
   function renderProject(project) {
     const i = projects.indexOf(project);
     const links = visibleLinks(project.links);
+    const { images } = project;
+    const meta = [number(i), project.course, project.team].filter(Boolean).map(escapeHTML).join(' / ');
     content.innerHTML = `
       <article class="project">
         <header class="project__header">
-          <p class="label">${number(i)} / ${escapeHTML(project.course)} / ${escapeHTML(project.date)}</p>
+          <p class="label">${meta}</p>
           <h3 class="project__title display">${escapeHTML(project.title)}</h3>
         </header>
-        <button class="project__figure" type="button" data-open-image aria-label="Open ${escapeHTML(project.imageAlt)} in the image viewer">
-          <img src="${escapeHTML(project.image)}" alt="${escapeHTML(project.imageAlt)}" width="1200" height="750">
-          <span class="project__zoom">${icon('eye')} View</span>
-        </button>
+        <div class="project__media">
+          <button class="project__figure" type="button" data-open-image>
+            <img data-project-image src="" alt="" width="1600" height="900">
+            <span class="project__zoom">${icon('eye')} View</span>
+          </button>
+          ${
+            images.length > 1
+              ? `<div class="project__thumbs" role="group" aria-label="Photos">${images
+                  .map(
+                    (img, n) => `<button class="project__thumb" type="button" data-thumb="${n}" aria-label="Photo ${n + 1} of ${images.length}">
+                      <img src="${escapeHTML(img.src)}" alt="" width="160" height="90" loading="lazy"></button>`,
+                  )
+                  .join('')}</div>`
+              : ''
+          }
+        </div>
         <div class="project__text">
           <div class="project__description">
             ${project.description.map((p) => `<p>${escapeHTML(p)}</p>`).join('')}
@@ -99,7 +113,24 @@ export function createExplorer(root, { projects, onOpenImage }) {
     address.textContent = `${ROOT_PATH}/${project.folder.toLowerCase().replace(/\s+/g, '-')}/`;
     status.textContent = `${number(i)} of ${String(projects.length).padStart(2, '0')}`;
 
-    content.querySelector('[data-open-image]').addEventListener('click', () => onOpenImage?.(project));
+    // The big photo shows one image at a time; thumbnails switch it.
+    let current = 0;
+    const figure = content.querySelector('[data-open-image]');
+    const main = content.querySelector('[data-project-image]');
+    function showImage(n) {
+      current = n;
+      main.src = images[n].src;
+      main.alt = images[n].alt;
+      figure.setAttribute('aria-label', `Open “${images[n].alt}” in the image viewer`);
+      content.querySelectorAll('[data-thumb]').forEach((thumb) => {
+        thumb.setAttribute('aria-pressed', String(Number(thumb.dataset.thumb) === n));
+      });
+    }
+    showImage(0);
+    content.querySelectorAll('[data-thumb]').forEach((thumb) => {
+      thumb.addEventListener('click', () => showImage(Number(thumb.dataset.thumb)));
+    });
+    figure.addEventListener('click', () => onOpenImage?.(project, current));
     emit('project:open', { id: project.id });
   }
 

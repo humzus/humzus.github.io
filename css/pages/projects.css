@@ -155,7 +155,7 @@
 
 .project-card__media img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   height: auto;
   object-fit: cover;
   transition: transform 0.5s var(--ease);
@@ -226,7 +226,7 @@
 .project__figure img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
@@ -258,6 +258,41 @@
 .project__figure:focus-visible .project__zoom {
   opacity: 1;
   transform: none;
+}
+
+/* Thumbnails under the big photo, when a project has more than one */
+.project__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.project__thumb {
+  width: 96px;
+  padding: 0;
+  border: var(--frame) solid var(--line-soft);
+  background: var(--paper-3);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.project__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project__thumb:hover {
+  opacity: 1;
+}
+
+.project__thumb[aria-pressed="true"] {
+  border-color: var(--ink);
+  opacity: 1;
 }
 
 .project__text {

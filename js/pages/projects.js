@@ -8,11 +8,13 @@ import { createExplorer } from '../components/explorer.js';
 import { openWindow } from '../core/windows.js';
 import { emit } from '../core/events.js';
 
-function openImage(project) {
+function openImage(project, index = 0) {
+  const { src, alt } = project.images[index];
   const image = document.querySelector('[data-viewer-image]');
-  image.src = project.image;
-  image.alt = project.imageAlt;
-  document.querySelector('[data-viewer-caption]').textContent = project.title;
+  image.src = src;
+  image.alt = alt;
+  const count = project.images.length > 1 ? `, photo ${index + 1} of ${project.images.length}` : '';
+  document.querySelector('[data-viewer-caption]').textContent = `${project.title}${count}`;
   openWindow('win-viewer');
   emit('viewer:open', { id: project.id });
 }
