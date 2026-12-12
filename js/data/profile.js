@@ -81,22 +81,26 @@ export const profile = {
   // About → More. Each interest opens its details when clicked.
   interests: [
     {
+      id: 'music',
       name: 'Music',
       details: ["I've been learning music theory and practicing guitar for the past two years."],
     },
     {
+      id: 'sports',
       name: 'Sports',
       details: [
         "I've been doing sports since childhood, especially swimming and volleyball. Recently I've started learning to play chess.",
       ],
     },
     {
+      id: 'gaming',
       name: 'Gaming',
       details: [
         "I've been an avid gamer throughout my early teenage years, playing all kinds of competitive and non-competitive games.",
       ],
     },
     {
+      id: 'ai',
       name: 'AI literacy',
       details: [
         "I'm a big enthusiast of learning how to use AI, not only for everyday things but also as an actual practical tool.",
