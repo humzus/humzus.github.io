@@ -44,6 +44,7 @@ export const projects = [
     tools: ['Microsoft MakeCode'],
     images: [
       { src: 'assets/images/projects/hour-of-ai-class.jpg', alt: 'Selfie with the class, the students holding up their certificates' },
+      { src: 'assets/images/projects/hour-of-ai-school.jpg', alt: 'Team 36 outside the school, next to its sign' },
     ],
     links: [],
   },
