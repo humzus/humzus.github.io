@@ -100,9 +100,19 @@ export function initTour(page, steps) {
     return el;
   }
 
+  /* The ring sits above every window, so hide it when something else
+     (like the image viewer) covers the middle of its target. */
+  function isCovered(el, r) {
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return false;
+    const hit = document.elementFromPoint(x, y);
+    return Boolean(hit) && !el.contains(hit) && !hit.contains(el) && !card.contains(hit);
+  }
+
   function track() {
     const el = targetOf(travelStep ?? current());
-    if (el) {
+    if (el && !isCovered(el, el.getBoundingClientRect())) {
       const r = el.getBoundingClientRect();
       ring.hidden = false;
       ring.style.transform = `translate(${r.left - 6}px, ${r.top - 6}px)`;
