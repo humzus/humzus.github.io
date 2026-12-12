@@ -73,7 +73,7 @@ js/
                       build.js (game parts: which section each shows, slot position)
 assets/
   favicon.svg         red dot
-  images/profile.svg  placeholder portrait
+  images/profile.jpg  profile photo (graduation portrait)
   images/projects/    project photos (JPG): logic-gates-1/2, hour-of-ai-class, robotics-ev3
 ```
 
@@ -155,7 +155,7 @@ localStorage keys:
 
 1. **Projects are filled in** (no [square brackets] left). The Home summary paragraph was removed on purpose, at the user's request; don't re-add it.
 2. **Real images:**
-   - a profile photo (replace `assets/images/profile.svg` and update `profile.photo`);
+   - done: the profile photo is `assets/images/profile.jpg`;
    - the second Hour of AI photo (team at the school sign), once the user sends it as a file.
 
    Make sure every image path exists. Photos are JPGs, about 1600px wide at most. The machine can't decode HEIC; for a shared Google Drive HEIC, `https://drive.google.com/thumbnail?id=<id>&sz=w1600` returns a JPEG.

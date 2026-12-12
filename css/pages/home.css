@@ -53,6 +53,7 @@
   height: 100%;
   min-height: 250px;
   object-fit: cover;
+  object-position: 50% 30%;
   border-right: var(--frame) solid var(--ink);
   background: var(--paper-3);
 }

@@ -8,8 +8,8 @@
 export const profile = {
   name: 'Hamza Hamzayev',
   firstName: 'Hamza',
-  photo: 'assets/images/profile.svg', // swap for e.g. assets/images/profile.jpg
-  photoAlt: 'Portrait of Hamza Hamzayev',
+  photo: 'assets/images/profile.jpg',
+  photoAlt: 'Hamza Hamzayev in a green graduation gown and cap',
 
   tagline: 'Electrical and Electronics Engineering student at ADA University.',
 

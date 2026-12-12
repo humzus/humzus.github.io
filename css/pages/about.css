@@ -18,6 +18,7 @@
   width: 56px;
   height: 56px;
   object-fit: cover;
+  object-position: 50% 38%;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
