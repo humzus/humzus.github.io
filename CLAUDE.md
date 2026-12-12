@@ -42,14 +42,13 @@ index.html  about.html  projects.html  404.html   one HTML file per page; <body 
 .nojekyll                                          serve files as-is on GitHub Pages
 css/
   main.css            Google Fonts import + @imports of base, shell, components
-  base.css            design tokens (:root), reset, .label/.display, .btn, .tag,
-                      Arcade theme tokens, .arcade-hint
+  base.css            design tokens (:root), reset, .label/.display, .btn, .tag
   layout/shell.css    menu bar, wallpaper (grid + red circle + clock), desktop icons, taskbar
   components/         window.css, achievements.css (panel + toasts), boot.css, tour.css
   pages/              home.css, about.css (About_Me.txt), about-build.css (the PC game),
                       projects.css, not-found.css (linked per page)
 js/
-  main.js             startOS(page): renderShell → initSound → initThemeHint → hydrateIcons
+  main.js             startOS(page): renderShell → initSound → hydrateIcons
                       → initClock → initWindows → await boot → initAchievements → initTour
   pages/              one entry script per page; renders content, then calls startOS()
   components/
@@ -62,13 +61,12 @@ js/
                       by pc-build.js and about-panel.js)
     explorer.js       Projects file explorer + project view, hash routing (#logic-gates), photo thumbnails
     tour.js           tour engine (card, spotlight ring, Back, "Do it for me", gating)
-    tour-steps.js     the 16 tour steps
+    tour-steps.js     the 14 tour steps
   core/
     windows.js        window manager (drag, focus, minimize/maximize/close, taskbar buttons,
                       animations, numbered title bars, data-focus)
-    achievements.js   rules + persistence + toasts (notify) + Konami code
+    achievements.js   rules + persistence + toasts (notify)
     sound.js          Web Audio synthesized sounds + mute toggle
-    theme.js          Arcade theme toggle + the "Switch back" hint in the menu bar
     boot.js           first-visit boot screen;  clock.js;  icons.js (inline SVG icons);
                       dom.js (escapeHTML, visibleLinks);  events.js
   data/               profile.js, projects.js, site.js, achievements.js,
@@ -82,7 +80,6 @@ assets/
 localStorage keys:
 - `hamzaos:progress:v1`: achievements, plus pages, tabs and projects seen.
 - `hamzaos:tour:v1`: `{status, step, completed[]}`.
-- `hamzaos:theme`: `'arcade'` or absent.
 - `hamzaos:sound`: the mute setting.
 
 ## Design: "Swiss poster" (current, chosen by the user)
@@ -96,14 +93,14 @@ localStorage keys:
 - **Font:** **Inter Tight** only, from Google Fonts.
   - Display text is big, weight 700–800, with tight letter-spacing (about −0.045em to −0.06em).
   - Interface text is 12–15px, weight 500–700, sentence case.
-  - There is no monospace web font any more. `--font-mono` is a system stack, used only for the `<kbd>` in the Arcade hint.
+  - There is no monospace font at all.
 - **Style rules:**
   - `--radius: 0` everywhere.
   - Windows are poster panels: a 2px black frame, a hard offset shadow (`--shadow-rest` 5px; the active window gets `--shadow` 10px), and numbered title bars ("01 Welcome"). The active window's title bar is black.
   - The menu bar is numbered: "01 Home, 02 About, 03 Projects". The current page has a red number and a black underline.
   - The red dot is the HamzaOS mark (`.dot`): in the menu bar, the taskbar, the boot screen and the favicon.
   - The backdrop is a faint 12-column grid plus a big red circle on the right, with the clock inside it in paper colour.
-  - On Home, the name "Hamza Hamzayev." is the poster headline (an `h1`). Its red full stop is a secret achievement.
+  - On Home, the name "Hamza Hamzayev." is the poster headline (an `h1`). Its red full stop is the HamzaOS dot. It used to be a secret achievement; the user found that pointless, so it was removed on purpose.
   - Buttons: primary is red and turns black on hover; secondary is a 2px black outline. No arrow icons in buttons.
 - **The user rejected these, so don't bring them back:**
   - small uppercase monospace labels ("HELLO, I'M");
@@ -116,10 +113,7 @@ localStorage keys:
   - busy screens.
 
   The user cares a lot about the site *not* looking AI-generated. For big visual changes, show a mockup image first (render an HTML mockup to PNG; see Testing) and wait for approval.
-- **Arcade mode** (secret): the Konami code ↑↑↓↓←→←→BA switches the theme.
-  - The theme is a token swap under `:root[data-theme="arcade"]`: lime on black, magenta accent, scanlines.
-  - Each HTML `<head>` has an inline script that applies the saved theme without a flash.
-  - While Arcade mode is on, a "Switch back" hint shows in the menu bar.
+- **Arcade mode** (the Konami-code theme) was **removed on purpose**: the user found it pointless. Don't bring it back. Old visitors may still have a `hamzaos:theme` key in localStorage; nothing reads it.
 
 ## Features (finished and live)
 
@@ -132,12 +126,11 @@ localStorage keys:
   - Dragging works only on screens ≥900px; on mobile, windows stack.
   - Open, close, minimize and restore animations. Minimizing animates towards the window's taskbar button.
   - A window with `data-focus` starts in front (Welcome on Home).
-- **15 achievements** (`js/data/achievements.js`), two of them secret:
+- **13 achievements** (`js/data/achievements.js`):
   - Hello World, Tourist, Interior Designer, Out of Sight, Go Big, Clean Desk, Assembler (build the PC and power it on), Page Turner, Bookworm, Code Reviewer, Shutterbug, Source Seeker;
-  - secrets: Full Stop and Arcade Mode;
   - Root Access, for unlocking all the others.
-  - Toasts appear at the top centre; the panel opens from "Achievements N/15" in the menu bar.
-- **Guided tour** (16 steps across all three pages):
+  - Toasts appear at the top centre; the panel opens from "Achievements N/13" in the menu bar.
+- **Guided tour** (14 steps across all three pages):
   - It offers itself to first-time visitors and also starts from "Tour" in the menu bar.
   - A **Back** button; "Do it for me" performs the step's action.
   - **Gating:** a task step shows Next only after the visitor does the task *during this tour*. `unlock()` emits `achievement:earn` every time, even for achievements already unlocked.
@@ -192,6 +185,6 @@ localStorage keys:
   - Page scripts render content *before* `startOS()`, and achievements and the tour start listening only after the boot screen. Events emitted during render are lost; emit them after `startOS(...)` resolves, as `about.js` does for the first tab.
   - Window numbers come from registration order, which is DOM order.
   - Desktop window positions are CSS variables in the HTML (`--x/--y/--w/--h`). On Home, the windows sit below the poster headline (`--y: max(250px, calc(100% - 372px))`).
-  - New colours must be tokens, so Arcade mode keeps working.
+  - New colours must be tokens (variables in `css/base.css`).
   - Keep `js/data/achievements.js`, the rules in `js/core/achievements.js` and `tour-steps.js` in sync. Every achievement should be reachable through the tour, and Root Access needs all the others.
-  - Old saved progress may contain ids that no longer exist (shell, sudo, power-user). `getProgress()` ignores them, which is fine.
+  - Old saved progress may contain ids that no longer exist (shell, sudo, power-user, dot, konami). `getProgress()` ignores them, which is fine.

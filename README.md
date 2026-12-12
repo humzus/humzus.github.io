@@ -24,9 +24,8 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 ## Features
 
 - **Windows.** Drag them by the title bar, minimize them to the taskbar, maximize them (double-click the title bar), or close them and reopen them from the desktop icons. Every action is animated.
-- **Guided tour.** A 16-step tour covers all three pages. A spotlight shows what to click, and each step finishes when the visitor does it. **Back** and **Do it for me** buttons are on every step. Finishing the tour unlocks every achievement. Start it from **Tour** in the menu bar. First-time visitors are invited.
-- **Achievements.** There are 15 achievements, two of them secret, saved in `localStorage`. Unlocking all the others gives **Root Access**.
-- **Arcade mode.** The Konami code (↑ ↑ ↓ ↓ ← → ← → B A) switches the whole OS to a black-and-phosphor theme with CRT scanlines. Enter it again to switch back.
+- **Guided tour.** A 14-step tour covers all three pages. A spotlight shows what to click, and each step finishes when the visitor does it. **Back** and **Do it for me** buttons are on every step. Finishing the tour unlocks every achievement. Start it from **Tour** in the menu bar. First-time visitors are invited.
+- **Achievements.** There are 13 achievements, saved in `localStorage`. Unlocking all the others gives **Root Access**.
 - **Sound effects.** Small sounds for windows, typing, achievements and the tour are synthesized live with the Web Audio API, so there are no audio files. The speaker button in the menu bar mutes them.
 - **Responsive and accessible.** Windows stack on phones. The site uses semantic landmarks, a skip link, keyboard-friendly tabs and controls, visible focus and `prefers-reduced-motion` support.
 
@@ -49,7 +48,7 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
     ├── components/           shell (nav + footer), explorer, PC-building game,
     │                         about panel, shared profile sections,
     │                         tour engine + tour steps
-    ├── core/                 window manager, achievements, sound, theme, events…
+    ├── core/                 window manager, achievements, sound, events…
     └── data/                 ALL site content: profile, projects, achievements,
                               game parts
 ```
