@@ -110,6 +110,39 @@
   margin-top: 14px;
 }
 
+/* Bio: date of birth, nationality */
+.bio-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.tabs__panel .bio-facts .label {
+  margin: 0 0 2px;
+}
+
+.bio-facts dd {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The quote under the bio */
+.about-quote {
+  max-width: 52ch;
+  margin: 24px 0 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
 /* Timeline (education, experience) */
 .timeline {
   display: grid;

@@ -11,7 +11,7 @@ export const profile = {
   photo: 'assets/images/profile.svg', // swap for e.g. assets/images/profile.jpg
   photoAlt: 'Portrait of Hamza Hamzayev',
 
-  tagline: 'Electrical and Electronics Engineering student at ADA University who likes to build things for the web.',
+  tagline: 'Electrical and Electronics Engineering student at ADA University.',
   summary:
     '[Two or three sentences in your own voice: what you study, what got you into tech, and what you want to build next.]',
 
@@ -22,10 +22,18 @@ export const profile = {
     { label: 'Learning', value: 'Python, HTML & CSS' },
   ],
 
-  bio: [
-    '[Paragraph 1: where you are from and how you got interested in computers or information systems.]',
-    '[Paragraph 2: what you enjoy working on, inside or outside of class.]',
+  // Shown at the top of About → Bio.
+  bioFacts: [
+    { label: 'Date of birth', value: '16.02.2009' },
+    { label: 'Nationality', value: 'Azerbaijani' },
   ],
+
+  bio: [
+    "I'm your regular teenage guy who doesn't really have that one thing he specializes in, but one who is always up for trying something new. I grew up a bit of a tech nerd, especially when it came to building desktop computers, and that's pretty much how I ended up doing a bachelor's in engineering. Outside of that, you'll find me playing sports, both solo and with a team, and there's also a bit of an artist in me, as I've been playing guitar for the past two years.",
+  ],
+
+  // Shown in italics under the bio.
+  quote: 'A jack of all trades is a master of none, but oftentimes better than a master of one.',
 
   education: [
     {

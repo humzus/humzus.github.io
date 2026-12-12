@@ -61,8 +61,17 @@ function more() {
     }`;
 }
 
+const bio = () => `
+  <dl class="bio-facts">
+    ${profile.bioFacts
+      .map((f) => `<div class="bio-facts__item"><dt class="label">${escapeHTML(f.label)}</dt><dd>${escapeHTML(f.value)}</dd></div>`)
+      .join('')}
+  </dl>
+  ${profile.bio.map((p) => `<p class="about-prose">${escapeHTML(p)}</p>`).join('')}
+  ${profile.quote ? `<blockquote class="about-quote"><p>${escapeHTML(profile.quote)}</p></blockquote>` : ''}`;
+
 const TABS = [
-  { id: 'bio', label: 'Bio', render: () => profile.bio.map((p) => `<p class="about-prose">${escapeHTML(p)}</p>`).join('') },
+  { id: 'bio', label: 'Bio', render: bio },
   { id: 'education', label: 'Education', render: () => timeline(profile.education, 'school', 'degree') },
   { id: 'experience', label: 'Experience', render: () => timeline(profile.activities, 'title', 'org') },
   { id: 'skills', label: 'Skills', render: skills },
