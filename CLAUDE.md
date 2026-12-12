@@ -124,7 +124,7 @@ localStorage keys:
 ## Features (finished and live)
 
 - **Pages:**
-  - **Home:** name poster, Welcome window (photo, tagline, summary, buttons), Quick facts (a numbered list).
+  - **Home:** name poster, Welcome window (photo, tagline, buttons), Quick facts (a numbered list).
   - **About:** opens on **Build_Me.exe**, a game (user request): build a PC from six parts (CPU = Education, RAM = Skills, GPU = Gaming, Sound card = Music, Wi-Fi card = AI literacy, PSU = Sports), then Power on shows the bio. **About_Me.txt** (tabs) stays as the plain reading view; it starts closed (`data-state="closed"`) and opens from "Skip the game" or its desktop icon. The interactive terminal was **removed on purpose**, because the user found it too complicated. Don't re-add it.
   - **Projects:** a file explorer (sidebar, cards, project view with an image viewer window).
   - **404:** its own page.
@@ -161,9 +161,7 @@ localStorage keys:
 
 ## What's left to do
 
-1. **Personal text still in [square brackets]** (the biggest remaining weakness):
-   - `profile.summary` (Home);
-   - every project's description, summary, dates and tools in `js/data/projects.js`.
+1. **Personal text still in [square brackets]** (the biggest remaining weakness): every project's description, summary, dates and tools in `js/data/projects.js`. (The Home summary paragraph was removed on purpose, at the user's request; don't re-add it.)
 
    These should be in the user's own words; ask the user rather than writing them.
 2. **Real images:**

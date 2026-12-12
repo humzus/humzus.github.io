@@ -81,14 +81,6 @@
   letter-spacing: -0.035em;
 }
 
-.welcome__summary {
-  max-width: 44ch;
-  margin-top: 14px;
-  color: var(--ink-2);
-  font-size: var(--text-md);
-  line-height: 1.55;
-}
-
 .welcome__actions {
   display: flex;
   flex-wrap: wrap;

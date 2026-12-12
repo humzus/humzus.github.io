@@ -12,8 +12,6 @@ export const profile = {
   photoAlt: 'Portrait of Hamza Hamzayev',
 
   tagline: 'Electrical and Electronics Engineering student at ADA University.',
-  summary:
-    '[Two or three sentences in your own voice: what you study, what got you into tech, and what you want to build next.]',
 
   quickFacts: [
     { label: 'Studying', value: 'Electrical & Electronics Engineering @ ADA University' },
