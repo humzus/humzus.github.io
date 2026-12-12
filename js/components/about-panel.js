@@ -73,10 +73,11 @@ const bio = () => `
 const TABS = [
   { id: 'bio', label: 'Bio', render: bio },
   { id: 'education', label: 'Education', render: () => timeline(profile.education, 'school', 'degree') },
-  { id: 'experience', label: 'Experience', render: () => timeline(profile.activities, 'title', 'org') },
   { id: 'skills', label: 'Skills', render: skills },
   { id: 'more', label: 'More', render: more },
 ];
+
+const TAB_IDS = TABS.map((tab) => tab.id);
 
 export function renderAboutPanel(container) {
   container.innerHTML = `
@@ -109,7 +110,7 @@ export function renderAboutPanel(container) {
       container.querySelector(`#${t.getAttribute('aria-controls')}`).hidden = !selected;
     });
     if (focus) tab.focus();
-    emit('about:tab', { id: tab.id.replace('tab-', ''), total: tabs.length });
+    emit('about:tab', { id: tab.id.replace('tab-', ''), ids: TAB_IDS });
   }
 
   container.querySelector('[role="tablist"]').addEventListener('click', (event) => {
@@ -128,5 +129,5 @@ export function renderAboutPanel(container) {
   });
 
   // Tells about.js which tab is shown first and how many there are.
-  return { first: TABS[0].id, total: tabs.length };
+  return { first: TABS[0].id, ids: TAB_IDS };
 }

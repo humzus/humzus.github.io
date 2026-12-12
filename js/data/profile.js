@@ -78,15 +78,6 @@ export const profile = {
     },
   ],
 
-  activities: [
-    {
-      title: 'Entrance Specialist',
-      org: 'Fiesta Event Management Organization',
-      period: '2025 – Now',
-      details: 'Run guest entry at events: checking guests in, keeping the queue moving and pointing people in the right direction.',
-    },
-  ],
-
   interests: ['Music', 'Volleyball'],
 
   links: [

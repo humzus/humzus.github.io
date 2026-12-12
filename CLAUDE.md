@@ -53,7 +53,7 @@ js/
   pages/              one entry script per page; renders content, then calls startOS()
   components/
     shell.js          menu bar (numbered nav), wallpaper, taskbar markup
-    about-panel.js    About_Me.txt tabs (Bio, Education, Experience, Skills, More);
+    about-panel.js    About_Me.txt tabs (Bio, Education, Skills, More);
                       emits 'about:tab'
     explorer.js       Projects file explorer + project view, hash routing (#project-1)
     tour.js           tour engine (card, spotlight ring, Back, "Do it for me", gating)
@@ -141,14 +141,14 @@ localStorage keys:
 - **Boot screen:** a short power-on log, shown on the first visit.
 - **Real content already in `profile.js`:**
   - tagline and Quick facts;
+  - bio: date of birth 16.02.2009, nationality Azerbaijani, Hamza's own paragraph and his quote (italic). These are his exact words: don't rewrite them;
   - education (ADA University with PDEV 2302 and SITE 1101; ADA School 2024–2026);
-  - experience (Entrance Specialist, Fiesta Event Management Organization, 2025–Now);
+  - experience: the Experience tab and the Fiesta job were **removed on purpose** (user request). Don't re-add;
   - skills: HTML & CSS 2, Python 2, Vibecoding 4; Git & GitHub 3, VS Code 3, After Effects 3; English 4, Azerbaijani 4, Russian 5;
   - interests: Music, Volleyball. Qualifications were removed on purpose.
 - **Made up, and the user hasn't confirmed yet:**
   - "Based in: Baku, Azerbaijan";
   - the ADA School detail line;
-  - the Fiesta job description;
   - After Effects 3/5;
   - SITE 1101 listed as a course.
 - **Chat export:** done at `D:\SITE1101-chat-export\`. The converter script was in the session scratchpad (temporary). Never commit the export or the raw `.jsonl`, which contains the user's email.
@@ -157,7 +157,6 @@ localStorage keys:
 
 1. **Personal text still in [square brackets]** (the biggest remaining weakness):
    - `profile.summary` (Home);
-   - the two `profile.bio` paragraphs (About → Bio);
    - every project's description, summary, dates and tools in `js/data/projects.js`.
 
    These should be in the user's own words; ask the user rather than writing them.

@@ -195,9 +195,12 @@ function wireRules() {
   on('viewer:open', () => unlock('viewer'));
 
   // About_Me.txt tabs. The first tab is shown on load (initial: true).
-  on('about:tab', ({ id, total, initial }) => {
+  // Only tabs that still exist count, so a tab saved by an older
+  // version of the page (e.g. "experience") can't fill the total.
+  on('about:tab', ({ id, ids, initial }) => {
     if (!initial) unlock('reader');
-    if (remember('tabs', id) >= total) unlock('bookworm');
+    remember('tabs', id);
+    if (ids.every((tab) => state.tabs.includes(tab))) unlock('bookworm');
   });
 
   on('project:open', ({ id }) => {

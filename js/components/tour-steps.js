@@ -9,7 +9,7 @@ import { openWindow, minimizeWindow, closeWindow, toggleMaximize, nudgeWindow, g
 import { projects } from '../data/projects.js';
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-const TAB_IDS = ['bio', 'education', 'experience', 'skills', 'more'];
+const TAB_IDS = ['bio', 'education', 'skills', 'more'];
 
 /** Clicks one of the About_Me.txt tabs. */
 const clickTab = (id) => document.getElementById(`tab-${id}`)?.click();
@@ -108,7 +108,7 @@ export const tourSteps = [
     page: 'about',
     count: { event: 'about:tab', key: (detail) => detail.id, need: TAB_IDS.length },
     title: 'Read the rest',
-    text: 'Open every tab: Bio, Education, Experience, Skills and More.',
+    text: 'Open every tab: Bio, Education, Skills and More.',
     target: '[role="tablist"]',
     prepare: () => {
       openWindow('win-about');
