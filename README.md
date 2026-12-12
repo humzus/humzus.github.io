@@ -15,7 +15,7 @@ The look is a *Swiss poster*: off-white paper, black and one signal red, laid ou
 | Page | File | What it does |
 | --- | --- | --- |
 | Home | `index.html` | The desktop: a Welcome window (photo and short intro) and a Quick facts window. |
-| About | `about.html` | `About_Me.txt`: everything about me, split into tabs (Bio, Education, Skills, More) so only one category is on screen at a time. In More, each interest opens a short description when clicked. |
+| About | `about.html` | **Build_Me.exe**, a small game: build a PC from six parts. Each part you install shows a piece of my profile (CPU = education, RAM = skills, GPU = gaming, sound card = music, Wi-Fi card = AI literacy, PSU = sports), and powering it on shows my bio. Prefer reading? **About_Me.txt** has the same profile in tabs (Bio, Education, Skills, More). |
 | Projects | `projects.html` | A **file explorer** with Project 1, Project 2 (Hour of Code) and Project 3 (Robotics). Each has a title, description, screenshot and tools. Screenshots open in an image viewer. |
 | 404 | `404.html` | A "file not found" window for broken links. |
 
@@ -24,8 +24,8 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 ## Features
 
 - **Windows.** Drag them by the title bar, minimize them to the taskbar, maximize them (double-click the title bar), or close them and reopen them from the desktop icons. Every action is animated.
-- **Guided tour.** A 15-step tour covers all three pages. A spotlight shows what to click, and each step finishes when the visitor does it. **Back** and **Do it for me** buttons are on every step. Finishing the tour unlocks every achievement. Start it from **Tour** in the menu bar. First-time visitors are invited.
-- **Achievements.** There are 14 achievements, two of them secret, saved in `localStorage`. Unlocking all the others gives **Root Access**.
+- **Guided tour.** A 16-step tour covers all three pages. A spotlight shows what to click, and each step finishes when the visitor does it. **Back** and **Do it for me** buttons are on every step. Finishing the tour unlocks every achievement. Start it from **Tour** in the menu bar. First-time visitors are invited.
+- **Achievements.** There are 15 achievements, two of them secret, saved in `localStorage`. Unlocking all the others gives **Root Access**.
 - **Arcade mode.** The Konami code (↑ ↑ ↓ ↓ ← → ← → B A) switches the whole OS to a black-and-phosphor theme with CRT scanlines. Enter it again to switch back.
 - **Sound effects.** Small sounds for windows, typing, achievements and the tour are synthesized live with the Web Audio API, so there are no audio files. The speaker button in the menu bar mutes them.
 - **Responsive and accessible.** Windows stack on phones. The site uses semantic landmarks, a skip link, keyboard-friendly tabs and controls, visible focus and `prefers-reduced-motion` support.
@@ -46,10 +46,12 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 └── js/
     ├── main.js               startOS(): boots the shared OS on every page
     ├── pages/                one entry script per HTML page
-    ├── components/           shell (nav + footer), explorer, about panel,
+    ├── components/           shell (nav + footer), explorer, PC-building game,
+    │                         about panel, shared profile sections,
     │                         tour engine + tour steps
     ├── core/                 window manager, achievements, sound, theme, events…
-    └── data/                 ALL site content: profile, projects, achievements
+    └── data/                 ALL site content: profile, projects, achievements,
+                              game parts
 ```
 
 ### How it fits together

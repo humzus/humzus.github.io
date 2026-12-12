@@ -46,18 +46,23 @@ css/
                       Arcade theme tokens, .arcade-hint
   layout/shell.css    menu bar, wallpaper (grid + red circle + clock), desktop icons, taskbar
   components/         window.css, achievements.css (panel + toasts), boot.css, tour.css
-  pages/              home.css, about.css, projects.css, not-found.css (linked per page)
+  pages/              home.css, about.css (About_Me.txt), about-build.css (the PC game),
+                      projects.css, not-found.css (linked per page)
 js/
   main.js             startOS(page): renderShell → initSound → initThemeHint → hydrateIcons
                       → initClock → initWindows → await boot → initAchievements → initTour
   pages/              one entry script per page; renders content, then calls startOS()
   components/
     shell.js          menu bar (numbered nav), wallpaper, taskbar markup
-    about-panel.js    About_Me.txt tabs (Bio, Education, Skills, More);
-                      emits 'about:tab'
+    pc-build.js       Build_Me.exe, the About game: drag/click parts into a PC case,
+                      each shows a profile section; Power on shows the bio.
+                      Emits build:install, build:power; "Take it apart" resets
+    about-panel.js    About_Me.txt tabs (Bio, Education, Skills, More); emits about:tab
+    profile-sections.js  HTML for bio, education, skills, interests, links (shared
+                      by pc-build.js and about-panel.js)
     explorer.js       Projects file explorer + project view, hash routing (#project-1)
     tour.js           tour engine (card, spotlight ring, Back, "Do it for me", gating)
-    tour-steps.js     the 15 tour steps
+    tour-steps.js     the 16 tour steps
   core/
     windows.js        window manager (drag, focus, minimize/maximize/close, taskbar buttons,
                       animations, numbered title bars, data-focus)
@@ -66,7 +71,8 @@ js/
     theme.js          Arcade theme toggle + the "Switch back" hint in the menu bar
     boot.js           first-visit boot screen;  clock.js;  icons.js (inline SVG icons);
                       dom.js (escapeHTML, visibleLinks);  events.js
-  data/               profile.js, projects.js, site.js, achievements.js
+  data/               profile.js, projects.js, site.js, achievements.js,
+                      build.js (game parts: which section each shows, slot position)
 assets/
   favicon.svg         red dot
   images/profile.svg  placeholder portrait
@@ -119,19 +125,19 @@ localStorage keys:
 
 - **Pages:**
   - **Home:** name poster, Welcome window (photo, tagline, summary, buttons), Quick facts (a numbered list).
-  - **About:** a single wide `About_Me.txt` window with tabs. The interactive terminal was **removed on purpose**, because the user found it too complicated. Don't re-add it.
+  - **About:** opens on **Build_Me.exe**, a game (user request): build a PC from six parts (CPU = Education, RAM = Skills, GPU = Gaming, Sound card = Music, Wi-Fi card = AI literacy, PSU = Sports), then Power on shows the bio. **About_Me.txt** (tabs) stays as the plain reading view; it starts closed (`data-state="closed"`) and opens from "Skip the game" or its desktop icon. The interactive terminal was **removed on purpose**, because the user found it too complicated. Don't re-add it.
   - **Projects:** a file explorer (sidebar, cards, project view with an image viewer window).
   - **404:** its own page.
 - **Window manager:**
   - Dragging works only on screens ≥900px; on mobile, windows stack.
   - Open, close, minimize and restore animations. Minimizing animates towards the window's taskbar button.
   - A window with `data-focus` starts in front (Welcome on Home).
-- **14 achievements** (`js/data/achievements.js`), two of them secret:
-  - Hello World, Tourist, Interior Designer, Out of Sight, Go Big, Clean Desk, Page Turner, Bookworm, Code Reviewer, Shutterbug, Source Seeker;
+- **15 achievements** (`js/data/achievements.js`), two of them secret:
+  - Hello World, Tourist, Interior Designer, Out of Sight, Go Big, Clean Desk, Assembler (build the PC and power it on), Page Turner, Bookworm, Code Reviewer, Shutterbug, Source Seeker;
   - secrets: Full Stop and Arcade Mode;
   - Root Access, for unlocking all the others.
-  - Toasts appear at the top centre; the panel opens from "Achievements N/14" in the menu bar.
-- **Guided tour** (15 steps across all three pages):
+  - Toasts appear at the top centre; the panel opens from "Achievements N/15" in the menu bar.
+- **Guided tour** (16 steps across all three pages):
   - It offers itself to first-time visitors and also starts from "Tour" in the menu bar.
   - A **Back** button; "Do it for me" performs the step's action.
   - **Gating:** a task step shows Next only after the visitor does the task *during this tour*. `unlock()` emits `achievement:earn` every time, even for achievements already unlocked.
@@ -178,6 +184,7 @@ localStorage keys:
   - `--dump-dom` to stdout stopped returning output at one point. Use `Start-Process … -Wait -NoNewWindow -RedirectStandardOutput file.html` instead.
 - **Test harnesses** are temporary `_*.html` pages in the repo root that load pages in a same-origin iframe and drive them, for example clicking through the tour. Delete them before committing.
   - Remember that a completed tour step moves on by itself after 1.6s.
+  - Inside a headless-Edge iframe, CSS animations freeze at their first frame (the document timeline stops), so screenshots show half-faded elements. That is a test artefact, not a bug; check computed styles instead.
   - In tests, neutralise the GitHub link (`target=_blank`).
 - **Shell pitfalls:**
   - PowerShell scripts are blocked by execution policy; run them with `-ExecutionPolicy Bypass`.
