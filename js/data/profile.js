@@ -82,17 +82,24 @@ export const profile = {
   interests: [
     {
       name: 'Music',
-      details: ["There's a bit of an artist in me: I've been playing guitar for the past two years."],
+      details: ["I've been learning music theory and practicing guitar for the past two years."],
     },
     {
       name: 'Sports',
-      details: ['I play sports both solo and with a team, volleyball included.'],
+      details: [
+        "I've been doing sports since childhood, especially swimming and volleyball. Recently I've started learning to play chess.",
+      ],
+    },
+    {
+      name: 'Gaming',
+      details: [
+        "I've been an avid gamer throughout my early teenage years, playing all kinds of competitive and non-competitive games.",
+      ],
     },
     {
       name: 'AI literacy',
       details: [
-        'Knowing how to get useful work out of AI tools, and when not to trust what they say.',
-        'I built this website together with an AI coding assistant.',
+        "I'm a big enthusiast of learning how to use AI, not only for everyday things but also as an actual practical tool.",
       ],
     },
   ],

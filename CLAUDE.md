@@ -145,9 +145,8 @@ localStorage keys:
   - education (ADA University with PDEV 2302 and SITE 1101; ADA School 2024–2026);
   - experience: the Experience tab and the Fiesta job were **removed on purpose** (user request). Don't re-add;
   - skills: HTML & CSS 2, Python 2, Vibecoding 4; Git & GitHub 3, VS Code 3, After Effects 3; English 4, Azerbaijani 4, Russian 5;
-  - interests (About → More, each opens a description when clicked): Music (guitar), Sports (solo and team, volleyball), AI literacy. Qualifications were removed on purpose.
+  - interests (About → More, each opens a description when clicked): Music (music theory, guitar), Sports (swimming, volleyball, chess), Gaming, AI literacy. All four descriptions are the user's own words (typos fixed). Qualifications were removed on purpose.
 - **Made up, and the user hasn't confirmed yet:**
-  - the AI literacy description ("Knowing how to get useful work out of AI tools, and when not to trust what they say.");
   - "Based in: Baku, Azerbaijan";
   - the ADA School detail line;
   - After Effects 3/5;
