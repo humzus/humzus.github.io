@@ -26,7 +26,7 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 - **Windows.** Drag them by the title bar, minimize them to the taskbar, maximize them (double-click the title bar), or close them and reopen them from the desktop icons. Every action is animated.
 - **Guided tour.** A 14-step tour covers all three pages. A spotlight shows what to click, and each step finishes when the visitor does it. **Back** and **Do it for me** buttons are on every step. Finishing the tour unlocks every achievement. Start it from **Tour** in the menu bar. First-time visitors are invited.
 - **Achievements.** There are 13 achievements, saved in `localStorage`. Unlocking all the others gives **Root Access**.
-- **Sound effects.** Small sounds for windows, typing, achievements and the tour are synthesized live with the Web Audio API, so there are no audio files. The speaker button in the menu bar mutes them.
+- **Sound effects.** Small sounds for windows, the PC game, achievements and the tour are synthesized live with the Web Audio API, so there are no audio files. The speaker button in the menu bar mutes them.
 - **Responsive and accessible.** Windows stack on phones. The site uses semantic landmarks, a skip link, keyboard-friendly tabs and controls, visible focus and `prefers-reduced-motion` support.
 
 ## Project structure
@@ -62,7 +62,7 @@ The **top menu bar** is the navigation bar and the **taskbar** is the footer, wi
 
 ## Editing the content
 
-1. **About me:** edit `js/data/profile.js`. Anything in `[square brackets]` is a placeholder.
+1. **About me:** edit `js/data/profile.js`.
 2. **Projects:** edit `js/data/projects.js`. Add a project by adding another object to the list.
 3. **Images:** put photos in `assets/images/` (projects in `assets/images/projects/`) and update the paths in the data files.
 

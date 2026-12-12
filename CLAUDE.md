@@ -74,7 +74,7 @@ js/
 assets/
   favicon.svg         red dot
   images/profile.jpg  profile photo (graduation portrait)
-  images/projects/    project photos (JPG): logic-gates-1/2, hour-of-ai-class, robotics-ev3
+  images/projects/    project photos (JPG): logic-gates-1/2, hour-of-ai-class/school, robotics-ev3
 ```
 
 localStorage keys:
@@ -120,7 +120,7 @@ localStorage keys:
 - **Pages:**
   - **Home:** name poster, Welcome window (photo, tagline, buttons), Quick facts (a numbered list).
   - **About:** opens on **Build_Me.exe**, a game (user request): build a PC from six parts (CPU = Education, RAM = Skills, GPU = Gaming, Sound card = Music, Wi-Fi card = AI literacy, PSU = Sports), then Power on shows the bio. **About_Me.txt** (tabs) stays as the plain reading view; it starts closed (`data-state="closed"`) and opens from "Skip the game" or its desktop icon. The interactive terminal was **removed on purpose**, because the user found it too complicated. Don't re-add it.
-  - **Projects:** a file explorer (sidebar, cards, project view with an image viewer window). Real content, from the user: Logic Gates (NPN transistor gates on a breadboard), Hour of AI (a MakeCode class at the R. Dadashov school in Sütəmurdov village, Lankaran), Robotics (LEGO EV3 path following in JavaScript). All three were SITE 1101 (Principles of Information Systems) team projects, Team 36. Each project has an `images` list; with more than one image, thumbnails under the big photo switch it. No dates are shown (the user didn't give any). The user still wants to add a photo of the team outside the school sign to Hour of AI.
+  - **Projects:** a file explorer (sidebar, cards, project view with an image viewer window). Real content, from the user: Logic Gates (NPN transistor gates on a breadboard), Hour of AI (a MakeCode class at the R. Dadashov school in Sütəmurdov village, Lankaran), Robotics (LEGO EV3 path following in JavaScript). All three were SITE 1101 (Principles of Information Systems) team projects, Team 36. Each project has an `images` list; with more than one image, thumbnails under the big photo switch it. No dates are shown (the user didn't give any). Hour of AI has two photos: the class selfie and the team outside the school sign.
   - **404:** its own page.
 - **Window manager:**
   - Dragging works only on screens ≥900px; on mobile, windows stack.
@@ -145,23 +145,17 @@ localStorage keys:
   - experience: the Experience tab and the Fiesta job were **removed on purpose** (user request). Don't re-add;
   - skills: HTML & CSS 2, Python 2, Vibecoding 4; Git & GitHub 3, VS Code 3, After Effects 3; English 4, Azerbaijani 4, Russian 5;
   - interests (About → More, each opens a description when clicked): Music (music theory, guitar), Sports (swimming, volleyball, chess), Gaming, AI literacy. All four descriptions are the user's own words (typos fixed). Qualifications were removed on purpose.
-- **Made up, and the user hasn't confirmed yet:**
-  - "Based in: Baku, Azerbaijan";
-  - the ADA School detail line;
-  - After Effects 3/5.
+- **Confirmed by the user** (first written by Claude): "Based in: Baku, Azerbaijan", the ADA School detail line, After Effects 3/5.
+- **No LinkedIn** (user decision); `profile.links` holds only GitHub.
 - **Chat export:** done at `D:\SITE1101-chat-export\`. The converter script was in the session scratchpad (temporary). Never commit the export or the raw `.jsonl`, which contains the user's email.
 
 ## What's left to do
 
-1. **Projects are filled in** (no [square brackets] left). The Home summary paragraph was removed on purpose, at the user's request; don't re-add it.
-2. **Real images:**
-   - done: the profile photo is `assets/images/profile.jpg`;
-   - the second Hour of AI photo (team at the school sign), once the user sends it as a file.
+All content is real and confirmed: no [square brackets] left, real profile photo and project photos. The Home summary paragraph was removed on purpose, at the user's request; don't re-add it.
 
-   Make sure every image path exists. Photos are JPGs, about 1600px wide at most. The machine can't decode HEIC; for a shared Google Drive HEIC, `https://drive.google.com/thumbnail?id=<id>&sz=w1600` returns a JPEG.
-3. A LinkedIn URL in `profile.links`, if the user wants one (an empty URL hides the link).
-4. Confirm the made-up details listed above with the user.
-5. Before submitting, check against the PDF checklist: no placeholders left, no broken images, the README is current, the chat export is updated.
+Photos are JPGs, about 1600px wide at most. The machine can't decode HEIC; for a shared Google Drive HEIC, `https://drive.google.com/thumbnail?id=<id>&sz=w1600` returns a JPEG.
+
+1. **The chat export**, at the very end, only when the user asks for it (`D:\SITE1101-chat-export\`).
 
 ## Testing on this machine (Windows), and problems to watch for
 
