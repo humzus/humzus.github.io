@@ -78,7 +78,24 @@ export const profile = {
     },
   ],
 
-  interests: ['Music', 'Volleyball'],
+  // About → More. Each interest opens its details when clicked.
+  interests: [
+    {
+      name: 'Music',
+      details: ["There's a bit of an artist in me: I've been playing guitar for the past two years."],
+    },
+    {
+      name: 'Sports',
+      details: ['I play sports both solo and with a team, volleyball included.'],
+    },
+    {
+      name: 'AI literacy',
+      details: [
+        'Knowing how to get useful work out of AI tools, and when not to trust what they say.',
+        'I built this website together with an AI coding assistant.',
+      ],
+    },
+  ],
 
   links: [
     { label: 'GitHub', url: 'https://github.com/humzus' },

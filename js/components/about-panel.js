@@ -52,13 +52,44 @@ function more() {
   const links = visibleLinks(profile.links);
   return `
     <h3 class="label">Interests</h3>
-    <ul class="tags" role="list">${profile.interests.map((i) => `<li class="tag">${escapeHTML(i)}</li>`).join('')}</ul>
+    <ul class="interests" role="list">
+      ${profile.interests
+        .map(
+          (item, i) => `<li><button class="interest" type="button" id="interest-${i}" aria-expanded="false"
+                          aria-controls="interest-detail" data-interest="${i}">${escapeHTML(item.name)}</button></li>`,
+        )
+        .join('')}
+    </ul>
+    <p class="interest-hint" data-interest-hint>Click one to read more.</p>
+    <div class="interest-detail" id="interest-detail" role="region" aria-live="polite" hidden></div>
     ${
       links.length
         ? `<h3 class="label">Links</h3>
            <ul class="plain-list" role="list">${links.map((l) => `<li><a href="${escapeHTML(l.url)}" target="_blank" rel="noopener">${escapeHTML(l.label)} ↗</a></li>`).join('')}</ul>`
         : ''
     }`;
+}
+
+/** More → Interests: clicking one opens its description; clicking it again closes it. */
+function initInterests(container) {
+  const detail = container.querySelector('#interest-detail');
+  const hint = container.querySelector('[data-interest-hint]');
+  const buttons = [...container.querySelectorAll('[data-interest]')];
+
+  container.querySelector('.interests').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-interest]');
+    if (!button) return;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    buttons.forEach((b) => b.setAttribute('aria-expanded', String(open && b === button)));
+    detail.hidden = !open;
+    hint.hidden = open;
+    if (!open) return;
+    const item = profile.interests[button.dataset.interest];
+    detail.setAttribute('aria-labelledby', button.id);
+    detail.innerHTML = `
+      <h4 class="interest-detail__title display">${escapeHTML(item.name)}</h4>
+      ${item.details.map((p) => `<p>${escapeHTML(p)}</p>`).join('')}`;
+  });
 }
 
 const bio = () => `
@@ -128,6 +159,8 @@ export function renderAboutPanel(container) {
     select(tabs[(index + moves[event.key] + tabs.length) % tabs.length], true);
   });
 
-  // Tells about.js which tab is shown first and how many there are.
+  initInterests(container);
+
+  // Tells about.js which tab is shown first and which tabs there are.
   return { first: TABS[0].id, ids: TAB_IDS };
 }

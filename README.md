@@ -15,7 +15,7 @@ The look is a *Swiss poster*: off-white paper, black and one signal red, laid ou
 | Page | File | What it does |
 | --- | --- | --- |
 | Home | `index.html` | The desktop: a Welcome window (photo and short intro) and a Quick facts window. |
-| About | `about.html` | `About_Me.txt`: everything about me, split into tabs (Bio, Education, Skills, More) so only one category is on screen at a time. |
+| About | `about.html` | `About_Me.txt`: everything about me, split into tabs (Bio, Education, Skills, More) so only one category is on screen at a time. In More, each interest opens a short description when clicked. |
 | Projects | `projects.html` | A **file explorer** with Project 1, Project 2 (Hour of Code) and Project 3 (Robotics). Each has a title, description, screenshot and tools. Screenshots open in an image viewer. |
 | 404 | `404.html` | A "file not found" window for broken links. |
 
