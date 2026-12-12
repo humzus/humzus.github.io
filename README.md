@@ -16,7 +16,7 @@ The look is a *Swiss poster*: off-white paper, black and one signal red, laid ou
 | --- | --- | --- |
 | Home | `index.html` | The desktop: a Welcome window (photo and short intro) and a Quick facts window. |
 | About | `about.html` | **Build_Me.exe**, a small game: build a PC from six parts. Each part you install shows a piece of my profile (CPU = education, RAM = skills, GPU = gaming, sound card = music, Wi-Fi card = AI literacy, PSU = sports), and powering it on shows my bio. Prefer reading? **About_Me.txt** has the same profile in tabs (Bio, Education, Skills, More). |
-| Projects | `projects.html` | A **file explorer** with Project 1, Project 2 (Hour of Code) and Project 3 (Robotics). Each has a title, description, screenshot and tools. Screenshots open in an image viewer. |
+| Projects | `projects.html` | A **file explorer** with three SITE 1101 team projects: Logic Gates, Hour of AI and Robotics. Each has a title, description, photos and tools. Photos open in an image viewer. |
 | 404 | `404.html` | A "file not found" window for broken links. |
 
 The **top menu bar** is the navigation bar and the **taskbar** is the footer, with a GitHub icon linking to this repository.
